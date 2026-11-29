@@ -11,3 +11,5 @@ regex = "1.5.4"
 futures = "0.3"
 atspi = { version = "0.30", features = ["proxies"] }
 zbus = "5.19"
+tokio = { version = "1", features = ["full"] }
+trpl = "0.3.0"

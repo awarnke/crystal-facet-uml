@@ -1,80 +1,13 @@
+use super::fixture;
 use super::fixture::FixtureGui;
 use atspi::{
     AccessibilityConnection,
-    proxy::accessible::{AccessibleProxy, ObjectRefExt},
-    proxy::action::ActionProxy,
+    proxy::accessible::AccessibleProxy,
 };
-use futures::executor::block_on;
-use std::collections::VecDeque;
-use std::error::Error;
 use std::path::PathBuf;
 use std::process::Command;
-use zbus::proxy::CacheProperties;
-
-const PROXY_DESTINATION: &str = "org.a11y.atspi.Registry";
-const PROXY_PATH: &str = "/org/a11y/atspi/accessible/root";
-const PROXY_INTERFACE: &str = "org.a11y.atspi.Accessible";
-
-/// Finds and connects to an app
-///
-/// # Arguments
-///
-/// * `app_name` - A path to the executable to be tested
-///
-async fn connect_to_app(app_name: &str) -> Result<(), ()> {
-    // Connect to the accessibility interface
-    print!("Connecting to the a11y interface...\n");
-    let mut result: Result<(), ()> = Err(());
-
-    print!("Establishing ATSPI connection\n");
-    let atspi = AccessibilityConnection::new().await.unwrap();
-    print!("Getting root proxy\n");
-    let proxy = AccessibleProxy::builder(atspi.connection())
-        .destination(PROXY_DESTINATION)
-        .unwrap()
-        .path(PROXY_PATH)
-        .unwrap()
-        .interface(PROXY_INTERFACE)
-        .unwrap()
-        .cache_properties(CacheProperties::No)
-        .build()
-        .await
-        .unwrap();
-
-    // Find application
-    print!("Finding application. Searching for: {app_name:?}\n");
-    let conn = proxy.inner().connection();
-    for child in proxy.get_children().await.unwrap() {
-        let app = child.into_accessible_proxy(conn).await.unwrap();
-        if app.get_role().await.unwrap() == atspi::Role::Application {
-            let name = app.name().await.unwrap();
-            print!("Found app with name {}\n", name);
-            if name == app_name {
-                print!("Name matches\n");
-
-                // Recursively find and click the target widget
-                if let Some(button) = find_widget_by_name(&conn, app, "Close").await.unwrap() {
-                    let action = ActionProxy::builder(conn)
-                        .destination(button.inner().destination().clone())
-                        .unwrap()
-                        .path(button.inner().path().clone())
-                        .unwrap()
-                        .build()
-                        .await
-                        .unwrap();
-
-                    // Action 0 is typically "click" or "activate", which emits the GSignal
-                    action.do_action(0).await.unwrap();
-                    println!("Triggered GSignal via AT-SPI!");
-                }
-
-                result = Ok(());
-            }
-        }
-    }
-
-    return result;
-}
+use std::thread;
+use std::time::Duration;
 
 /// Traverse the object tree without relying on child indexes
 ///
@@ -90,30 +23,14 @@ async fn connect_to_app(app_name: &str) -> Result<(), ()> {
 ///
 /// This function panics if the test environment causes errors.
 ///
-async fn find_widget_by_name<'a>(
-    conn: &'a zbus::Connection,
-    root: AccessibleProxy<'a>,
-    target_name: &str,
-) -> Result<Option<AccessibleProxy<'a>>, Box<dyn Error>> {
-    let mut queue = VecDeque::from([root]);
-
-    while let Some(node) = queue.pop_front() {
-        print!(
-            "Found widget with name {}\n",
-            node.name().await.unwrap_or_default()
-        );
-
-        if node.name().await.unwrap_or_default() == target_name {
-            return Ok(Some(node));
-        }
-
-        for child_ref in node.get_children().await? {
-            let child = child_ref.into_accessible_proxy(&conn).await?;
-            queue.push_back(child);
-        }
-    }
-
-    Ok(None)
+fn trigger_close_button(app_name: String) -> () {
+    thread::sleep(Duration::from_millis(1));
+    trpl::block_on(async {
+        let mut conn: Option<AccessibilityConnection> = None;
+        let mut app: Option<AccessibleProxy<'_>> = None;
+        let conn_again = fixture::find_app_by_name(app_name.as_str(), &mut conn, &mut app).await.unwrap();
+        fixture::trigger_button("Close", &conn_again, &mut app).await;
+    });
 }
 
 /// Test that importing to a newly created json based format is possible.
@@ -136,20 +53,19 @@ pub(super) fn testcase_start_stop(environment: &mut FixtureGui) -> Result<(), ()
     db_to_use.push("gui_test.cfu");
     let db_to_use_param = db_to_use.into_os_string().into_string().unwrap();
 
+    /* start parallel observation of the app and call trigger_close_button in parallel */
+    let app_name: String = environment.app_name_to_test.to_owned();
+    let thread_handle = thread::spawn(|| trigger_close_button(app_name) );
+
     print!("call: {} -u {}\n", environment.exe_to_test, db_to_use_param);
     let output1 = Command::new(environment.exe_to_test)
         .args(&["-u", &db_to_use_param])
         .output()
         .expect("Err at running process");
 
-    // To allow exe_to_test to start...
-    std::thread::sleep(std::time::Duration::from_millis(500));
-
     // While starting a process and using its input and output streams can be done
     // syhchronously, sending and receiving messages via dbus is asynchronous:
-    //let future = connect_to_app(environment.exe_to_test);
-    let future = connect_to_app("crystal-facet-uml");
-    let result = block_on(future);
+    let join_result = thread_handle.join();
 
     let stdout1 = match std::string::String::from_utf8(output1.stdout) {
         Ok(stdout) => stdout,
@@ -163,7 +79,7 @@ pub(super) fn testcase_start_stop(environment: &mut FixtureGui) -> Result<(), ()
     let exit_ok1: bool = output1.status.success();
 
     print!("testcase_start_stop: <<{}>>:{}\n", stdout1, stdout1.len());
-    if as_expected1 && exit_ok1 && result == Ok(()) {
+    if as_expected1 && exit_ok1 && join_result.is_ok() {
         Result::Ok(())
     } else {
         Result::Err(())
