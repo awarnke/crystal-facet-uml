@@ -2,6 +2,7 @@
 //! of crystal-facet-uml.
 
 mod fixture;
+mod fixture_dbus;
 pub mod suite;
 mod test_start_stop;
 

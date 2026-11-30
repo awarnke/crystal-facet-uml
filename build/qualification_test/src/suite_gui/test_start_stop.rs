@@ -1,9 +1,5 @@
-use super::fixture;
 use super::fixture::FixtureGui;
-use atspi::{
-    AccessibilityConnection,
-    proxy::accessible::AccessibleProxy,
-};
+use super::fixture_dbus::FixtureGuiDbus;
 use std::path::PathBuf;
 use std::process::Command;
 use std::thread;
@@ -24,12 +20,11 @@ use std::time::Duration;
 /// This function panics if the test environment causes errors.
 ///
 fn trigger_close_button(app_name: String) -> () {
+    let mut app: FixtureGuiDbus = FixtureGuiDbus::new();
     thread::sleep(Duration::from_millis(1));
     trpl::block_on(async {
-        let mut conn: Option<AccessibilityConnection> = None;
-        let mut app: Option<AccessibleProxy<'_>> = None;
-        let conn_again = fixture::find_app_by_name(app_name.as_str(), &mut conn, &mut app).await.unwrap();
-        fixture::trigger_button("Close", &conn_again, &mut app).await;
+        app.find_app_by_name(app_name.as_str()).await.unwrap()
+        .trigger_button("Close").await.unwrap();
     });
 }
 
