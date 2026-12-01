@@ -20,11 +20,11 @@ use std::time::Duration;
 /// This function panics if the test environment causes errors.
 ///
 fn trigger_close_button(app_name: String) -> () {
-    let mut app: FixtureGuiDbus = FixtureGuiDbus::new();
     thread::sleep(Duration::from_millis(1));
     trpl::block_on(async {
-        app.find_app_by_name(app_name.as_str()).await.unwrap()
-        .trigger_button("Close").await.unwrap();
+        let applist: FixtureGuiDbus = FixtureGuiDbus::new();
+        let app: FixtureGuiDbus = applist.select_app_by_name(app_name.as_str()).await.unwrap();
+        app.trigger_button("Close").await.unwrap();
     });
 }
 
@@ -50,7 +50,7 @@ pub(super) fn testcase_start_stop(environment: &mut FixtureGui) -> Result<(), ()
 
     /* start parallel observation of the app and call trigger_close_button in parallel */
     let app_name: String = environment.app_name_to_test.to_owned();
-    let thread_handle = thread::spawn(|| trigger_close_button(app_name) );
+    let thread_handle = thread::spawn(|| trigger_close_button(app_name));
 
     print!("call: {} -u {}\n", environment.exe_to_test, db_to_use_param);
     let output1 = Command::new(environment.exe_to_test)
