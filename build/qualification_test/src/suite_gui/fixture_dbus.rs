@@ -20,9 +20,6 @@ const PROXY_INTERFACE: &str = "org.a11y.atspi.Accessible";
 ///
 /// * `'total` refers to the lifetime of a `FixtureGuiDbus`: This is set up
 ///   for the duration of executing one test case.
-/// * `'partial` refers to the lifetime of changing things in `FixtureGuiDbus`:
-///   This is set up together with total but may be re-assigned during the
-///   execution of one test case.
 /// * `'other` refers to the lifetime of external, referenced things in
 ///   `FixtureGuiDbus` where the reference may change:
 ///   The reference is set up together with total but may be re-assigned during the
@@ -43,31 +40,28 @@ where
     ///
     /// # Arguments
     ///
-    pub fn new() -> FixtureGuiDbus<'other> {
+    pub async fn new() -> FixtureGuiDbus<'other> {
         // Connect to the accessibility interface
         print!("Connecting to the a11y interface...\n");
 
-        let result = trpl::block_on(async {
-            print!("Getting root proxy\n");
-            let new_conn = AccessibilityConnection::new().await.unwrap();
-            let new_root = AccessibleProxy::builder(new_conn.connection())
-                .destination(PROXY_DESTINATION)
-                .unwrap()
-                .path(PROXY_PATH)
-                .unwrap()
-                .interface(PROXY_INTERFACE)
-                .unwrap()
-                .cache_properties(CacheProperties::No)
-                .build()
-                .await
-                .unwrap();
-            FixtureGuiDbus {
-                conn: new_conn.connection().clone(),
-                root: new_root,
-            }
-        });
+        print!("Getting root proxy\n");
+        let new_conn = AccessibilityConnection::new().await.unwrap();
+        let new_root = AccessibleProxy::builder(new_conn.connection())
+            .destination(PROXY_DESTINATION)
+            .unwrap()
+            .path(PROXY_PATH)
+            .unwrap()
+            .interface(PROXY_INTERFACE)
+            .unwrap()
+            .cache_properties(CacheProperties::No)
+            .build()
+            .await
+            .unwrap();
 
-        result
+        FixtureGuiDbus {
+            conn: new_conn.connection().clone(),
+            root: new_root,
+        }
     }
 
     /// Finds and connects to an app, calls sequence on it

@@ -20,9 +20,9 @@ use std::time::Duration;
 /// This function panics if the test environment causes errors.
 ///
 fn trigger_close_button(app_name: String) -> () {
-    thread::sleep(Duration::from_millis(1));
+    thread::sleep(Duration::from_millis(1000));
     trpl::block_on(async {
-        let applist: FixtureGuiDbus = FixtureGuiDbus::new();
+        let applist: FixtureGuiDbus = FixtureGuiDbus::new().await;
         let app: FixtureGuiDbus = applist.select_app_by_name(app_name.as_str()).await.unwrap();
         app.trigger_button("Close").await.unwrap();
     });
