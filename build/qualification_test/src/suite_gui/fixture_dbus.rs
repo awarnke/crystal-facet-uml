@@ -127,6 +127,8 @@ where
 ///
 /// # Arguments
 ///
+/// * `conn` - The connection object to access the dbus
+/// * `root` - The applist proxy where to search the app
 /// * `app_name` - The name of the app
 ///
 /// # Errors
@@ -166,6 +168,8 @@ where
 ///
 /// # Arguments
 ///
+/// * `conn` - The connection object to access the dbus
+/// * `root` - The app proxy where to search the widget
 /// * `target_name` - The name of the button
 ///
 /// # Errors
