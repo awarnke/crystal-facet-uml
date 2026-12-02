@@ -68,7 +68,7 @@ where
     ///
     /// # Arguments
     ///
-    /// * `sequence` - A function that runs a command sequence on the application proxy
+    /// * `app_name` - the app to search in the applist
     ///
     pub async fn select_app_by_name(
         &'total self,
@@ -78,8 +78,6 @@ where
             .await
             .unwrap()
         {
-            //self.root = new_root.clone();
-            //Ok(self)
             Ok(FixtureGuiDbus {
                 conn: self.conn.clone(),
                 root: new_root,
@@ -89,18 +87,17 @@ where
         }
     }
 
-    /// Finds and connects to an app, calls sequence on it
+    /// Finds a button in an app and triggers it
     ///
     /// # Arguments
     ///
-    /// * `sequence` - A function that runs a command sequence on the application proxy
+    /// * `widget_name` - The name of the button widget
     ///
     pub async fn trigger_button(&'total self, widget_name: &str) -> Result<(), ()> {
         // Connect to the accessibility interface
         print!("triggering button...\n");
 
         // Recursively find and click the target widget
-        //let conn = app.inner().connection();
         if let Some(button) = find_widget_by_name(&self.conn, &self.root, widget_name)
             .await
             .unwrap()
@@ -117,8 +114,12 @@ where
             // Action 0 is typically "click" or "activate", which emits the GSignal
             action.do_action(0).await.unwrap();
             println!("Triggered GSignal via AT-SPI!");
+            Ok(())
         }
-        return Ok(());
+        else
+        {
+            Err(())
+        }
     }
 }
 

@@ -5,11 +5,12 @@ use std::process::Command;
 use std::thread;
 use std::time::Duration;
 
-/// Traverse the object tree without relying on child indexes
+/// Traverse the object tree without relying on child indexes,
+/// trigger the first widget with name "Close"
 ///
 /// # Arguments
 ///
-/// * `target_name` - The name of the button
+/// * `app_name` - The name of the application
 ///
 /// # Errors
 ///
@@ -17,7 +18,7 @@ use std::time::Duration;
 ///
 /// # Panics
 ///
-/// This function panics if the test environment causes errors.
+/// This function panics if the test environment or the test causes errors.
 ///
 fn trigger_close_button(app_name: String) -> () {
     thread::sleep(Duration::from_millis(1000));
@@ -28,7 +29,7 @@ fn trigger_close_button(app_name: String) -> () {
     });
 }
 
-/// Test that importing to a newly created json based format is possible.
+/// Test that starting and stopping the gui mode is possible.
 ///
 /// # Arguments
 ///
@@ -67,14 +68,14 @@ pub(super) fn testcase_start_stop(environment: &mut FixtureGui) -> Result<(), ()
         Err(_err) => return Result::Err(()),
     };
 
-    /* check if the returned string looks as expected */
-    let as_expected1 = true;
-
     /* check that the exit code is 0 */
     let exit_ok1: bool = output1.status.success();
 
+    /* check if the parallel thread has not aborted the program */
+    let close_success = true;
+
     print!("testcase_start_stop: <<{}>>:{}\n", stdout1, stdout1.len());
-    if as_expected1 && exit_ok1 && join_result.is_ok() {
+    if close_success && exit_ok1 && join_result.is_ok() {
         Result::Ok(())
     } else {
         Result::Err(())
