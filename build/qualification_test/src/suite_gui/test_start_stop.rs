@@ -2,6 +2,7 @@ use super::fixture::FixtureGui;
 use super::fixture_dbus::FixtureGuiDbus;
 use std::path::PathBuf;
 use std::process::Command;
+use std::any::Any;
 use std::thread;
 use std::time::Duration;
 
@@ -20,13 +21,14 @@ use std::time::Duration;
 ///
 /// This function panics if the test environment or the test causes errors.
 ///
-fn trigger_close_button(app_name: String) -> () {
+fn trigger_close_button(app_name: String) -> Result<(),()> {
     thread::sleep(Duration::from_millis(1000));
-    trpl::block_on(async {
+    let result: Result<(),()> = trpl::block_on(async {
         let applist: FixtureGuiDbus = FixtureGuiDbus::new().await;
         let app: FixtureGuiDbus = applist.select_app_by_name(app_name.as_str()).await.unwrap();
-        app.trigger_button("Close").await.unwrap();
+        app.trigger_button("Close").await
     });
+    result
 }
 
 /// Test that starting and stopping the gui mode is possible.
@@ -61,7 +63,8 @@ pub(super) fn testcase_start_stop(environment: &mut FixtureGui) -> Result<(), ()
 
     // While starting a process and using its input and output streams can be done
     // syhchronously, sending and receiving messages via dbus is asynchronous:
-    let join_result = thread_handle.join();
+    let join_result: Result<Result<(),()>,Box<dyn Any + Send + 'static>> = thread_handle.join();
+    let thread_result: Result<(),()> = if let Ok(has_result) = join_result { has_result } else { Err(()) };
 
     let stdout1 = match std::string::String::from_utf8(output1.stdout) {
         Ok(stdout) => stdout,
@@ -71,11 +74,8 @@ pub(super) fn testcase_start_stop(environment: &mut FixtureGui) -> Result<(), ()
     /* check that the exit code is 0 */
     let exit_ok1: bool = output1.status.success();
 
-    /* check if the parallel thread has not aborted the program */
-    let close_success = true;
-
     print!("testcase_start_stop: <<{}>>:{}\n", stdout1, stdout1.len());
-    if close_success && exit_ok1 && join_result.is_ok() {
+    if exit_ok1 && thread_result.is_ok() {
         Result::Ok(())
     } else {
         Result::Err(())
