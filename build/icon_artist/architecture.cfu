@@ -1,0 +1,1211 @@
+{
+  "head": {
+    "encoding": "utf-8",
+    "structure_format": "rfc-8259 w/o hexadecimal escapes",
+    "format": "cfu-json",
+    "major_version": 2,
+    "minor_version": 0,
+    "generator_name": "crystal-facet-uml",
+    "generator_version": "1.72.0"
+  }
+  ,
+  "views":
+  [
+    {
+      "diagram": {
+        "id":   1,
+        "type": "Use Case Diagram", "type_id": 10,
+        "name": "icon-artist overview",
+        "description": [
+                ""
+        ],
+        "order": 0,
+        "uuid": "e1252287-b973-4ef8-b83e-18bc0a4658d4",
+        "elements":
+        [
+          {
+            "id":   1,
+            "node_name": "icon-artist",
+            "node": "31707716-bf0d-44e2-94a3-1305d5c5315e",
+            "uuid": "46a8baea-c4fe-4502-b7c9-a275b306dc85"
+          },
+          {
+            "id":   2,
+            "node_name": "documentation editor",
+            "node": "1436c2c7-73fd-402e-b44c-a36f3bcc32fa",
+            "uuid": "88ada4bb-934b-490a-9178-c847b3bdda1f"
+          },
+          {
+            "id":   3,
+            "node_name": "generate set of svg-images with svg-paths",
+            "node": "fde446de-0fbe-4596-a13a-220455e92670",
+            "uuid": "214c37d8-1bb7-4b89-895d-181ae67ee6a1"
+          },
+          {
+            "id":   4,
+            "node_name": "generate docbook showing the svg-paths as text",
+            "node": "893cc0c5-0b2c-4e33-bc81-60ae17132ffa",
+            "uuid": "e5d2b36f-51be-4c96-889b-c39951ada969"
+          },
+          {
+            "id":   24,
+            "node_name": "generate GdkPixBuf images",
+            "node": "7853ef51-4d9e-4ecc-9c64-31f73676c0a3",
+            "uuid": "1274937b-2a2a-4b9c-bab9-07a75bfaf081"
+          }
+        ]
+      }
+    },
+    {
+      "diagram": {
+        "id":   2,
+        "type": "Communication Diagram", "type_id": 14,
+        "name": "Context",
+        "description": [
+                ""
+        ],
+        "order": 32768,
+        "parent_name": "icon-artist overview",
+        "parent": "e1252287-b973-4ef8-b83e-18bc0a4658d4",
+        "uuid": "f304387c-6d1f-4eb0-937a-862e04bda216",
+        "elements":
+        [
+          {
+            "id":   5,
+            "node_name": "icon-artist",
+            "node": "5852a6ad-fa1a-473f-a76e-e091ce60aa58",
+            "uuid": "ec5df933-1220-4538-b34a-c3cd973ff501"
+          },
+          {
+            "id":   6,
+            "node_name": "documentation editor",
+            "node": "fbd1efc8-b7c8-4150-9912-dc4a122d5d0d",
+            "uuid": "61dddae9-f494-4a58-b6a8-8694b85ad07f"
+          },
+          {
+            "id":   7,
+            "node_name": "svg-icons for documentation",
+            "node": "e90d54ec-7894-47fc-8fcb-893ff449e344",
+            "uuid": "80e4d944-c1f6-4bc3-91d4-cc4b94de781e"
+          },
+          {
+            "id":   8,
+            "node_name": "docbook showing text of svg-path elements",
+            "node": "f608ca6e-2c76-486b-bc97-724756bef806",
+            "uuid": "3f6ec17f-5ff3-4c50-bb4a-9f6796cde64e"
+          }
+        ]
+      }
+    },
+    {
+      "diagram": {
+        "id":   3,
+        "type": "Component Diagram", "type_id": 31,
+        "name": "Structure",
+        "description": [
+                ""
+        ],
+        "order": 65536,
+        "parent_name": "icon-artist overview",
+        "parent": "e1252287-b973-4ef8-b83e-18bc0a4658d4",
+        "uuid": "63f4dcb1-f928-4138-b65b-430cdb62ab54",
+        "elements":
+        [
+          {
+            "id":   9,
+            "node_name": "icon-artist",
+            "node": "31707716-bf0d-44e2-94a3-1305d5c5315e",
+            "uuid": "4f8708d7-8ade-4edc-89c9-1961cded973c"
+          },
+          {
+            "id":   10,
+            "node_name": "render",
+            "node": "ec0de729-88f4-429f-9b10-f0762a4183c7",
+            "uuid": "b5c6ca90-bebc-4472-b120-fbf2c7bb2afd"
+          },
+          {
+            "id":   11,
+            "node_name": "model",
+            "node": "41102a65-f6a8-4e51-a884-2afa4e222de0",
+            "uuid": "95c164a0-1c35-4fdc-9ca1-02af0a6676cb"
+          },
+          {
+            "id":   12,
+            "node_name": "icon_writer",
+            "node": "f0d393cd-2646-4369-b429-4b09712bdb49",
+            "uuid": "a0b2c62d-3c56-4600-9c74-701347b2b624"
+          },
+          {
+            "id":   13,
+            "node_name": "icon_data",
+            "node": "5c91a819-3ba8-4214-b2be-ae0454889a5b",
+            "uuid": "24c77134-ba5c-480b-a047-fd72bb4aaac0"
+          },
+          {
+            "id":   14,
+            "node_name": "render_svg",
+            "node": "0da9c5cf-40ea-410c-8c08-845c2a08df79",
+            "uuid": "c1e7ef04-f34e-4ef4-bfa2-adc6016854db"
+          },
+          {
+            "id":   15,
+            "node_name": "geometry",
+            "node": "18040e78-ed42-4c92-9742-e89b147cd8d5",
+            "uuid": "5e0a7a11-085a-4324-8c4e-755cfb90c6c6"
+          },
+          {
+            "id":   20,
+            "node_name": "main",
+            "node": "4ea42b29-386f-4db4-bb5d-a5087524f0cb",
+            "uuid": "7fb3e036-096d-46a1-b4a8-7311eedd02bf"
+          },
+          {
+            "id":   21,
+            "node_name": "gui_*_icon",
+            "node": "3b7f5dbb-47c6-4ed1-80e7-a6af17bbe55c",
+            "uuid": "fe009fe1-7162-48be-adef-ab5c12b448b5"
+          },
+          {
+            "id":   22,
+            "node_name": "icon/IconSource",
+            "node": "bfc86773-796f-4f50-a7ed-ba4ced0e6564",
+            "uuid": "b24eab9d-1910-4347-90a3-2fec239828d0"
+          },
+          {
+            "id":   25,
+            "node_name": "stream_if",
+            "node": "82c36003-6122-4fa3-ade6-019d6c8dd456",
+            "uuid": "d11079f0-8b00-4d01-bf49-d4def4e98020"
+          },
+          {
+            "id":   26,
+            "node_name": "path_renderer",
+            "node": "c15582be-3da6-456e-9bf2-04fb341ebdd9",
+            "uuid": "c993d155-597c-4bbf-9470-1fd969ea940c"
+          },
+          {
+            "id":   27,
+            "node_name": "render_c",
+            "node": "4d6f4158-0049-4810-bb65-7e2ffeaea998",
+            "uuid": "1388f1b8-bf3c-498b-8be0-f277c77a866e"
+          },
+          {
+            "id":   28,
+            "node_name": "type_*_icon",
+            "node": "cb916bd3-7768-4a82-a3d9-04dcc3d47283",
+            "uuid": "66a8c3f1-8e7c-4aad-a91e-9060275dbfc9"
+          }
+        ]
+      }
+    },
+    {
+      "diagram": {
+        "id":   4,
+        "type": "Communication Diagram", "type_id": 14,
+        "name": "Behavior",
+        "description": [
+                ""
+        ],
+        "order": 98304,
+        "parent_name": "icon-artist overview",
+        "parent": "e1252287-b973-4ef8-b83e-18bc0a4658d4",
+        "uuid": "4b054cc3-99dd-44d1-a41d-78b06c8066fc",
+        "elements":
+        [
+          {
+            "id":   16,
+            "node_name": "icon_writer",
+            "node": "348addb8-501f-4761-b846-b5e17b9f1a96",
+            "uuid": "b647bf11-e80c-4946-9d8b-c2313d8d0498"
+          },
+          {
+            "id":   17,
+            "node_name": "icon_data",
+            "node": "19e782c2-4792-4011-b3db-ca4a88d70a23",
+            "uuid": "ed7db7ba-bbed-4003-8b06-767ebee10268"
+          },
+          {
+            "id":   18,
+            "node_name": "render_svg",
+            "node": "aca5b62d-23e2-4011-808a-9c3389b41616",
+            "uuid": "a02c49ad-f524-4820-a64f-9b251f320f95"
+          },
+          {
+            "id":   19,
+            "node_name": "main",
+            "node": "7fbb0c9c-fcc0-4fc0-ac4a-16c77757ea84",
+            "uuid": "a499210f-74b9-478e-ac14-56777295ef30"
+          },
+          {
+            "id":   23,
+            "node_name": "gui_*_icon",
+            "node": "4488908d-db57-479c-882d-af210f5b2c01",
+            "display_tags": "Gray", "display_flags": 33554432,
+            "uuid": "77fa724a-8bb2-4750-8c08-1bf9308e47ed"
+          }
+        ]
+      }
+    }
+  ]
+  ,
+  "nodes":
+  [
+    {
+      "classifier": {
+        "id":   1,
+        "type": "Subsystem", "type_id": 102,
+        "name": "icon-artist",
+        "description": [
+                ""
+        ],
+        "x_order": -873942120,
+        "y_order": -578347165,
+        "order": -411071867,
+        "uuid": "31707716-bf0d-44e2-94a3-1305d5c5315e",
+        "features":
+        [
+          {
+            "id":   1,
+            "type": "Lifeline", "type_id": 3,
+            "uuid": "5852a6ad-fa1a-473f-a76e-e091ce60aa58"
+          },
+          {
+            "id":   5,
+            "type": "Port", "type_id": 2,
+            "key":  "main()",
+            "description": [
+                    ""
+            ],
+            "order": 484181088,
+            "uuid": "0f576371-50da-499e-b965-891127882c24"
+          }
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   2,
+        "type": "Actor", "type_id": 100,
+        "name": "documentation editor",
+        "description": [
+                ""
+        ],
+        "x_order": -1635827412,
+        "y_order": -732780842,
+        "order": -782230759,
+        "uuid": "1436c2c7-73fd-402e-b44c-a36f3bcc32fa",
+        "features":
+        [
+          {
+            "id":   2,
+            "type": "Lifeline", "type_id": 3,
+            "uuid": "fbd1efc8-b7c8-4150-9912-dc4a122d5d0d"
+          }
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   3,
+        "type": "Use Case", "type_id": 101,
+        "name": "generate set of svg-images with svg-paths",
+        "description": [
+                ""
+        ],
+        "x_order": -845832921,
+        "y_order": -782230759,
+        "order": -368194158,
+        "uuid": "fde446de-0fbe-4596-a13a-220455e92670",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   4,
+        "type": "Use Case", "type_id": 101,
+        "name": "generate docbook showing the svg-paths as text",
+        "description": [
+                ""
+        ],
+        "x_order": 949409084,
+        "y_order": -782230759,
+        "order": -376384566,
+        "uuid": "893cc0c5-0b2c-4e33-bc81-60ae17132ffa",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   5,
+        "type": "Artifact", "type_id": 127,
+        "name": "svg-icons for documentation",
+        "description": [
+                ""
+        ],
+        "x_order": 833429315,
+        "y_order": -732780842,
+        "order": -732780842,
+        "uuid": "162686e4-d0d5-4460-b4a3-3fede23bf93d",
+        "features":
+        [
+          {
+            "id":   3,
+            "type": "Lifeline", "type_id": 3,
+            "uuid": "e90d54ec-7894-47fc-8fcb-893ff449e344"
+          }
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   6,
+        "type": "Artifact", "type_id": 127,
+        "name": "docbook showing text of svg-path elements",
+        "description": [
+                ""
+        ],
+        "x_order": 833429315,
+        "y_order": -411071867,
+        "order": -411071867,
+        "uuid": "47f1d6d5-28c8-41bc-a838-d71380907487",
+        "features":
+        [
+          {
+            "id":   4,
+            "type": "Lifeline", "type_id": 3,
+            "uuid": "f608ca6e-2c76-486b-bc97-724756bef806"
+          }
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   7,
+        "type": "Package", "type_id": 124,
+        "name": "render",
+        "description": [
+                ""
+        ],
+        "x_order": -921600509,
+        "y_order": -608600552,
+        "order": -608600552,
+        "uuid": "ec0de729-88f4-429f-9b10-f0762a4183c7",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   8,
+        "type": "Package", "type_id": 124,
+        "name": "model",
+        "description": [
+                ""
+        ],
+        "x_order": 32981326,
+        "y_order": -623707360,
+        "order": -623707360,
+        "uuid": "41102a65-f6a8-4e51-a884-2afa4e222de0",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   9,
+        "type": "Class", "type_id": 125,
+        "name": "icon_writer",
+        "description": [
+                ""
+        ],
+        "x_order": -1171633862,
+        "y_order": -8454772,
+        "order": -693209781,
+        "uuid": "f0d393cd-2646-4369-b429-4b09712bdb49",
+        "features":
+        [
+          {
+            "id":   6,
+            "type": "Lifeline", "type_id": 3,
+            "uuid": "348addb8-501f-4761-b846-b5e17b9f1a96"
+          }
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   10,
+        "type": "Package", "type_id": 124,
+        "name": "icon_data",
+        "description": [
+                "A set of icons, each can draw itself into a VecRenderer"
+        ],
+        "x_order": 592300588,
+        "y_order": -783273135,
+        "order": -623707360,
+        "uuid": "5c91a819-3ba8-4214-b2be-ae0454889a5b",
+        "features":
+        [
+          {
+            "id":   7,
+            "type": "Lifeline", "type_id": 3,
+            "uuid": "19e782c2-4792-4011-b3db-ca4a88d70a23"
+          }
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   11,
+        "type": "Class", "type_id": 125,
+        "name": "render_svg",
+        "description": [
+                "A VecRenderer transforms drawing commands into svg output."
+        ],
+        "x_order": -1171633862,
+        "y_order": 124360990,
+        "order": 124360990,
+        "uuid": "0da9c5cf-40ea-410c-8c08-845c2a08df79",
+        "features":
+        [
+          {
+            "id":   8,
+            "type": "Lifeline", "type_id": 3,
+            "uuid": "aca5b62d-23e2-4011-808a-9c3389b41616"
+          }
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   12,
+        "type": "Package", "type_id": 124,
+        "name": "geometry",
+        "description": [
+                "A collection of geometric objects and drawing directives"
+        ],
+        "x_order": 129583284,
+        "y_order": 124360990,
+        "order": -542227524,
+        "uuid": "18040e78-ed42-4c92-9742-e89b147cd8d5",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   13,
+        "type": "Class", "type_id": 125,
+        "name": "main",
+        "description": [
+                ""
+        ],
+        "x_order": -1171633862,
+        "y_order": -1301637532,
+        "order": -1301637532,
+        "uuid": "4ea42b29-386f-4db4-bb5d-a5087524f0cb",
+        "features":
+        [
+          {
+            "id":   9,
+            "type": "Lifeline", "type_id": 3,
+            "uuid": "7fbb0c9c-fcc0-4fc0-ac4a-16c77757ea84"
+          },
+          {
+            "id":   10,
+            "type": "Operation", "type_id": 1,
+            "key":  "main()",
+            "description": [
+                    ""
+            ],
+            "order": 32768,
+            "uuid": "55cb9067-a7e4-441a-820c-13d5e21f0766"
+          }
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   14,
+        "type": "Class", "type_id": 125,
+        "name": "gui_*_icon",
+        "description": [
+                ""
+        ],
+        "x_order": 782050949,
+        "y_order": -403888540,
+        "order": 31265024,
+        "uuid": "3b7f5dbb-47c6-4ed1-80e7-a6af17bbe55c",
+        "features":
+        [
+          {
+            "id":   11,
+            "type": "Lifeline", "type_id": 3,
+            "uuid": "4488908d-db57-479c-882d-af210f5b2c01"
+          }
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   15,
+        "type": "Class", "type_id": 125,
+        "name": "icon/IconSource",
+        "description": [
+                ""
+        ],
+        "x_order": 129583284,
+        "y_order": -1301637532,
+        "order": 50186937,
+        "uuid": "bfc86773-796f-4f50-a7ed-ba4ced0e6564",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   16,
+        "type": "Use Case", "type_id": 101,
+        "name": "generate GdkPixBuf images",
+        "description": [
+                ""
+        ],
+        "x_order": -289748453,
+        "y_order": -755233055,
+        "order": -755233055,
+        "uuid": "7853ef51-4d9e-4ecc-9c64-31f73676c0a3",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   17,
+        "type": "Package", "type_id": 124,
+        "name": "stream_if",
+        "description": [
+                ""
+        ],
+        "x_order": -1038514097,
+        "y_order": -1712880322,
+        "order": -1712880322,
+        "uuid": "82c36003-6122-4fa3-ade6-019d6c8dd456",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   18,
+        "type": "Class", "type_id": 125,
+        "name": "path_renderer",
+        "description": [
+                ""
+        ],
+        "x_order": 129583284,
+        "y_order": -8454772,
+        "order": 124360990,
+        "uuid": "c15582be-3da6-456e-9bf2-04fb341ebdd9",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   19,
+        "type": "Class", "type_id": 125,
+        "name": "render_c",
+        "description": [
+                ""
+        ],
+        "x_order": -1093589987,
+        "y_order": 124360990,
+        "order": 68454316,
+        "uuid": "4d6f4158-0049-4810-bb65-7e2ffeaea998",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   20,
+        "type": "Class", "type_id": 125,
+        "name": "type_*_icon",
+        "description": [
+                ""
+        ],
+        "x_order": 782050949,
+        "y_order": -8454772,
+        "order": -142086207,
+        "uuid": "cb916bd3-7768-4a82-a3d9-04dcc3d47283",
+        "features":
+        [
+        ]
+      }
+    }
+  ]
+  ,
+  "edges":
+  [
+    {
+      "relationship": {
+        "id":   1,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -368194158,
+        "from_name": "icon-artist",
+        "from": "31707716-bf0d-44e2-94a3-1305d5c5315e",
+        "to_name": "generate set of svg-images with svg-paths",
+        "to":   "fde446de-0fbe-4596-a13a-220455e92670",
+        "uuid": "e1673a74-f7b6-43d3-ba7f-afcf06c72d65"
+      }
+    },
+    {
+      "relationship": {
+        "id":   2,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -376384566,
+        "from_name": "icon-artist",
+        "from": "31707716-bf0d-44e2-94a3-1305d5c5315e",
+        "to_name": "generate docbook showing the svg-paths as text",
+        "to":   "893cc0c5-0b2c-4e33-bc81-60ae17132ffa",
+        "uuid": "36204ace-9364-4151-a20b-51f84841aa08"
+      }
+    },
+    {
+      "relationship": {
+        "id":   6,
+        "type": "Synchronous Call", "type_id": 221,
+        "name": "generate self-explaining icons",
+        "description": [
+                ""
+        ],
+        "order": 65536,
+        "from_name": "icon-artist",
+        "from_port": "",
+        "from": "5852a6ad-fa1a-473f-a76e-e091ce60aa58",
+        "to_name": "svg-icons for documentation",
+        "to_port": "",
+        "to":   "e90d54ec-7894-47fc-8fcb-893ff449e344",
+        "uuid": "81995180-12b6-4631-bd26-11f2aad9a57a"
+      }
+    },
+    {
+      "relationship": {
+        "id":   7,
+        "type": "Synchronous Call", "type_id": 221,
+        "name": "generate svg-path elements for usage",
+        "description": [
+                ""
+        ],
+        "order": 98304,
+        "from_name": "icon-artist",
+        "from_port": "",
+        "from": "5852a6ad-fa1a-473f-a76e-e091ce60aa58",
+        "to_name": "docbook showing text of svg-path elements",
+        "to_port": "",
+        "to":   "f608ca6e-2c76-486b-bc97-724756bef806",
+        "uuid": "25ed6055-5ac5-499d-88e8-0a27e997f7b1"
+      }
+    },
+    {
+      "relationship": {
+        "id":   8,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -608600552,
+        "from_name": "icon-artist",
+        "from": "31707716-bf0d-44e2-94a3-1305d5c5315e",
+        "to_name": "render",
+        "to":   "ec0de729-88f4-429f-9b10-f0762a4183c7",
+        "uuid": "2688f4ef-c8b0-437a-91fe-714e3068a904"
+      }
+    },
+    {
+      "relationship": {
+        "id":   9,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -623707360,
+        "from_name": "icon-artist",
+        "from": "31707716-bf0d-44e2-94a3-1305d5c5315e",
+        "to_name": "model",
+        "to":   "41102a65-f6a8-4e51-a884-2afa4e222de0",
+        "uuid": "1785e076-88f3-49a0-b08d-bffc5d0ff6de"
+      }
+    },
+    {
+      "relationship": {
+        "id":   23,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 124426526,
+        "from_name": "icon-artist",
+        "from": "31707716-bf0d-44e2-94a3-1305d5c5315e",
+        "to_name": "main",
+        "to":   "4ea42b29-386f-4db4-bb5d-a5087524f0cb",
+        "uuid": "7a12b64d-643f-4db9-9b78-f6c0bdfee29c"
+      }
+    },
+    {
+      "relationship": {
+        "id":   25,
+        "type": "Association", "type_id": 200,
+        "name": "call",
+        "description": [
+                ""
+        ],
+        "order": 124492062,
+        "from_name": "icon-artist",
+        "from_port": "main()",
+        "from": "0f576371-50da-499e-b965-891127882c24",
+        "to_name": "main",
+        "to_port": "main()",
+        "to":   "55cb9067-a7e4-441a-820c-13d5e21f0766",
+        "uuid": "1aef99c1-97dd-4b7b-a4cc-a291833eed1a"
+      }
+    },
+    {
+      "relationship": {
+        "id":   30,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -755233055,
+        "from_name": "icon-artist",
+        "from": "31707716-bf0d-44e2-94a3-1305d5c5315e",
+        "to_name": "generate GdkPixBuf images",
+        "to":   "7853ef51-4d9e-4ecc-9c64-31f73676c0a3",
+        "uuid": "f7e89b0f-c851-47f5-b647-b34f6e8ee065"
+      }
+    },
+    {
+      "relationship": {
+        "id":   32,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -1712880322,
+        "from_name": "icon-artist",
+        "from": "31707716-bf0d-44e2-94a3-1305d5c5315e",
+        "to_name": "stream_if",
+        "to":   "82c36003-6122-4fa3-ade6-019d6c8dd456",
+        "uuid": "f466f060-28cf-4537-a9d5-5df6be0850f1"
+      }
+    },
+    {
+      "relationship": {
+        "id":   34,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1248534434,
+        "from_name": "icon-artist",
+        "from": "31707716-bf0d-44e2-94a3-1305d5c5315e",
+        "to_name": "icon_data",
+        "to":   "5c91a819-3ba8-4214-b2be-ae0454889a5b",
+        "uuid": "f7856cdb-bb6a-47cd-ba9f-242b01f930e7"
+      }
+    },
+    {
+      "relationship": {
+        "id":   3,
+        "type": "Association", "type_id": 200,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 32768,
+        "from_name": "documentation editor",
+        "from": "1436c2c7-73fd-402e-b44c-a36f3bcc32fa",
+        "to_name": "generate set of svg-images with svg-paths",
+        "to":   "fde446de-0fbe-4596-a13a-220455e92670",
+        "uuid": "9324417c-0256-42b3-878b-f5b20412e582"
+      }
+    },
+    {
+      "relationship": {
+        "id":   5,
+        "type": "Synchronous Call", "type_id": 221,
+        "name": "trigger generation of icons",
+        "description": [
+                ""
+        ],
+        "order": 32768,
+        "from_name": "documentation editor",
+        "from_port": "",
+        "from": "fbd1efc8-b7c8-4150-9912-dc4a122d5d0d",
+        "to_name": "icon-artist",
+        "to_port": "",
+        "to":   "5852a6ad-fa1a-473f-a76e-e091ce60aa58",
+        "uuid": "7fc36a80-3b23-4807-8e94-eac8f7354d28"
+      }
+    },
+    {
+      "relationship": {
+        "id":   19,
+        "type": "Association", "type_id": 200,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 65536,
+        "from_name": "documentation editor",
+        "from": "1436c2c7-73fd-402e-b44c-a36f3bcc32fa",
+        "to_name": "generate docbook showing the svg-paths as text",
+        "to":   "893cc0c5-0b2c-4e33-bc81-60ae17132ffa",
+        "uuid": "307a03aa-abde-484c-80e3-0d10564b916a"
+      }
+    },
+    {
+      "relationship": {
+        "id":   31,
+        "type": "Association", "type_id": 200,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 98304,
+        "from_name": "documentation editor",
+        "from": "1436c2c7-73fd-402e-b44c-a36f3bcc32fa",
+        "to_name": "generate GdkPixBuf images",
+        "to":   "7853ef51-4d9e-4ecc-9c64-31f73676c0a3",
+        "uuid": "8dc93418-30ae-4bdb-b3a1-b9b3b83a2311"
+      }
+    },
+    {
+      "relationship": {
+        "id":   10,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -8454772,
+        "from_name": "render",
+        "from": "ec0de729-88f4-429f-9b10-f0762a4183c7",
+        "to_name": "icon_writer",
+        "to":   "f0d393cd-2646-4369-b429-4b09712bdb49",
+        "uuid": "c048cba7-7adb-4202-9075-a3123e65983a"
+      }
+    },
+    {
+      "relationship": {
+        "id":   12,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 124360990,
+        "from_name": "render",
+        "from": "ec0de729-88f4-429f-9b10-f0762a4183c7",
+        "to_name": "render_svg",
+        "to":   "0da9c5cf-40ea-410c-8c08-845c2a08df79",
+        "uuid": "ea197f16-640a-4772-a21e-258963dedaa4"
+      }
+    },
+    {
+      "relationship": {
+        "id":   36,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 68454316,
+        "from_name": "render",
+        "from": "ec0de729-88f4-429f-9b10-f0762a4183c7",
+        "to_name": "render_c",
+        "to":   "4d6f4158-0049-4810-bb65-7e2ffeaea998",
+        "uuid": "ef506241-a361-4643-8ae0-0a39ba600bcd"
+      }
+    },
+    {
+      "relationship": {
+        "id":   27,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 50186937,
+        "from_name": "model",
+        "from": "41102a65-f6a8-4e51-a884-2afa4e222de0",
+        "to_name": "icon/IconSource",
+        "to":   "bfc86773-796f-4f50-a7ed-ba4ced0e6564",
+        "uuid": "843f5c85-4c9d-455e-821e-bb1956e5dd11"
+      }
+    },
+    {
+      "relationship": {
+        "id":   15,
+        "type": "Synchronous Call", "type_id": 221,
+        "name": "3b. icon.generate()",
+        "description": [
+                ""
+        ],
+        "order": 403828622,
+        "from_name": "icon_writer",
+        "from_port": "",
+        "from": "348addb8-501f-4761-b846-b5e17b9f1a96",
+        "to_name": "icon_data",
+        "to_port": "",
+        "to":   "19e782c2-4792-4011-b3db-ca4a88d70a23",
+        "uuid": "dfb93016-fb40-4864-9dd8-31464823bf6a"
+      }
+    },
+    {
+      "relationship": {
+        "id":   16,
+        "type": "Synchronous Call", "type_id": 221,
+        "name": "3a. create renderer for nice icons",
+        "description": [
+                ""
+        ],
+        "order": 107792115,
+        "from_name": "icon_writer",
+        "from_port": "",
+        "from": "348addb8-501f-4761-b846-b5e17b9f1a96",
+        "to_name": "render_svg",
+        "to_port": "",
+        "to":   "aca5b62d-23e2-4011-808a-9c3389b41616",
+        "uuid": "7758991a-e54f-40e4-ba33-65542e4691f8"
+      }
+    },
+    {
+      "relationship": {
+        "id":   17,
+        "type": "Synchronous Call", "type_id": 221,
+        "name": "4a. create renderer for docbook with svg-path",
+        "description": [
+                ""
+        ],
+        "order": 952366855,
+        "from_name": "icon_writer",
+        "from_port": "",
+        "from": "348addb8-501f-4761-b846-b5e17b9f1a96",
+        "to_name": "render_svg",
+        "to_port": "",
+        "to":   "aca5b62d-23e2-4011-808a-9c3389b41616",
+        "uuid": "28285f64-1cc0-4a85-ad93-3c588b47aec2"
+      }
+    },
+    {
+      "relationship": {
+        "id":   18,
+        "type": "Synchronous Call", "type_id": 221,
+        "name": "4b. icon.generate()",
+        "description": [
+                ""
+        ],
+        "order": 1248403362,
+        "from_name": "icon_writer",
+        "from_port": "",
+        "from": "348addb8-501f-4761-b846-b5e17b9f1a96",
+        "to_name": "icon_data",
+        "to_port": "",
+        "to":   "19e782c2-4792-4011-b3db-ca4a88d70a23",
+        "uuid": "ad0d3d27-babf-4dcc-9ff7-2343cd120927"
+      }
+    },
+    {
+      "relationship": {
+        "id":   37,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1248567202,
+        "from_name": "icon_data",
+        "from": "5c91a819-3ba8-4214-b2be-ae0454889a5b",
+        "to_name": "gui_*_icon",
+        "to":   "3b7f5dbb-47c6-4ed1-80e7-a6af17bbe55c",
+        "uuid": "13505a02-9f0e-4fe4-afce-4758de704854"
+      }
+    },
+    {
+      "relationship": {
+        "id":   41,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -142086207,
+        "from_name": "icon_data",
+        "from": "5c91a819-3ba8-4214-b2be-ae0454889a5b",
+        "to_name": "type_*_icon",
+        "to":   "cb916bd3-7768-4a82-a3d9-04dcc3d47283",
+        "uuid": "6ac86c8e-e14e-4cd8-85bb-9ec74c7b25d9"
+      }
+    },
+    {
+      "relationship": {
+        "id":   39,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1248632738,
+        "from_name": "render_svg",
+        "from": "0da9c5cf-40ea-410c-8c08-845c2a08df79",
+        "to_name": "path_renderer",
+        "to":   "c15582be-3da6-456e-9bf2-04fb341ebdd9",
+        "uuid": "7fb20925-b060-412b-a520-11583b3f5287"
+      }
+    },
+    {
+      "relationship": {
+        "id":   21,
+        "type": "Synchronous Call", "type_id": 221,
+        "name": "1. get_icons",
+        "description": [
+                ""
+        ],
+        "order": -1098121302,
+        "from_name": "main",
+        "from_port": "",
+        "from": "7fbb0c9c-fcc0-4fc0-ac4a-16c77757ea84",
+        "to_name": "icon_data",
+        "to_port": "",
+        "to":   "19e782c2-4792-4011-b3db-ca4a88d70a23",
+        "uuid": "386be11e-2ef3-4720-b5d0-edcf6b98e9c6"
+      }
+    },
+    {
+      "relationship": {
+        "id":   22,
+        "type": "Synchronous Call", "type_id": 221,
+        "name": "2. generate_files",
+        "description": [
+                ""
+        ],
+        "order": -462513508,
+        "from_name": "main",
+        "from_port": "",
+        "from": "7fbb0c9c-fcc0-4fc0-ac4a-16c77757ea84",
+        "to_name": "icon_writer",
+        "to_port": "",
+        "to":   "348addb8-501f-4761-b846-b5e17b9f1a96",
+        "uuid": "a1d26167-b0fd-4418-91d9-ce240f1db469"
+      }
+    },
+    {
+      "relationship": {
+        "id":   29,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1248468898,
+        "from_name": "gui_*_icon",
+        "from": "3b7f5dbb-47c6-4ed1-80e7-a6af17bbe55c",
+        "to_name": "icon/IconSource",
+        "to":   "bfc86773-796f-4f50-a7ed-ba4ced0e6564",
+        "uuid": "b97d26d1-0ad9-4acc-8304-df615179f009"
+      }
+    },
+    {
+      "relationship": {
+        "id":   33,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1248501666,
+        "from_name": "stream_if",
+        "from": "82c36003-6122-4fa3-ade6-019d6c8dd456",
+        "to_name": "geometry",
+        "to":   "18040e78-ed42-4c92-9742-e89b147cd8d5",
+        "uuid": "de087f2f-7454-481f-9bc5-b203327197a2"
+      }
+    },
+    {
+      "relationship": {
+        "id":   35,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 124360990,
+        "from_name": "stream_if",
+        "from": "82c36003-6122-4fa3-ade6-019d6c8dd456",
+        "to_name": "path_renderer",
+        "to":   "c15582be-3da6-456e-9bf2-04fb341ebdd9",
+        "uuid": "e1d31f37-7617-413b-9554-8af819fad26d"
+      }
+    },
+    {
+      "relationship": {
+        "id":   38,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1248599970,
+        "from_name": "render_c",
+        "from": "4d6f4158-0049-4810-bb65-7e2ffeaea998",
+        "to_name": "path_renderer",
+        "to":   "c15582be-3da6-456e-9bf2-04fb341ebdd9",
+        "uuid": "caa448bb-b00e-4638-9d59-0ccb9f45a6c1"
+      }
+    },
+    {
+      "relationship": {
+        "id":   42,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1248698274,
+        "from_name": "type_*_icon",
+        "from": "cb916bd3-7768-4a82-a3d9-04dcc3d47283",
+        "to_name": "icon/IconSource",
+        "to":   "bfc86773-796f-4f50-a7ed-ba4ced0e6564",
+        "uuid": "29bcdd15-3dfc-4ffc-a21a-583f32f5bd6a"
+      }
+    }
+  ]
+}

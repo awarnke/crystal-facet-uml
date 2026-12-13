@@ -70,7 +70,7 @@ ideas for future versions:
   [ ] links unclear:
       interactionuse-to-fragment(diag); --> use a DATA_FEATURE_TYPE_LINK
   [?] DATA_CLASSIFIER_TYPE_INTERACTION should exist as element, not be faked from a diagram
-      --> see self_architecture.cfuJ / D0018
+      --> see self_architecture.cfu / D0018
       --> see also SysML where each diaram shows contents of exactly one classifier.
           Maybe Diagrams should habe a link to MainClassifier?
   [?] relationship ends don't have roles nor multiplicities nor dot-notation

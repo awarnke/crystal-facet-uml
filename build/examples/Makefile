@@ -24,13 +24,13 @@ quality/quality.pdf: $(SRCDIR)/quality.cfu
 	[ ! -f /home/andi/Downloads/docbook.xsd ] || xmllint --noout --schema /home/andi/Downloads/docbook.xsd quality/quality.xml
 	(cd quality && dblatex -p ../xsl_params.xsl --type=pdf quality.xml)
 
-self_architecture/self_architecture.html: $(ARCDIR)/self_architecture.cfuJ
+self_architecture/self_architecture.html: $(ARCDIR)/self_architecture.cfu
 	mkdir -p self_architecture
-	crystal-facet-uml -e $(ARCDIR)/self_architecture.cfuJ html self_architecture
+	crystal-facet-uml -e $(ARCDIR)/self_architecture.cfu html self_architecture
 
-self_architecture/self_architecture.pdf: $(ARCDIR)/self_architecture.cfuJ
+self_architecture/self_architecture.pdf: $(ARCDIR)/self_architecture.cfu
 	mkdir -p self_architecture
-	crystal-facet-uml -e $(ARCDIR)/self_architecture.cfuJ docbook self_architecture
+	crystal-facet-uml -e $(ARCDIR)/self_architecture.cfu docbook self_architecture
 	[ ! -f /home/andi/Downloads/docbook.xsd ] || xmllint --noout --schema /home/andi/Downloads/docbook.xsd self_architecture/self_architecture.xml
 	(cd self_architecture && dblatex -p ../xsl_params.xsl --type=pdf self_architecture.xml)
 

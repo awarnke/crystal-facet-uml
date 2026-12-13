@@ -3,9 +3,9 @@ all: all_export_test pencil_tests/pencil_tests.html
 
 SRCDIR=.
 
-pencil_tests/pencil_tests.html: $(SRCDIR)/pencil_tests.cfuJ
+pencil_tests/pencil_tests.html: $(SRCDIR)/pencil_tests.cfu
 	mkdir -p pencil_tests
-	crystal-facet-uml -e $(SRCDIR)/pencil_tests.cfuJ html pencil_tests
+	crystal-facet-uml -e $(SRCDIR)/pencil_tests.cfu html pencil_tests
 
 .PHONY: all_export_test
 all_export_test: export_test/export_test_08_block.xmi export_test/export_test_10_constraint.xmi export_test/export_test_11_class.xmi export_test/export_test_11_component.xmi export_test/ export_test/export_test_12_package.xmi export_test/export_test_12_profile.xmi export_test/export_test_14_state.xmi export_test/export_test_15_activity.xmi export_test/export_test_16_requirement.xmi export_test/export_test_17_sequence.xmi export_test/export_test_17_interaction.xmi export_test/export_test_18_usecase.xmi export_test/export_test_19_deployment.xmi
