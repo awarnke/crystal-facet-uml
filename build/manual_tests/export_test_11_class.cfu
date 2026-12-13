@@ -3,47 +3,47 @@
     "encoding": "utf-8",
     "structure_format": "rfc-8259 w/o hexadecimal escapes",
     "format": "cfu-json",
-    "major_version": 1,
-    "minor_version": 3,
+    "major_version": 2,
+    "minor_version": 0,
     "generator_name": "crystal-facet-uml",
-    "generator_version": "1.70.0-pre2"
+    "generator_version": "1.72.0"
   }
   ,
   "views":
   [
     {
       "diagram": {
-        "id": 1,
-        "type": "Class Diagram", "diagram_type": 34,
+        "id":   1,
+        "type": "Class Diagram", "type_id": 34,
         "name": "Classes",
         "description": [
                 ""
         ],
-        "list_order": 0,
+        "order": 0,
         "uuid": "86e581c9-6a2f-4204-a622-71d5b8670f21",
-        "diagramelements":
+        "elements":
         [
           {
-            "id": 1,
-            "classifier_name": "Cow",
+            "id":   1,
+            "node_name": "Cow",
             "node": "e4ed4476-96b1-409b-bdcd-26ee94fe5b7f",
             "uuid": "260bcc75-04e6-402c-9082-79c909ec9e1f"
           },
           {
-            "id": 2,
-            "classifier_name": "Grass",
+            "id":   2,
+            "node_name": "Grass",
             "node": "1b2ce18f-77e2-47ab-bd33-8133e9dd7b59",
             "uuid": "7cdcb7a0-bceb-4d5f-8db2-93ad58cb49f4"
           },
           {
-            "id": 3,
-            "classifier_name": "Animal",
+            "id":   3,
+            "node_name": "Animal",
             "node": "c18dc8ab-07da-4dc4-8f05-5d59d6f92122",
             "uuid": "65b1b9f8-fecd-4148-bda1-981c5a0e53b6"
           },
           {
-            "id": 4,
-            "classifier_name": "Roots",
+            "id":   4,
+            "node_name": "Roots",
             "node": "36474e57-c6cc-43df-96d5-e3e2d89915da",
             "uuid": "0a49c3ce-2293-4432-a472-cef35046b6e2"
           }
@@ -56,37 +56,37 @@
   [
     {
       "classifier": {
-        "id": 1,
-        "type": "Class", "main_type": 125,
+        "id":   1,
+        "type": "Class", "type_id": 125,
         "name": "Cow",
         "description": [
                 ""
         ],
         "x_order": -645756114,
         "y_order": -353608965,
-        "list_order": -353608965,
+        "order": -353608965,
         "uuid": "e4ed4476-96b1-409b-bdcd-26ee94fe5b7f",
         "features":
         [
           {
-            "id": 1,
-            "type": "Property", "main_type": 0,
-            "key": "num_horns",
+            "id":   1,
+            "type": "Property", "type_id": 0,
+            "key":  "num_horns",
             "value": "uint32_t",
             "description": [
-                ""
+                    ""
             ],
-            "list_order": 32768,
+            "order": 32768,
             "uuid": "da5cfcd6-4cc9-4776-922b-1d8da03dc682"
           },
           {
-            "id": 2,
-            "type": "Operation", "main_type": 1,
-            "key": "wait(hours: int)",
+            "id":   2,
+            "type": "Operation", "type_id": 1,
+            "key":  "wait(hours: int)",
             "description": [
-                ""
+                    ""
             ],
-            "list_order": 65536,
+            "order": 65536,
             "uuid": "68b2c9a3-827d-4873-9182-6cd528d13d9e"
           }
         ]
@@ -94,8 +94,8 @@
     },
     {
       "classifier": {
-        "id": 2,
-        "type": "Class", "main_type": 125,
+        "id":   2,
+        "type": "Class", "type_id": 125,
         "stereotype": "environment",
         "name": "Grass",
         "description": [
@@ -103,7 +103,7 @@
         ],
         "x_order": 1296391433,
         "y_order": -609219311,
-        "list_order": -609219311,
+        "order": -609219311,
         "uuid": "1b2ce18f-77e2-47ab-bd33-8133e9dd7b59",
         "features":
         [
@@ -112,15 +112,15 @@
     },
     {
       "classifier": {
-        "id": 3,
-        "type": "Class", "main_type": 125,
+        "id":   3,
+        "type": "Class", "type_id": 125,
         "name": "Animal",
         "description": [
                 ""
         ],
         "x_order": -920306520,
         "y_order": -799819921,
-        "list_order": -799819921,
+        "order": -799819921,
         "uuid": "c18dc8ab-07da-4dc4-8f05-5d59d6f92122",
         "features":
         [
@@ -129,15 +129,15 @@
     },
     {
       "classifier": {
-        "id": 4,
-        "type": "Class", "main_type": 125,
+        "id":   4,
+        "type": "Class", "type_id": 125,
         "name": "Roots",
         "description": [
                 ""
         ],
         "x_order": 1309177642,
         "y_order": -783270081,
-        "list_order": -783270081,
+        "order": -783270081,
         "uuid": "36474e57-c6cc-43df-96d5-e3e2d89915da",
         "features":
         [
@@ -150,49 +150,49 @@
   [
     {
       "relationship": {
-        "id": 1,
-        "type": "Association", "main_type": 200,
+        "id":   1,
+        "type": "Association", "type_id": 200,
         "name": "eat",
         "description": [
                 ""
         ],
-        "list_order": 32768,
-        "from_classifier_name": "Cow",
-        "from_node": "e4ed4476-96b1-409b-bdcd-26ee94fe5b7f",
-        "to_classifier_name": "Grass",
-        "to_node": "1b2ce18f-77e2-47ab-bd33-8133e9dd7b59",
+        "order": 32768,
+        "from_name": "Cow",
+        "from": "e4ed4476-96b1-409b-bdcd-26ee94fe5b7f",
+        "to_name": "Grass",
+        "to":   "1b2ce18f-77e2-47ab-bd33-8133e9dd7b59",
         "uuid": "ae76fcc7-c7cc-4508-a7d2-7ded2baddc9a"
       }
     },
     {
       "relationship": {
-        "id": 2,
-        "type": "Generalization", "main_type": 210,
+        "id":   2,
+        "type": "Generalization", "type_id": 210,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": 65536,
-        "from_classifier_name": "Cow",
-        "from_node": "e4ed4476-96b1-409b-bdcd-26ee94fe5b7f",
-        "to_classifier_name": "Animal",
-        "to_node": "c18dc8ab-07da-4dc4-8f05-5d59d6f92122",
+        "order": 65536,
+        "from_name": "Cow",
+        "from": "e4ed4476-96b1-409b-bdcd-26ee94fe5b7f",
+        "to_name": "Animal",
+        "to":   "c18dc8ab-07da-4dc4-8f05-5d59d6f92122",
         "uuid": "b56bb346-8879-41cd-a3c8-8fbdd9d6f098"
       }
     },
     {
       "relationship": {
-        "id": 3,
-        "type": "Composition", "main_type": 202,
+        "id":   3,
+        "type": "Composition", "type_id": 202,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": 98304,
-        "from_classifier_name": "Grass",
-        "from_node": "1b2ce18f-77e2-47ab-bd33-8133e9dd7b59",
-        "to_classifier_name": "Roots",
-        "to_node": "36474e57-c6cc-43df-96d5-e3e2d89915da",
+        "order": 98304,
+        "from_name": "Grass",
+        "from": "1b2ce18f-77e2-47ab-bd33-8133e9dd7b59",
+        "to_name": "Roots",
+        "to":   "36474e57-c6cc-43df-96d5-e3e2d89915da",
         "uuid": "e1c8bac0-324a-429f-a15e-e4473db39c24"
       }
     }

@@ -349,7 +349,8 @@
         "type": "List", "diagram_type": 0,
         "name": "Constraints",
         "description": [
-                ""
+                "This section lists the outer, given contraints that need to be adhered in order ",
+                "to operate the intended operation context."
         ],
         "list_order": 32768,
         "parent_name": "crystal-facet-uml Architecture",
@@ -479,7 +480,11 @@
         "stereotype": "context",
         "name": "Base classes of UML ",
         "description": [
-                "This diagram shows the base classes of the UML "
+                "This diagram shows the base classes of the UML:\n",
+                "- Element\n",
+                "- Relationship\n",
+                "- Comment\n",
+                "- Image"
         ],
         "list_order": 0,
         "parent_name": "UML/SysML Overview",
@@ -547,7 +552,9 @@
         "stereotype": "context",
         "name": "UML Classifier Ancestors",
         "description": [
-                "description: see http://www.omg.org/spec/UML/2.5"
+                "This diagram shows the ancestor classes of a Classifier.\n",
+                "\n",
+                "see http://www.omg.org/spec/UML/2.5"
         ],
         "list_order": 0,
         "parent_name": "Base classes of UML ",
@@ -619,7 +626,10 @@
         "stereotype": "context",
         "name": "UML Structural Elements (Non-Classifiers)",
         "description": [
-                ""
+                "This diagram shows the ancester classes of \n",
+                "- Package\n",
+                "- Node\n",
+                "- Artifact "
         ],
         "list_order": 0,
         "parent_name": "UML Classifier Ancestors",
@@ -697,7 +707,7 @@
         "stereotype": "context",
         "name": "UML Structure: Classifier Descendants",
         "description": [
-                ""
+                "This diagram shows the structural decendant classes of a Classifier"
         ],
         "list_order": 16384,
         "parent_name": "UML Classifier Ancestors",
@@ -779,7 +789,7 @@
         "stereotype": "context",
         "name": "UML Classifier Behavioral Descendants",
         "description": [
-                ""
+                "This diagram shows the behavioral decendant classes of a Classifier"
         ],
         "list_order": 32768,
         "parent_name": "UML Classifier Ancestors",
@@ -868,7 +878,7 @@
         "stereotype": "context",
         "name": "UML Feature Ancestors",
         "description": [
-                ""
+                "This diagram shows the ancestor classes of a Feature."
         ],
         "list_order": 0,
         "parent_name": "Base classes of UML ",
@@ -918,7 +928,7 @@
         "stereotype": "context",
         "name": "UML Feature Descendants",
         "description": [
-                ""
+                "This diagram shows the decendant classes of a Feature."
         ],
         "list_order": 0,
         "parent_name": "UML Feature Ancestors",
@@ -1057,7 +1067,7 @@
         "stereotype": "context",
         "name": "Context And Scope",
         "description": [
-                ""
+                "This section lists the intended interactions with external entities."
         ],
         "list_order": 65536,
         "parent_name": "crystal-facet-uml Architecture",
@@ -1165,7 +1175,7 @@
         "name": "Solution Strategy",
         "description": [
                 "During operation, \n",
-                "crystal-facet-uml runs as application\n",
+                "crystal-facet-uml runs as local application\n",
                 "based on the libraries sqlite and gtk."
         ],
         "list_order": 98304,
@@ -2584,7 +2594,7 @@
         "description": [
                 ""
         ],
-        "list_order": 49152,
+        "list_order": 57344,
         "parent_name": "gui: Black Box View",
         "parent": "d0781a12-5f3c-4f27-beb1-304e32682578",
         "uuid": "65463912-947e-4e45-9d91-38b47fae6ae9",
@@ -3400,7 +3410,8 @@
         "type": "Class Diagram", "diagram_type": 34,
         "name": "pencil detailed structure",
         "description": [
-                ""
+                "This diagram shows the relation between the layouter classes and the painter ",
+                "classes."
         ],
         "list_order": 0,
         "parent_name": "pencil: White Box View",
@@ -4734,7 +4745,11 @@
         "type": "Interation Overview Diagram", "diagram_type": 17,
         "name": "Runtime View",
         "description": [
-                ""
+                "This section shows the intended behaviour of\n",
+                "- operation modes\n",
+                "- concept for multithreading\n",
+                "   (not yet implemented)\n",
+                "- opening and closing database files"
         ],
         "list_order": 147456,
         "parent_name": "crystal-facet-uml Architecture",
@@ -5237,7 +5252,8 @@
         "type": "Component Diagram", "diagram_type": 31,
         "name": "Deployment View",
         "description": [
-                ""
+                "This section shows the deployment of the crystal-facet-uml application and its ",
+                "interfacing artifacts onto the nodes of the operating context."
         ],
         "list_order": 212992,
         "parent_name": "crystal-facet-uml Architecture",
@@ -7229,7 +7245,8 @@
         "type": "List", "diagram_type": 0,
         "name": "Risks and Technical Debt",
         "description": [
-                ""
+                "This section lists the risks where the selected design alternative may not meet ",
+                "the expectations on the system in use."
         ],
         "list_order": 327680,
         "parent_name": "crystal-facet-uml Architecture",

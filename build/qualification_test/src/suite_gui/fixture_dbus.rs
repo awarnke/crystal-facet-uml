@@ -2,13 +2,13 @@
 //! gui of crystal-facet-uml.
 
 use atspi::{
-    AccessibilityConnection,
     proxy::accessible::{AccessibleProxy, ObjectRefExt},
     proxy::action::ActionProxy,
+    AccessibilityConnection,
 };
 use std::collections::VecDeque;
 use std::error::Error;
-use zbus::{Connection, proxy::CacheProperties};
+use zbus::{proxy::CacheProperties, Connection};
 
 const PROXY_DESTINATION: &str = "org.a11y.atspi.Registry";
 const PROXY_PATH: &str = "/org/a11y/atspi/accessible/root";
@@ -115,9 +115,7 @@ where
             action.do_action(0).await.unwrap();
             println!("Triggered GSignal via AT-SPI!");
             Ok(())
-        }
-        else
-        {
+        } else {
             Err(())
         }
     }

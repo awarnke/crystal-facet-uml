@@ -3,48 +3,48 @@
     "encoding": "utf-8",
     "structure_format": "rfc-8259 w/o hexadecimal escapes",
     "format": "cfu-json",
-    "major_version": 1,
-    "minor_version": 3,
+    "major_version": 2,
+    "minor_version": 0,
     "generator_name": "crystal-facet-uml",
-    "generator_version": "1.70.0-pre2"
+    "generator_version": "1.72.0"
   }
   ,
   "views":
   [
     {
       "diagram": {
-        "id": 1,
-        "type": "State Diagram", "diagram_type": 12,
+        "id":   1,
+        "type": "State Diagram", "type_id": 12,
         "name": "Statemachine",
         "description": [
                 ""
         ],
-        "list_order": 0,
+        "order": 0,
         "uuid": "47ef61f4-e821-429b-8b36-8b18505a39f6",
-        "diagramelements":
+        "elements":
         [
           {
-            "id": 1,
-            "classifier_name": "Event Queue States",
+            "id":   1,
+            "node_name": "Event Queue States",
             "node": "0798ed6a-e59c-4e9f-aa9d-a0c235dcb550",
             "display_tags": "Gray", "display_flags": 33554432,
             "uuid": "e0dba5c3-a31b-4354-8077-2bb75e5ad74e"
           },
           {
-            "id": 2,
-            "classifier_name": "queue::idle",
+            "id":   2,
+            "node_name": "queue::idle",
             "node": "72e7170a-7c42-4def-a3fb-00e314f93bac",
             "uuid": "407dd1f9-0875-4c09-8113-c7d0ef938c9f"
           },
           {
-            "id": 3,
-            "classifier_name": "queue::init",
+            "id":   3,
+            "node_name": "queue::init",
             "node": "3817cad2-26de-48d6-8f5b-bed1c54e6dce",
             "uuid": "a742ca32-e0fd-4962-b6ae-f634a21bf2fd"
           },
           {
-            "id": 4,
-            "classifier_name": "queue::end",
+            "id":   4,
+            "node_name": "queue::end",
             "node": "4ba2152a-93f7-4bd5-994d-d6c7efa4c937",
             "uuid": "43d4b82b-83e0-4440-ac8e-02d5737b0cbd"
           }
@@ -57,15 +57,15 @@
   [
     {
       "classifier": {
-        "id": 1,
-        "type": "State", "main_type": 111,
+        "id":   1,
+        "type": "State", "type_id": 111,
         "name": "Event Queue States",
         "description": [
                 ""
         ],
         "x_order": -594444815,
         "y_order": -302281157,
-        "list_order": -302281157,
+        "order": -302281157,
         "uuid": "0798ed6a-e59c-4e9f-aa9d-a0c235dcb550",
         "features":
         [
@@ -74,15 +74,15 @@
     },
     {
       "classifier": {
-        "id": 2,
-        "type": "State", "main_type": 111,
+        "id":   2,
+        "type": "State", "type_id": 111,
         "name": "queue::idle",
         "description": [
                 ""
         ],
         "x_order": -594444815,
         "y_order": -267949958,
-        "list_order": -148682013,
+        "order": -148682013,
         "uuid": "72e7170a-7c42-4def-a3fb-00e314f93bac",
         "features":
         [
@@ -91,15 +91,15 @@
     },
     {
       "classifier": {
-        "id": 3,
-        "type": "Initial Node", "main_type": 151,
+        "id":   3,
+        "type": "Initial Node", "type_id": 151,
         "name": "queue::init",
         "description": [
                 ""
         ],
         "x_order": -1017026547,
         "y_order": -267949958,
-        "list_order": -267949958,
+        "order": -267949958,
         "uuid": "3817cad2-26de-48d6-8f5b-bed1c54e6dce",
         "features":
         [
@@ -108,15 +108,15 @@
     },
     {
       "classifier": {
-        "id": 4,
-        "type": "Final Node", "main_type": 152,
+        "id":   4,
+        "type": "Final Node", "type_id": 152,
         "name": "queue::end",
         "description": [
                 ""
         ],
         "x_order": -311370751,
         "y_order": -267949958,
-        "list_order": -283181256,
+        "order": -283181256,
         "uuid": "4ba2152a-93f7-4bd5-994d-d6c7efa4c937",
         "features":
         [
@@ -129,81 +129,81 @@
   [
     {
       "relationship": {
-        "id": 1,
-        "type": "Containment", "main_type": 300,
+        "id":   1,
+        "type": "Containment", "type_id": 300,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": -148682013,
-        "from_classifier_name": "Event Queue States",
-        "from_node": "0798ed6a-e59c-4e9f-aa9d-a0c235dcb550",
-        "to_classifier_name": "queue::idle",
-        "to_node": "72e7170a-7c42-4def-a3fb-00e314f93bac",
+        "order": -148682013,
+        "from_name": "Event Queue States",
+        "from": "0798ed6a-e59c-4e9f-aa9d-a0c235dcb550",
+        "to_name": "queue::idle",
+        "to":   "72e7170a-7c42-4def-a3fb-00e314f93bac",
         "uuid": "2ed8a53f-bcd3-4828-85c0-b73ca7714aa7"
       }
     },
     {
       "relationship": {
-        "id": 2,
-        "type": "Containment", "main_type": 300,
+        "id":   2,
+        "type": "Containment", "type_id": 300,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": -267949958,
-        "from_classifier_name": "Event Queue States",
-        "from_node": "0798ed6a-e59c-4e9f-aa9d-a0c235dcb550",
-        "to_classifier_name": "queue::init",
-        "to_node": "3817cad2-26de-48d6-8f5b-bed1c54e6dce",
+        "order": -267949958,
+        "from_name": "Event Queue States",
+        "from": "0798ed6a-e59c-4e9f-aa9d-a0c235dcb550",
+        "to_name": "queue::init",
+        "to":   "3817cad2-26de-48d6-8f5b-bed1c54e6dce",
         "uuid": "b6d68223-1c84-4bef-9f38-bea4fd54b51a"
       }
     },
     {
       "relationship": {
-        "id": 3,
-        "type": "Containment", "main_type": 300,
+        "id":   3,
+        "type": "Containment", "type_id": 300,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": -283181256,
-        "from_classifier_name": "Event Queue States",
-        "from_node": "0798ed6a-e59c-4e9f-aa9d-a0c235dcb550",
-        "to_classifier_name": "queue::end",
-        "to_node": "4ba2152a-93f7-4bd5-994d-d6c7efa4c937",
+        "order": -283181256,
+        "from_name": "Event Queue States",
+        "from": "0798ed6a-e59c-4e9f-aa9d-a0c235dcb550",
+        "to_name": "queue::end",
+        "to":   "4ba2152a-93f7-4bd5-994d-d6c7efa4c937",
         "uuid": "43d340c0-0317-439f-be00-54b3ec3c9c57"
       }
     },
     {
       "relationship": {
-        "id": 5,
-        "type": "Control Flow", "main_type": 240,
+        "id":   5,
+        "type": "Control Flow", "type_id": 240,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": 65536,
-        "from_classifier_name": "queue::idle",
-        "from_node": "72e7170a-7c42-4def-a3fb-00e314f93bac",
-        "to_classifier_name": "queue::end",
-        "to_node": "4ba2152a-93f7-4bd5-994d-d6c7efa4c937",
+        "order": 65536,
+        "from_name": "queue::idle",
+        "from": "72e7170a-7c42-4def-a3fb-00e314f93bac",
+        "to_name": "queue::end",
+        "to":   "4ba2152a-93f7-4bd5-994d-d6c7efa4c937",
         "uuid": "855700a3-6fb7-43c5-8392-4cc5cc55f982"
       }
     },
     {
       "relationship": {
-        "id": 4,
-        "type": "Control Flow", "main_type": 240,
+        "id":   4,
+        "type": "Control Flow", "type_id": 240,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": 32768,
-        "from_classifier_name": "queue::init",
-        "from_node": "3817cad2-26de-48d6-8f5b-bed1c54e6dce",
-        "to_classifier_name": "queue::idle",
-        "to_node": "72e7170a-7c42-4def-a3fb-00e314f93bac",
+        "order": 32768,
+        "from_name": "queue::init",
+        "from": "3817cad2-26de-48d6-8f5b-bed1c54e6dce",
+        "to_name": "queue::idle",
+        "to":   "72e7170a-7c42-4def-a3fb-00e314f93bac",
         "uuid": "6ab28de8-db41-47a5-bf23-9d0bfcfe9490"
       }
     }

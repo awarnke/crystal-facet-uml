@@ -1,0 +1,424 @@
+{
+  "head": {
+    "encoding": "utf-8",
+    "structure_format": "rfc-8259 w/o hexadecimal escapes",
+    "format": "cfu-json",
+    "major_version": 2,
+    "minor_version": 0,
+    "generator_name": "crystal-facet-uml",
+    "generator_version": "1.72.0"
+  }
+  ,
+  "views":
+  [
+    {
+      "diagram": {
+        "id":   1,
+        "type": "Component Diagram", "type_id": 31,
+        "name": "Component",
+        "description": [
+                ""
+        ],
+        "order": 0,
+        "uuid": "1efb16b7-2898-4b10-b654-f2014858755c",
+        "elements":
+        [
+          {
+            "id":   1,
+            "node_name": "AngleSteering",
+            "node": "8190a2ed-df2e-4427-8eaa-0272cd62149a",
+            "uuid": "eff98c05-9373-4ae6-99e7-ed605622f0da"
+          },
+          {
+            "id":   2,
+            "node_name": "InputValidation 3",
+            "node": "fd0946a1-1d3e-4e41-bd30-fa769cab9b1c",
+            "uuid": "54955972-ffbf-4e70-955e-d706e781fcdf"
+          },
+          {
+            "id":   3,
+            "node_name": "Monitor",
+            "node": "c30af80c-6003-4fc9-93e9-c6f1c9616d65",
+            "uuid": "78e93a20-b0b3-46e0-a7a2-5f477306472f"
+          },
+          {
+            "id":   4,
+            "node_name": "Controller 3",
+            "node": "aa14f390-2c27-4aea-9bf7-d32f8e9bd0b8",
+            "uuid": "b3012fb2-aaec-488d-a3ae-2459d3d2e12b"
+          }
+        ]
+      }
+    }
+  ]
+  ,
+  "nodes":
+  [
+    {
+      "classifier": {
+        "id":   1,
+        "type": "Component", "type_id": 121,
+        "name": "AngleSteering",
+        "description": [
+                ""
+        ],
+        "x_order": -439936449,
+        "y_order": -1936952551,
+        "order": -1936952551,
+        "uuid": "8190a2ed-df2e-4427-8eaa-0272cd62149a",
+        "features":
+        [
+          {
+            "id":   1,
+            "type": "Required Interface", "type_id": 5,
+            "key":  "in_direction",
+            "description": [
+                    ""
+            ],
+            "order": 280175704,
+            "uuid": "b1e21fc9-7aca-44ea-85fa-a46ac7af7f01"
+          },
+          {
+            "id":   2,
+            "type": "Required Interface", "type_id": 5,
+            "key":  "actual_time",
+            "description": [
+                    ""
+            ],
+            "order": 870629984,
+            "uuid": "af341dd3-43c8-4d58-a8aa-52797ad7b08e"
+          },
+          {
+            "id":   4,
+            "type": "Port", "type_id": 2,
+            "key":  "8847",
+            "value": "IP-Port",
+            "description": [
+                    ""
+            ],
+            "order": 865619926,
+            "uuid": "c0c78363-1861-4d25-a394-33ce9916bf06"
+          },
+          {
+            "id":   5,
+            "type": "Port", "type_id": 2,
+            "key":  "8443",
+            "value": "IP-Port",
+            "description": [
+                    ""
+            ],
+            "order": 288010113,
+            "uuid": "a657415a-8f4a-4326-a321-31bd65a136bc"
+          },
+          {
+            "id":   7,
+            "type": "Port", "type_id": 2,
+            "key":  "8851",
+            "value": "IP-Port",
+            "description": [
+                    ""
+            ],
+            "order": -1301753217,
+            "uuid": "16d642ad-1f28-4c3a-859e-de400fa737e7"
+          },
+          {
+            "id":   8,
+            "type": "Provided Interface", "type_id": 4,
+            "key":  "Motor Control",
+            "description": [
+                    ""
+            ],
+            "order": -1309331123,
+            "uuid": "9c6a12b4-fa76-419c-b2cd-a8842527dc9e"
+          }
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   2,
+        "type": "Part", "type_id": 122,
+        "name": "InputValidation 3",
+        "description": [
+                ""
+        ],
+        "x_order": -528241109,
+        "y_order": -1858272165,
+        "order": -1858272165,
+        "uuid": "fd0946a1-1d3e-4e41-bd30-fa769cab9b1c",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   3,
+        "type": "Component", "type_id": 121,
+        "name": "Monitor",
+        "description": [
+                ""
+        ],
+        "x_order": -528241109,
+        "y_order": 94796312,
+        "order": -1926954261,
+        "uuid": "c30af80c-6003-4fc9-93e9-c6f1c9616d65",
+        "features":
+        [
+          {
+            "id":   3,
+            "type": "Required Interface", "type_id": 5,
+            "key":  "in_direction",
+            "description": [
+                    ""
+            ],
+            "order": 562517579,
+            "uuid": "1c8c3d53-571e-407a-8e17-1cc0541ea909"
+          },
+          {
+            "id":   6,
+            "type": "Port", "type_id": 2,
+            "key":  "9000",
+            "value": "IP-Port",
+            "description": [
+                    ""
+            ],
+            "order": 487798996,
+            "uuid": "8f1dbfaf-e59a-44fc-b8d8-4d9d51fa9f63"
+          },
+          {
+            "id":   9,
+            "type": "Port", "type_id": 2,
+            "key":  "8852",
+            "value": "IP-Port",
+            "description": [
+                    ""
+            ],
+            "order": -1598512674,
+            "uuid": "1dffa6f4-f251-4c1a-935f-ee9b3046515f"
+          },
+          {
+            "id":   10,
+            "type": "Provided Interface", "type_id": 4,
+            "key":  "Emergency Stop",
+            "description": [
+                    ""
+            ],
+            "order": -1505162650,
+            "uuid": "80c36a9a-2ec6-421b-b55b-e3e62a3067e7"
+          }
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   4,
+        "type": "Part", "type_id": 122,
+        "name": "Controller 3",
+        "description": [
+                ""
+        ],
+        "x_order": -528241109,
+        "y_order": -1930640142,
+        "order": -1930640142,
+        "uuid": "aa14f390-2c27-4aea-9bf7-d32f8e9bd0b8",
+        "features":
+        [
+        ]
+      }
+    }
+  ]
+  ,
+  "edges":
+  [
+    {
+      "relationship": {
+        "id":   1,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -1858272165,
+        "from_name": "AngleSteering",
+        "from": "8190a2ed-df2e-4427-8eaa-0272cd62149a",
+        "to_name": "InputValidation 3",
+        "to":   "fd0946a1-1d3e-4e41-bd30-fa769cab9b1c",
+        "uuid": "d0c2d1b7-bdb5-48cc-ae76-edffa39a039d"
+      }
+    },
+    {
+      "relationship": {
+        "id":   2,
+        "type": "Communication Path", "type_id": 230,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 32768,
+        "from_name": "AngleSteering",
+        "from_port": "in_direction",
+        "from": "b1e21fc9-7aca-44ea-85fa-a46ac7af7f01",
+        "to_name": "AngleSteering",
+        "to_port": "8443",
+        "to":   "a657415a-8f4a-4326-a321-31bd65a136bc",
+        "uuid": "a4bbeb87-40e4-4b6b-8be3-c4265913bbc9"
+      }
+    },
+    {
+      "relationship": {
+        "id":   4,
+        "type": "Communication Path", "type_id": 230,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 98304,
+        "from_name": "AngleSteering",
+        "from_port": "8443",
+        "from": "a657415a-8f4a-4326-a321-31bd65a136bc",
+        "to_name": "InputValidation 3",
+        "to":   "fd0946a1-1d3e-4e41-bd30-fa769cab9b1c",
+        "uuid": "c6380424-5b38-469e-ba6f-bcb174c1d651"
+      }
+    },
+    {
+      "relationship": {
+        "id":   5,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -1930640142,
+        "from_name": "AngleSteering",
+        "from": "8190a2ed-df2e-4427-8eaa-0272cd62149a",
+        "to_name": "Controller 3",
+        "to":   "aa14f390-2c27-4aea-9bf7-d32f8e9bd0b8",
+        "uuid": "97a9f4a5-8249-40e1-a29c-20a9e113be0a"
+      }
+    },
+    {
+      "relationship": {
+        "id":   8,
+        "type": "Communication Path", "type_id": 230,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 196608,
+        "from_name": "AngleSteering",
+        "from_port": "Motor Control",
+        "from": "9c6a12b4-fa76-419c-b2cd-a8842527dc9e",
+        "to_name": "AngleSteering",
+        "to_port": "8851",
+        "to":   "16d642ad-1f28-4c3a-859e-de400fa737e7",
+        "uuid": "2fc07347-edbb-4578-a839-bae60c0dae92"
+      }
+    },
+    {
+      "relationship": {
+        "id":   11,
+        "type": "Communication Path", "type_id": 230,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 294912,
+        "from_name": "AngleSteering",
+        "from_port": "8847",
+        "from": "c0c78363-1861-4d25-a394-33ce9916bf06",
+        "to_name": "InputValidation 3",
+        "to":   "fd0946a1-1d3e-4e41-bd30-fa769cab9b1c",
+        "uuid": "65c738f0-33d7-4aed-84aa-b33050c07b2c"
+      }
+    },
+    {
+      "relationship": {
+        "id":   12,
+        "type": "Communication Path", "type_id": 230,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 327680,
+        "from_name": "AngleSteering",
+        "from_port": "actual_time",
+        "from": "af341dd3-43c8-4d58-a8aa-52797ad7b08e",
+        "to_name": "AngleSteering",
+        "to_port": "8847",
+        "to":   "c0c78363-1861-4d25-a394-33ce9916bf06",
+        "uuid": "f0409432-a9a5-44bd-8ff0-d89dcf31a266"
+      }
+    },
+    {
+      "relationship": {
+        "id":   6,
+        "type": "Communication Path", "type_id": 230,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 131072,
+        "from_name": "InputValidation 3",
+        "from": "fd0946a1-1d3e-4e41-bd30-fa769cab9b1c",
+        "to_name": "Controller 3",
+        "to":   "aa14f390-2c27-4aea-9bf7-d32f8e9bd0b8",
+        "uuid": "0899459f-2751-4804-8417-26a0299879ea"
+      }
+    },
+    {
+      "relationship": {
+        "id":   9,
+        "type": "Communication Path", "type_id": 230,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 229376,
+        "from_name": "Monitor",
+        "from_port": "Emergency Stop",
+        "from": "80c36a9a-2ec6-421b-b55b-e3e62a3067e7",
+        "to_name": "Monitor",
+        "to_port": "8852",
+        "to":   "1dffa6f4-f251-4c1a-935f-ee9b3046515f",
+        "uuid": "ad5c3039-92f1-4ea1-9d7a-00aebb991d13"
+      }
+    },
+    {
+      "relationship": {
+        "id":   10,
+        "type": "Communication Path", "type_id": 230,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 262144,
+        "from_name": "Monitor",
+        "from_port": "in_direction",
+        "from": "1c8c3d53-571e-407a-8e17-1cc0541ea909",
+        "to_name": "Monitor",
+        "to_port": "9000",
+        "to":   "8f1dbfaf-e59a-44fc-b8d8-4d9d51fa9f63",
+        "uuid": "e0e2367c-c62b-4ed4-9e81-9d3d8b872be0"
+      }
+    },
+    {
+      "relationship": {
+        "id":   7,
+        "type": "Communication Path", "type_id": 230,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 163840,
+        "from_name": "Controller 3",
+        "from": "aa14f390-2c27-4aea-9bf7-d32f8e9bd0b8",
+        "to_name": "AngleSteering",
+        "to_port": "8851",
+        "to":   "16d642ad-1f28-4c3a-859e-de400fa737e7",
+        "uuid": "9040a4d0-16c9-47d2-b14c-530e9517668d"
+      }
+    }
+  ]
+}

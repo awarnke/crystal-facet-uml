@@ -3,50 +3,50 @@
     "encoding": "utf-8",
     "structure_format": "rfc-8259 w/o hexadecimal escapes",
     "format": "cfu-json",
-    "major_version": 1,
-    "minor_version": 3,
+    "major_version": 2,
+    "minor_version": 0,
     "generator_name": "crystal-facet-uml",
-    "generator_version": "1.70.0"
+    "generator_version": "1.72.0"
   }
   ,
   "views":
   [
     {
       "diagram": {
-        "id": 1,
-        "type": "Sequence Diagram", "diagram_type": 13,
+        "id":   1,
+        "type": "Sequence Diagram", "type_id": 13,
         "name": "The Sequence",
         "description": [
                 ""
         ],
-        "list_order": 0,
+        "order": 0,
         "uuid": "d6f2b796-173f-4ccd-af0e-85fa4ef87cc4",
-        "diagramelements":
+        "elements":
         [
           {
-            "id": 1,
-            "classifier_name": "User",
+            "id":   1,
+            "node_name": "User",
             "node": "e351bb52-f59d-476b-977b-ebcbb8acff5b",
             "display_tags": "Anonymous Instance", "display_flags": 2,
             "uuid": "643f90f2-dc20-48b9-b696-66a07812b7f7"
           },
           {
-            "id": 2,
-            "classifier_name": "GUI",
+            "id":   2,
+            "node_name": "GUI",
             "node": "7c2f000a-8384-41a8-a9b9-d4eaab0f643a",
             "display_tags": "Anonymous Instance", "display_flags": 2,
             "uuid": "dbbbe1b5-bd08-4e9b-8ff3-80fcc695d0f4"
           },
           {
-            "id": 3,
-            "classifier_name": "Logic",
+            "id":   3,
+            "node_name": "Logic",
             "node": "8abc8ac1-f7ac-41a1-8eb2-d0c03d379d8a",
             "display_tags": "Anonymous Instance", "display_flags": 2,
             "uuid": "7cb83cd3-2c80-45c6-9f12-4e73752c2f56"
           },
           {
-            "id": 4,
-            "classifier_name": "Database",
+            "id":   4,
+            "node_name": "Database",
             "node": "ca8ccc29-9346-47da-8b91-6940f84af5c1",
             "display_tags": "Anonymous Instance", "display_flags": 2,
             "uuid": "717cf0ef-9892-4da2-a513-8e4e35aa428e"
@@ -60,21 +60,21 @@
   [
     {
       "classifier": {
-        "id": 1,
-        "type": "Actor", "main_type": 100,
+        "id":   1,
+        "type": "Actor", "type_id": 100,
         "name": "User",
         "description": [
                 ""
         ],
         "x_order": -1237217300,
         "y_order": 0,
-        "list_order": 0,
+        "order": 0,
         "uuid": "399eb78c-9939-42e6-b4ce-9740594f7353",
         "features":
         [
           {
-            "id": 1,
-            "type": "Lifeline", "main_type": 3,
+            "id":   1,
+            "type": "Lifeline", "type_id": 3,
             "uuid": "e351bb52-f59d-476b-977b-ebcbb8acff5b"
           }
         ]
@@ -82,21 +82,21 @@
     },
     {
       "classifier": {
-        "id": 2,
-        "type": "Class", "main_type": 125,
+        "id":   2,
+        "type": "Class", "type_id": 125,
         "name": "GUI",
         "description": [
                 ""
         ],
         "x_order": 696748688,
         "y_order": 0,
-        "list_order": 0,
+        "order": 0,
         "uuid": "7fed2ab9-6a18-4a8b-9d2b-b77af8060e2d",
         "features":
         [
           {
-            "id": 2,
-            "type": "Lifeline", "main_type": 3,
+            "id":   2,
+            "type": "Lifeline", "type_id": 3,
             "uuid": "7c2f000a-8384-41a8-a9b9-d4eaab0f643a"
           }
         ]
@@ -104,21 +104,21 @@
     },
     {
       "classifier": {
-        "id": 3,
-        "type": "Class", "main_type": 125,
+        "id":   3,
+        "type": "Class", "type_id": 125,
         "name": "Logic",
         "description": [
                 ""
         ],
         "x_order": 1693034198,
         "y_order": 0,
-        "list_order": 0,
+        "order": 0,
         "uuid": "76df3a23-687d-44ae-83b1-b97a1b5459c0",
         "features":
         [
           {
-            "id": 3,
-            "type": "Lifeline", "main_type": 3,
+            "id":   3,
+            "type": "Lifeline", "type_id": 3,
             "uuid": "8abc8ac1-f7ac-41a1-8eb2-d0c03d379d8a"
           }
         ]
@@ -126,21 +126,21 @@
     },
     {
       "classifier": {
-        "id": 4,
-        "type": "Class", "main_type": 125,
+        "id":   4,
+        "type": "Class", "type_id": 125,
         "name": "Database",
         "description": [
                 ""
         ],
         "x_order": 1790709247,
         "y_order": 0,
-        "list_order": 0,
+        "order": 0,
         "uuid": "a8654238-2212-4670-b749-8acabe91f806",
         "features":
         [
           {
-            "id": 4,
-            "type": "Lifeline", "main_type": 3,
+            "id":   4,
+            "type": "Lifeline", "type_id": 3,
             "uuid": "ca8ccc29-9346-47da-8b91-6940f84af5c1"
           }
         ]
@@ -152,91 +152,91 @@
   [
     {
       "relationship": {
-        "id": 1,
-        "type": "Asynchronous Call", "main_type": 220,
+        "id":   1,
+        "type": "Asynchronous Call", "type_id": 220,
         "name": "move",
         "description": [
                 ""
         ],
-        "list_order": -726107949,
-        "from_classifier_name": "User",
-        "from_feature_key": "",
-        "from_node": "e351bb52-f59d-476b-977b-ebcbb8acff5b",
-        "to_classifier_name": "GUI",
-        "to_feature_key": "",
-        "to_node": "7c2f000a-8384-41a8-a9b9-d4eaab0f643a",
+        "order": -726107949,
+        "from_name": "User",
+        "from_port": "",
+        "from": "e351bb52-f59d-476b-977b-ebcbb8acff5b",
+        "to_name": "GUI",
+        "to_port": "",
+        "to":   "7c2f000a-8384-41a8-a9b9-d4eaab0f643a",
         "uuid": "1cb73387-6a46-47c2-a4df-2cbe56675efb"
       }
     },
     {
       "relationship": {
-        "id": 2,
-        "type": "Synchronous Call", "main_type": 221,
+        "id":   2,
+        "type": "Synchronous Call", "type_id": 221,
         "name": "update position",
         "description": [
                 ""
         ],
-        "list_order": -27429982,
-        "from_classifier_name": "GUI",
-        "from_feature_key": "",
-        "from_node": "7c2f000a-8384-41a8-a9b9-d4eaab0f643a",
-        "to_classifier_name": "Logic",
-        "to_feature_key": "",
-        "to_node": "8abc8ac1-f7ac-41a1-8eb2-d0c03d379d8a",
+        "order": -27429982,
+        "from_name": "GUI",
+        "from_port": "",
+        "from": "7c2f000a-8384-41a8-a9b9-d4eaab0f643a",
+        "to_name": "Logic",
+        "to_port": "",
+        "to":   "8abc8ac1-f7ac-41a1-8eb2-d0c03d379d8a",
         "uuid": "dd9bc8fe-6429-4a60-8126-ba53dfe7065f"
       }
     },
     {
       "relationship": {
-        "id": 3,
-        "type": "Synchronous Call", "main_type": 221,
+        "id":   3,
+        "type": "Synchronous Call", "type_id": 221,
         "name": "update attributes",
         "description": [
                 ""
         ],
-        "list_order": 337097652,
-        "from_classifier_name": "Logic",
-        "from_feature_key": "",
-        "from_node": "8abc8ac1-f7ac-41a1-8eb2-d0c03d379d8a",
-        "to_classifier_name": "Database",
-        "to_feature_key": "",
-        "to_node": "ca8ccc29-9346-47da-8b91-6940f84af5c1",
+        "order": 337097652,
+        "from_name": "Logic",
+        "from_port": "",
+        "from": "8abc8ac1-f7ac-41a1-8eb2-d0c03d379d8a",
+        "to_name": "Database",
+        "to_port": "",
+        "to":   "ca8ccc29-9346-47da-8b91-6940f84af5c1",
         "uuid": "b9dc0aba-cbde-4e4b-bcb6-27b37e51c879"
       }
     },
     {
       "relationship": {
-        "id": 5,
-        "type": "Return", "main_type": 222,
+        "id":   5,
+        "type": "Return", "type_id": 222,
         "name": "ack",
         "description": [
                 ""
         ],
-        "list_order": 1299045577,
-        "from_classifier_name": "Logic",
-        "from_feature_key": "",
-        "from_node": "8abc8ac1-f7ac-41a1-8eb2-d0c03d379d8a",
-        "to_classifier_name": "GUI",
-        "to_feature_key": "",
-        "to_node": "7c2f000a-8384-41a8-a9b9-d4eaab0f643a",
+        "order": 1299045577,
+        "from_name": "Logic",
+        "from_port": "",
+        "from": "8abc8ac1-f7ac-41a1-8eb2-d0c03d379d8a",
+        "to_name": "GUI",
+        "to_port": "",
+        "to":   "7c2f000a-8384-41a8-a9b9-d4eaab0f643a",
         "uuid": "c14d91ef-8708-4c0e-ad09-789d43e910e4"
       }
     },
     {
       "relationship": {
-        "id": 4,
-        "type": "Return", "main_type": 222,
+        "id":   4,
+        "type": "Return", "type_id": 222,
         "name": "SUCCESS",
         "description": [
                 ""
         ],
-        "list_order": 853511801,
-        "from_classifier_name": "Database",
-        "from_feature_key": "",
-        "from_node": "ca8ccc29-9346-47da-8b91-6940f84af5c1",
-        "to_classifier_name": "Logic",
-        "to_feature_key": "",
-        "to_node": "8abc8ac1-f7ac-41a1-8eb2-d0c03d379d8a",
+        "order": 853511801,
+        "from_name": "Database",
+        "from_port": "",
+        "from": "ca8ccc29-9346-47da-8b91-6940f84af5c1",
+        "to_name": "Logic",
+        "to_port": "",
+        "to":   "8abc8ac1-f7ac-41a1-8eb2-d0c03d379d8a",
         "uuid": "159bd8f5-fcf0-4650-83d8-b42ff779dbb4"
       }
     }

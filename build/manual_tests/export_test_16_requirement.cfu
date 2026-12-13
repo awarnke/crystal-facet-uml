@@ -3,59 +3,59 @@
     "encoding": "utf-8",
     "structure_format": "rfc-8259 w/o hexadecimal escapes",
     "format": "cfu-json",
-    "major_version": 1,
-    "minor_version": 3,
+    "major_version": 2,
+    "minor_version": 0,
     "generator_name": "crystal-facet-uml",
-    "generator_version": "1.70.0-pre2"
+    "generator_version": "1.72.0"
   }
   ,
   "views":
   [
     {
       "diagram": {
-        "id": 1,
-        "type": "Requirement Diagram", "diagram_type": 9,
+        "id":   1,
+        "type": "Requirement Diagram", "type_id": 9,
         "name": "Requirements",
         "description": [
                 ""
         ],
-        "list_order": 0,
+        "order": 0,
         "uuid": "1d6636e6-5568-4fdf-81c6-bdb42c270fbf",
-        "diagramelements":
+        "elements":
         [
           {
-            "id": 1,
-            "classifier_name": "Startup Time",
+            "id":   1,
+            "node_name": "Startup Time",
             "node": "5df05f98-1f74-4b78-931b-aa23e8e033f0",
             "uuid": "47a01682-c354-4f4a-91d6-0f3743053de5"
           },
           {
-            "id": 2,
-            "classifier_name": "HW-PowerUp Time",
+            "id":   2,
+            "node_name": "HW-PowerUp Time",
             "node": "c05616e0-ceb1-4557-b95a-20cd835f8fe2",
             "uuid": "45d0a71a-3415-4e27-bbb0-525b4a97bbce"
           },
           {
-            "id": 3,
-            "classifier_name": "Reboot Time",
+            "id":   3,
+            "node_name": "Reboot Time",
             "node": "f631c756-b24d-4ab2-a7f0-333c31dec29f",
             "uuid": "066ca35d-86d5-4c8b-b933-b5ba807a00f6"
           },
           {
-            "id": 4,
-            "classifier_name": "OS: Boot Time",
+            "id":   4,
+            "node_name": "OS: Boot Time",
             "node": "014ec639-99e6-4d3a-a714-c9431f12d7da",
             "uuid": "d86147ab-7e7a-4961-9a13-b6ec2436aea1"
           },
           {
-            "id": 5,
-            "classifier_name": "App: Startup Time",
+            "id":   5,
+            "node_name": "App: Startup Time",
             "node": "213bca19-b0f8-4827-9409-f36421ad9f5c",
             "uuid": "69e0c43e-5ccd-4c0a-b550-b113a0120310"
           },
           {
-            "id": 6,
-            "classifier_name": "details",
+            "id":   6,
+            "node_name": "details",
             "node": "3d675664-95dd-4567-aa92-314f67d292cd",
             "display_tags": "Gray", "display_flags": 33554432,
             "uuid": "489b25af-6ced-4c10-9850-0c3a2319de70"
@@ -69,15 +69,15 @@
   [
     {
       "classifier": {
-        "id": 1,
-        "type": "Requirement", "main_type": 99,
+        "id":   1,
+        "type": "Requirement", "type_id": 99,
         "name": "Startup Time",
         "description": [
                 "The system shall start up in 3 seconds"
         ],
         "x_order": -1616406133,
         "y_order": -694975768,
-        "list_order": -694975768,
+        "order": -694975768,
         "uuid": "5df05f98-1f74-4b78-931b-aa23e8e033f0",
         "features":
         [
@@ -86,15 +86,15 @@
     },
     {
       "classifier": {
-        "id": 2,
-        "type": "Requirement", "main_type": 99,
+        "id":   2,
+        "type": "Requirement", "type_id": 99,
         "name": "HW-PowerUp Time",
         "description": [
                 "The controller-hardware shall initialize in 1 second"
         ],
         "x_order": -1394409859,
         "y_order": 867428782,
-        "list_order": 867428782,
+        "order": 867428782,
         "uuid": "c05616e0-ceb1-4557-b95a-20cd835f8fe2",
         "features":
         [
@@ -103,15 +103,15 @@
     },
     {
       "classifier": {
-        "id": 3,
-        "type": "Requirement", "main_type": 99,
+        "id":   3,
+        "type": "Requirement", "type_id": 99,
         "name": "Reboot Time",
         "description": [
                 "The system shall reboot in 4 seconds"
         ],
         "x_order": -1121864592,
         "y_order": -694975768,
-        "list_order": 721510206,
+        "order": 721510206,
         "uuid": "f631c756-b24d-4ab2-a7f0-333c31dec29f",
         "features":
         [
@@ -120,15 +120,15 @@
     },
     {
       "classifier": {
-        "id": 4,
-        "type": "Requirement", "main_type": 99,
+        "id":   4,
+        "type": "Requirement", "type_id": 99,
         "name": "OS: Boot Time",
         "description": [
                 "The operating system shall boot in 1 second"
         ],
         "x_order": -1394409859,
         "y_order": 1296333615,
-        "list_order": 1296333615,
+        "order": 1296333615,
         "uuid": "014ec639-99e6-4d3a-a714-c9431f12d7da",
         "features":
         [
@@ -137,15 +137,15 @@
     },
     {
       "classifier": {
-        "id": 5,
-        "type": "Requirement", "main_type": 99,
+        "id":   5,
+        "type": "Requirement", "type_id": 99,
         "name": "App: Startup Time",
         "description": [
                 "The application shall start up in 1 second"
         ],
         "x_order": -1394409859,
         "y_order": 1497038620,
-        "list_order": 1497038620,
+        "order": 1497038620,
         "uuid": "213bca19-b0f8-4827-9409-f36421ad9f5c",
         "features":
         [
@@ -154,15 +154,15 @@
     },
     {
       "classifier": {
-        "id": 6,
-        "type": "Package", "main_type": 124,
+        "id":   6,
+        "type": "Package", "type_id": 124,
         "name": "details",
         "description": [
                 ""
         ],
         "x_order": -1394409859,
         "y_order": 184686679,
-        "list_order": 1236900814,
+        "order": 1236900814,
         "uuid": "3d675664-95dd-4567-aa92-314f67d292cd",
         "features":
         [
@@ -175,113 +175,113 @@
   [
     {
       "relationship": {
-        "id": 2,
-        "type": "Refinement", "main_type": 400,
+        "id":   2,
+        "type": "Refinement", "type_id": 400,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": 65536,
-        "from_classifier_name": "HW-PowerUp Time",
-        "from_node": "c05616e0-ceb1-4557-b95a-20cd835f8fe2",
-        "to_classifier_name": "Startup Time",
-        "to_node": "5df05f98-1f74-4b78-931b-aa23e8e033f0",
+        "order": 65536,
+        "from_name": "HW-PowerUp Time",
+        "from": "c05616e0-ceb1-4557-b95a-20cd835f8fe2",
+        "to_name": "Startup Time",
+        "to":   "5df05f98-1f74-4b78-931b-aa23e8e033f0",
         "uuid": "55f49c3b-f3d2-4d46-9a29-4205535247a0"
       }
     },
     {
       "relationship": {
-        "id": 1,
-        "type": "Trace", "main_type": 401,
+        "id":   1,
+        "type": "Trace", "type_id": 401,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": 32768,
-        "from_classifier_name": "Reboot Time",
-        "from_node": "f631c756-b24d-4ab2-a7f0-333c31dec29f",
-        "to_classifier_name": "Startup Time",
-        "to_node": "5df05f98-1f74-4b78-931b-aa23e8e033f0",
+        "order": 32768,
+        "from_name": "Reboot Time",
+        "from": "f631c756-b24d-4ab2-a7f0-333c31dec29f",
+        "to_name": "Startup Time",
+        "to":   "5df05f98-1f74-4b78-931b-aa23e8e033f0",
         "uuid": "fd49ef45-b79b-4bbf-8f35-a73e350aee3d"
       }
     },
     {
       "relationship": {
-        "id": 4,
-        "type": "Refinement", "main_type": 400,
+        "id":   4,
+        "type": "Refinement", "type_id": 400,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": 131072,
-        "from_classifier_name": "OS: Boot Time",
-        "from_node": "014ec639-99e6-4d3a-a714-c9431f12d7da",
-        "to_classifier_name": "Startup Time",
-        "to_node": "5df05f98-1f74-4b78-931b-aa23e8e033f0",
+        "order": 131072,
+        "from_name": "OS: Boot Time",
+        "from": "014ec639-99e6-4d3a-a714-c9431f12d7da",
+        "to_name": "Startup Time",
+        "to":   "5df05f98-1f74-4b78-931b-aa23e8e033f0",
         "uuid": "4bc7f117-8f81-41e7-ba7b-b49a0eba35bc"
       }
     },
     {
       "relationship": {
-        "id": 3,
-        "type": "Refinement", "main_type": 400,
+        "id":   3,
+        "type": "Refinement", "type_id": 400,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": 98304,
-        "from_classifier_name": "App: Startup Time",
-        "from_node": "213bca19-b0f8-4827-9409-f36421ad9f5c",
-        "to_classifier_name": "Startup Time",
-        "to_node": "5df05f98-1f74-4b78-931b-aa23e8e033f0",
+        "order": 98304,
+        "from_name": "App: Startup Time",
+        "from": "213bca19-b0f8-4827-9409-f36421ad9f5c",
+        "to_name": "Startup Time",
+        "to":   "5df05f98-1f74-4b78-931b-aa23e8e033f0",
         "uuid": "7e0c0adc-d9b2-4c49-80de-9a9c9e5488af"
       }
     },
     {
       "relationship": {
-        "id": 5,
-        "type": "Containment", "main_type": 300,
+        "id":   5,
+        "type": "Containment", "type_id": 300,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": 163840,
-        "from_classifier_name": "details",
-        "from_node": "3d675664-95dd-4567-aa92-314f67d292cd",
-        "to_classifier_name": "HW-PowerUp Time",
-        "to_node": "c05616e0-ceb1-4557-b95a-20cd835f8fe2",
+        "order": 163840,
+        "from_name": "details",
+        "from": "3d675664-95dd-4567-aa92-314f67d292cd",
+        "to_name": "HW-PowerUp Time",
+        "to":   "c05616e0-ceb1-4557-b95a-20cd835f8fe2",
         "uuid": "42e32acf-07df-4725-899e-7b9449dfed69"
       }
     },
     {
       "relationship": {
-        "id": 6,
-        "type": "Containment", "main_type": 300,
+        "id":   6,
+        "type": "Containment", "type_id": 300,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": 196608,
-        "from_classifier_name": "details",
-        "from_node": "3d675664-95dd-4567-aa92-314f67d292cd",
-        "to_classifier_name": "OS: Boot Time",
-        "to_node": "014ec639-99e6-4d3a-a714-c9431f12d7da",
+        "order": 196608,
+        "from_name": "details",
+        "from": "3d675664-95dd-4567-aa92-314f67d292cd",
+        "to_name": "OS: Boot Time",
+        "to":   "014ec639-99e6-4d3a-a714-c9431f12d7da",
         "uuid": "f69fb4e6-8582-4ee5-8b59-70e48a7d65d2"
       }
     },
     {
       "relationship": {
-        "id": 7,
-        "type": "Containment", "main_type": 300,
+        "id":   7,
+        "type": "Containment", "type_id": 300,
         "name": "",
         "description": [
                 ""
         ],
-        "list_order": 229376,
-        "from_classifier_name": "details",
-        "from_node": "3d675664-95dd-4567-aa92-314f67d292cd",
-        "to_classifier_name": "App: Startup Time",
-        "to_node": "213bca19-b0f8-4827-9409-f36421ad9f5c",
+        "order": 229376,
+        "from_name": "details",
+        "from": "3d675664-95dd-4567-aa92-314f67d292cd",
+        "to_name": "App: Startup Time",
+        "to":   "213bca19-b0f8-4827-9409-f36421ad9f5c",
         "uuid": "c3c48036-ee68-4372-b932-7fe58086fe42"
       }
     }
