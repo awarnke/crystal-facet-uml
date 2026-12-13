@@ -12,10 +12,19 @@ static inline void gui_sketch_style_init( gui_sketch_style_t *this_ )
     (*this_).snap_to_grid_distance = 8.000001;
     /* a relationship must be selected rather accurately, to avoid not being able to select something close by */
     (*this_).snap_to_relationship = 3;
+
+    /* create an css provider to determine dark mode or other modes */
+    (*this_).css_provider = gtk_css_provider_new();
 }
 
 static inline void gui_sketch_style_destroy( gui_sketch_style_t *this_ )
 {
+    assert( (*this_).css_provider != NULL );
+
+    /* unref the css provider */
+    g_object_unref( (*this_).css_provider );
+    (*this_).css_provider = NULL;
+
     pencil_size_destroy( &((*this_).pencil_size) );
 }
 

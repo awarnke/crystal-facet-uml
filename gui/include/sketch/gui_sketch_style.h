@@ -14,6 +14,7 @@
 #include <pango/pangocairo.h>
 #include <cairo.h>
 #include "gui_gdk.h"
+#include "gui_gtk.h"
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -24,6 +25,7 @@ struct gui_sketch_style_struct {
     pencil_size_t pencil_size;  /*!< size, color and font settings derived from pencil package */
     double snap_to_grid_distance;  /*!< number of pixels by which a classifier which is close to a grid position is snapped to the grid */
     int32_t snap_to_relationship;  /*!< number of pixels by which a mouse position is selecting a close-by relationship */
+    GtkCssProvider *css_provider;  /*!< allows to determine dark mode or other modes */
 };
 
 typedef struct gui_sketch_style_struct gui_sketch_style_t;

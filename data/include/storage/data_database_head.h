@@ -41,7 +41,8 @@ typedef struct data_database_head_struct data_database_head_t;
  *  \brief initializes the data_database_head_t struct
  *
  *  \param this_ pointer to own object attributes
- *  \param database database which this head data reader and writer uses
+ *  \param database database which this head data reader and writer uses.
+ *                  The database must be open, the temp_reader cannot work on closed databases.
  */
 void data_database_head_init ( data_database_head_t *this_, data_database_t *database );
 
