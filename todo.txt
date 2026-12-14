@@ -26,8 +26,7 @@ ideas for future versions:
   [ ] In Nav-View, show the first sentence of the Diagram-Description for better orientation.
   [ ] In Nav+Search view, no linebreaks are introduced to long words in titles
 ! [ ] In Nav-View, allow to scroll like in search view.
-! [ ] Toggle a Dark Mode / improve icons for dark mode
-      check GtkCssProvider *    cssProvider     = gtk_css_provider_new();
+! [ ] Toggle a Dark Mode / improve icons for dark mode; check GtkCssProvider
 ! [ ] Include all resources in executable file using glib-compile-resources on windows
   @pencil
   [?] Asynchronous calls shall be slightly diagonal
@@ -65,17 +64,6 @@ ideas for future versions:
       Problem is that before opening the db, one has to guess. After opennig, the open event was already sent that updates the title.
       Possible solution is that io_data_file_get_filename_const returns the head field, not the member string
   @data
-
- + io_data_file_close [begin]
-| | + data_database_head_destroy [begin]
-crystal-facet-uml: /home/andi/Code/crystal-facet-uml/u8stream/include/utf8stream/utf8stream_writer.inl:17: utf8stream_writer_destroy: Assertion `(*this_).output_stream != NULL' failed.
-Aborted                    (core dumped) ./crystal-facet-uml
-
---> CLARIFY WHAT IS THE LIFECYCLE OF A DATABASE HEAD / HEAD READER OBJECT?
-maybe only live while a database is open?
-
-if used via the database reader wrapper, the access probems are synchronized by the wrapper.
-
   [ ] some diagrams exist for completeness only - but do not contain important information. These shall be greyed out.
       --> use the "display_flags" field of "diagrams"
   [ ] links unclear:

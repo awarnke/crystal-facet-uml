@@ -3,6 +3,7 @@ crystal-facet-uml (1.72.2) UNRELEASED; urgency=medium
   [ Andreas Warnke ]
   * warnings of coverity addressed
   * first qualification_test triggers button-click event in window
+  * io_data_file_close does not cause assertion in debug mode
 
  -- Andreas Warnke <cfu@andreaswarnke.de>  Sun, 19 Dec 2026 09:00:00 +0100
 

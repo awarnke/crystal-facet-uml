@@ -320,9 +320,12 @@ u8_error_t io_data_file_close ( io_data_file_t *this_ )
         result |= io_data_file_private_export( this_, utf8stringbuf_get_string( &((*this_).json_file_name) ) );
     }
 
-    data_database_head_destroy( &((*this_).temp_db_head) );
-    result |= data_database_head_reader_destroy( &((*this_).temp_db_head_reader) );
-    result |= data_database_close( &((*this_).database) );
+    if ( data_database_is_open( &((*this_).database) ) )
+    {
+        data_database_head_destroy( &((*this_).temp_db_head) );
+        result |= data_database_head_reader_destroy( &((*this_).temp_db_head_reader) );
+        result |= data_database_close( &((*this_).database) );
+    }
 
     if ( (*this_).delete_db_when_finished )
     {
@@ -353,6 +356,7 @@ u8_error_t io_data_file_sync_to_disk ( io_data_file_t *this_ )
     U8_TRACE_INFO_INT( "sync_revision", (*this_).sync_revision );
 
     /* update head data */
+    if ( data_database_is_open( &((*this_).database) ) )
     {
         /* DATA_HEAD_KEY_DATA_FILE_LAST_SYNC_MOD_TIME */
         uint64_t mod_time;
