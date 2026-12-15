@@ -126,8 +126,11 @@ u8_error_t io_data_file_open ( io_data_file_t *this_,
             else
             {
                 err |= data_database_open( &((*this_).database), utf8stringbuf_get_string( &((*this_).db_file_name) ) );
-                err |= data_database_head_reader_init( &((*this_).temp_db_head_reader), &((*this_).database) );
-                data_database_head_init( &((*this_).temp_db_head), &((*this_).database) );
+                if ( err == U8_ERROR_NONE )
+                {
+                    err |= data_database_head_reader_init( &((*this_).temp_db_head_reader), &((*this_).database) );
+                    data_database_head_init( &((*this_).temp_db_head), &((*this_).database) );
+                }
             }
 
             /* new file is not in sync by definition */
@@ -153,8 +156,11 @@ u8_error_t io_data_file_open ( io_data_file_t *this_,
             U8_TRACE_INFO_STR( "db_file_name:  ", utf8stringbuf_get_string( &((*this_).db_file_name) ) );
 
             err |= data_database_open( &((*this_).database), utf8stringbuf_get_string( &((*this_).db_file_name) ) );
-            err |= data_database_head_reader_init( &((*this_).temp_db_head_reader), &((*this_).database) );
-            data_database_head_init( &((*this_).temp_db_head), &((*this_).database) );
+            if ( err == U8_ERROR_NONE )
+            {
+                err |= data_database_head_reader_init( &((*this_).temp_db_head_reader), &((*this_).database) );
+                data_database_head_init( &((*this_).temp_db_head), &((*this_).database) );
+            }
 
             /* temp file is not in sync by definition */
             (*this_).sync_revision = DATA_REVISION_VOID;
@@ -207,8 +213,11 @@ u8_error_t io_data_file_open ( io_data_file_t *this_,
             else
             {
                 err |= data_database_open( &((*this_).database), utf8stringbuf_get_string( &((*this_).db_file_name) ) );
-                err |= data_database_head_reader_init( &((*this_).temp_db_head_reader), &((*this_).database) );
-                data_database_head_init( &((*this_).temp_db_head), &((*this_).database) );
+                if ( err == U8_ERROR_NONE )
+                {
+                    err |= data_database_head_reader_init( &((*this_).temp_db_head_reader), &((*this_).database) );
+                    data_database_head_init( &((*this_).temp_db_head), &((*this_).database) );
+                }
                 if ( err != U8_ERROR_NONE )
                 {
                     U8_LOG_ERROR("An error occurred at creating a temporary database file, possibly the parent directory is read-only.")
@@ -296,8 +305,12 @@ u8_error_t io_data_file_open ( io_data_file_t *this_,
             U8_TRACE_INFO_STR( "db_file_name:  ", utf8stringbuf_get_string( &((*this_).db_file_name) ) );
 
             err |= data_database_open( &((*this_).database), utf8stringbuf_get_string( &((*this_).db_file_name) ) );
-            err |= data_database_head_reader_init( &((*this_).temp_db_head_reader), &((*this_).database) );
-            data_database_head_init( &((*this_).temp_db_head), &((*this_).database) );
+            if ( err == U8_ERROR_NONE )
+            {
+                err |= data_database_head_reader_init( &((*this_).temp_db_head_reader), &((*this_).database) );
+                data_database_head_init( &((*this_).temp_db_head), &((*this_).database) );
+            }
+            /* error handling is missing here, but this case "old sqlite3" is to be deleted anyhow */
 
             /* old file is not in sync to force conversion to json */
             (*this_).sync_revision = DATA_REVISION_VOID;
@@ -351,13 +364,13 @@ u8_error_t io_data_file_sync_to_disk ( io_data_file_t *this_ )
         result |= io_data_file_private_export( this_, utf8stringbuf_get_string( &((*this_).json_file_name) ) );
     }
 
-    /* get sync revision */
-    (*this_).sync_revision = data_database_get_revision( &((*this_).database) );
-    U8_TRACE_INFO_INT( "sync_revision", (*this_).sync_revision );
-
     /* update head data */
     if ( data_database_is_open( &((*this_).database) ) )
     {
+        /* get sync revision */
+        (*this_).sync_revision = data_database_get_revision( &((*this_).database) );
+        U8_TRACE_INFO_INT( "sync_revision", (*this_).sync_revision );
+
         /* DATA_HEAD_KEY_DATA_FILE_LAST_SYNC_MOD_TIME */
         uint64_t mod_time;
         const char *const json_file_path = utf8stringbuf_get_string( &((*this_).json_file_name) );
@@ -374,10 +387,10 @@ u8_error_t io_data_file_sync_to_disk ( io_data_file_t *this_ )
                                                             );
             U8_TRACE_INFO_STR( "io_data_file_sync_to_disk/DATA_FILE_LAST_SYNC_MOD_TIME", &(hex_time[0]) );
         }
-    }
 
-    /* restore sync revision so that undo_redo history and this_ refer to the same revision */
-    data_database_set_revision( &((*this_).database), (*this_).sync_revision );
+        /* restore sync revision so that undo_redo history and this_ refer to the same revision */
+        data_database_set_revision( &((*this_).database), (*this_).sync_revision );
+    }
 
     U8_TRACE_END_ERR( result );
     return result;
