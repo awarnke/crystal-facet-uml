@@ -11,6 +11,7 @@ void pencil_artist_draw( pencil_artist_t *this_,
                          data_id_t mark_focused,
                          data_id_t mark_highlighted,
                          const data_small_set_t *mark_selected,
+                         pencil_color_scheme_t color_mode,
                          cairo_t *cr )
 {
     U8_TRACE_BEGIN();
@@ -51,6 +52,7 @@ void pencil_artist_draw( pencil_artist_t *this_,
                                                 mark_focused,
                                                 mark_highlighted,
                                                 mark_selected,
+                                                color_mode,
                                                 layout,
                                                 cr
                                               );
@@ -60,6 +62,7 @@ void pencil_artist_draw( pencil_artist_t *this_,
                                              mark_focused,
                                              mark_highlighted,
                                              mark_selected,
+                                             color_mode,
                                              layout,
                                              cr
                                            );
@@ -69,6 +72,7 @@ void pencil_artist_draw( pencil_artist_t *this_,
                                                   mark_focused,
                                                   mark_highlighted,
                                                   mark_selected,
+                                                  color_mode,
                                                   layout,
                                                   cr
                                                 );
@@ -83,6 +87,7 @@ void pencil_artist_private_draw_classifiers( pencil_artist_t *this_,
                                              data_id_t mark_focused,
                                              data_id_t mark_highlighted,
                                              const data_small_set_t *mark_selected,
+                                             pencil_color_scheme_t color_mode,
                                              PangoLayout *layout,
                                              cairo_t *cr )
 {
@@ -120,6 +125,7 @@ void pencil_artist_private_draw_features( pencil_artist_t *this_,
                                           data_id_t mark_focused,
                                           data_id_t mark_highlighted,
                                           const data_small_set_t *mark_selected,
+                                          pencil_color_scheme_t color_mode,
                                           PangoLayout *layout,
                                           cairo_t *cr )
 {
@@ -190,6 +196,7 @@ void pencil_artist_private_draw_relationships( pencil_artist_t *this_,
                                                data_id_t mark_focused,
                                                data_id_t mark_highlighted,
                                                const data_small_set_t *mark_selected,
+                                               pencil_color_scheme_t color_mode,
                                                PangoLayout *layout,
                                                cairo_t *cr )
 {

@@ -9,6 +9,8 @@
  *  \brief Provides a set of size values used to draw a diagram
  */
 
+#include "pencil_color_scheme.h"
+
 #if __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wc2y-extensions"
@@ -74,6 +76,7 @@ struct pencil_size_struct {
     GdkRGBA focus_color;  /*!< foreground color of the one currently focused object: yellow */
     GdkRGBA emphasized_bgcolor;  /*!< background color of the durable-emphasized objects: yellow */
     GdkRGBA gray_out_color;  /*!< foreground color of the durable-greyed_out objects: gray */
+    pencil_color_scheme_t color_mode;  /*!< selects dark or light colors */
 };
 
 typedef struct pencil_size_struct pencil_size_t;
@@ -109,6 +112,14 @@ static inline void pencil_size_destroy( pencil_size_t *this_ );
  *  \param height of the area where to draw the diagram
  */
 static inline void pencil_size_reinit( pencil_size_t *this_, double width, double height  );
+
+/*!
+ *  \brief sets the color mode of pencil_size_t
+ *
+ *  \param this_ pointer to own object attributes
+ *  \param color_mode elects dark or light colors
+ */
+static inline void pencil_size_set_color_mode( pencil_size_t *this_, pencil_color_scheme_t color_mode );
 
 /*!
  *  \brief gets the attribute of pencil_size_t: footnote_font_size

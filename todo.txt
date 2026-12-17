@@ -98,6 +98,6 @@ ideas for a version 2
 
 info
     crystal_facet_uml wird bei heise Download gehostet
-    und wurde in den letzten 30 Tagen 257 Mal heruntergeladen,
-    das entspricht dem Download-Rang 351.
+    und wurde in den letzten 30 Tagen 328 Mal heruntergeladen,
+    das entspricht dem Download-Rang 285.
 

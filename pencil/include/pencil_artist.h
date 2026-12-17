@@ -15,6 +15,7 @@
 #include "pencil_classifier_painter.h"
 #include "pencil_relationship_painter.h"
 #include "pencil_size.h"
+#include "pencil_color_scheme.h"
 #include "pencil_error.h"
 #include "layout/layout_order.h"
 #include "layout/layout_visible_set.h"
@@ -140,6 +141,7 @@ void pencil_artist_draw ( pencil_artist_t *this_,
                           data_id_t mark_focused,
                           data_id_t mark_highlighted,
                           const data_small_set_t *mark_selected,
+                          pencil_color_scheme_t color_mode,
                           cairo_t *cr
                         );
 
@@ -154,12 +156,13 @@ void pencil_artist_draw ( pencil_artist_t *this_,
  *  \param cr a cairo drawing context
  */
 void pencil_artist_private_draw_classifiers ( pencil_artist_t *this_,
-                                                     data_id_t mark_focused,
-                                                     data_id_t mark_highlighted,
-                                                     const data_small_set_t *mark_selected,
-                                                     PangoLayout *layout,
-                                                     cairo_t *cr
-                                                   );
+                                              data_id_t mark_focused,
+                                              data_id_t mark_highlighted,
+                                              const data_small_set_t *mark_selected,
+                                              pencil_color_scheme_t color_mode,
+                                              PangoLayout *layout,
+                                              cairo_t *cr
+                                            );
 
 /*!
  *  \brief draws the features of classifiers into the diagram_bounds area of the cairo drawing context
@@ -175,6 +178,7 @@ void pencil_artist_private_draw_features ( pencil_artist_t *this_,
                                            data_id_t mark_focused,
                                            data_id_t mark_highlighted,
                                            const data_small_set_t *mark_selected,
+                                           pencil_color_scheme_t color_mode,
                                            PangoLayout *layout,
                                            cairo_t *cr
                                          );
@@ -193,6 +197,7 @@ void pencil_artist_private_draw_relationships ( pencil_artist_t *this_,
                                                 data_id_t mark_focused,
                                                 data_id_t mark_highlighted,
                                                 const data_small_set_t *mark_selected,
+                                                pencil_color_scheme_t color_mode,
                                                 PangoLayout *layout,
                                                 cairo_t *cr
                                               );

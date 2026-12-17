@@ -328,12 +328,13 @@ void gui_sketch_card_draw( gui_sketch_card_t *this_, gui_marked_set_t *marker, c
                                       );
 
         /* draw the current diagram */
-        pencil_artist_draw ( &((*this_).painter),
-                                    mark_focused,
-                                    mark_highlighted,
-                                    mark_selected_set,
-                                    cr
-                                  );
+        pencil_artist_draw( &((*this_).painter),
+                            mark_focused,
+                            mark_highlighted,
+                            mark_selected_set,
+                            gui_sketch_style_get_color_mode( &((*this_).sketch_style) ),
+                            cr
+                          );
     }
 
     U8_TRACE_END();

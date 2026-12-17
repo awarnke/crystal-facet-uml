@@ -167,6 +167,7 @@ static test_case_result_t render_good_cases_no_output( test_fixture_t *fix )
                             void_id,
                             void_id,
                             &void_set,
+                            PENCIL_COLOR_SCHEME_LIGHT,
                             (*fix).cr
                           );
 
@@ -209,6 +210,7 @@ static test_case_result_t render_good_cases( test_fixture_t *fix )
                             void_id,
                             void_id,
                             &void_set,
+                            PENCIL_COLOR_SCHEME_LIGHT,
                             (*fix).cr
                           );
 
@@ -253,6 +255,7 @@ static test_case_result_t render_challenging_cases( test_fixture_t *fix )
                             void_id,
                             void_id,
                             &void_set,
+                            PENCIL_COLOR_SCHEME_LIGHT,
                             (*fix).cr
                           );
 

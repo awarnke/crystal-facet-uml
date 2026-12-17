@@ -4,6 +4,7 @@
 #include "u8/u8_trace.h"
 #include "u8/u8_log.h"
 #include "io_gtk.h"
+#include "pencil_color_scheme.h"
 #include <cairo-svg.h>
 #include <cairo-pdf.h>
 #include <cairo-ps.h>
@@ -101,17 +102,17 @@ u8_error_t image_format_writer_private_render_surface_to_file( image_format_writ
     }
     else if ( IO_FILE_FORMAT_PDF == export_type )
     {
-        surface = (cairo_surface_t *) cairo_pdf_surface_create ( target_filename,
-                                                                 geometry_rectangle_get_width( &((*this_).bounds) ),
-                                                                 geometry_rectangle_get_height( &((*this_).bounds) )
-                                                               );
-    }
-    else if ( IO_FILE_FORMAT_PS == export_type )
-    {
-        surface = (cairo_surface_t *) cairo_ps_surface_create ( target_filename,
+        surface = (cairo_surface_t *) cairo_pdf_surface_create( target_filename,
                                                                 geometry_rectangle_get_width( &((*this_).bounds) ),
                                                                 geometry_rectangle_get_height( &((*this_).bounds) )
                                                               );
+    }
+    else if ( IO_FILE_FORMAT_PS == export_type )
+    {
+        surface = (cairo_surface_t *) cairo_ps_surface_create( target_filename,
+                                                               geometry_rectangle_get_width( &((*this_).bounds) ),
+                                                               geometry_rectangle_get_height( &((*this_).bounds) )
+                                                             );
     }
     else /*if ( IO_FILE_FORMAT_PNG == export_type )*/
     {
@@ -135,12 +136,12 @@ u8_error_t image_format_writer_private_render_surface_to_file( image_format_writ
         /* draw diagram */
         /* draw paper */
         cairo_set_source_rgba( cr, 1.0, 1.0, 1.0, 1.0 );
-        cairo_rectangle ( cr,
-                          geometry_rectangle_get_left( &((*this_).bounds) ),
-                          geometry_rectangle_get_top( &((*this_).bounds) ),
-                          geometry_rectangle_get_width( &((*this_).bounds) ),
-                          geometry_rectangle_get_height( &((*this_).bounds) )
-                        );
+        cairo_rectangle( cr,
+                         geometry_rectangle_get_left( &((*this_).bounds) ),
+                         geometry_rectangle_get_top( &((*this_).bounds) ),
+                         geometry_rectangle_get_width( &((*this_).bounds) ),
+                         geometry_rectangle_get_height( &((*this_).bounds) )
+                       );
         cairo_fill (cr);
 
         /* layout diagram */
@@ -160,12 +161,13 @@ u8_error_t image_format_writer_private_render_surface_to_file( image_format_writ
         data_id_init_void( &void_id );
         data_small_set_t void_set;
         data_small_set_init( &void_set );
-        pencil_artist_draw ( &((*this_).painter),
-                                    void_id,
-                                    void_id,
-                                    &void_set,
-                                    cr
-                                  );
+        pencil_artist_draw( &((*this_).painter),
+                            void_id,
+                            void_id,
+                            &void_set,
+                            PENCIL_COLOR_SCHEME_LIGHT,
+                            cr
+                          );
 
         /* finish drawing context */
         cairo_destroy (cr);

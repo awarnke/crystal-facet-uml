@@ -1,6 +1,7 @@
 /* File: gui_sketch_style.inl; Copyright and License: see below */
 
 #include "u8/u8_log.h"
+#include "u8/u8_trace.h"
 #include <assert.h>
 
 static const char *const GUI_SKETCH_STYLE_FONT_FAMILY = "Sans";
@@ -13,17 +14,26 @@ static inline void gui_sketch_style_init( gui_sketch_style_t *this_ )
     /* a relationship must be selected rather accurately, to avoid not being able to select something close by */
     (*this_).snap_to_relationship = 3;
 
-    /* create an css provider to determine dark mode or other modes */
-    (*this_).css_provider = gtk_css_provider_new();
+    /* create an gtk_settings to determine dark mode or other modes */
+    /* warning: gtk_settings_get_default may return NULL */
+    (*this_).gtk_settings_or_null = gtk_settings_get_default();
+
+    (*this_).color_mode
+        = gui_sketch_style_private_is_dark_mode( this_ )
+        ? PENCIL_COLOR_SCHEME_DARK
+        : PENCIL_COLOR_SCHEME_LIGHT;
+    pencil_size_set_color_mode( &((*this_).pencil_size), (*this_).color_mode );
 }
 
 static inline void gui_sketch_style_destroy( gui_sketch_style_t *this_ )
 {
-    assert( (*this_).css_provider != NULL );
-
-    /* unref the css provider */
-    g_object_unref( (*this_).css_provider );
-    (*this_).css_provider = NULL;
+    /* unref the gtk_settings */
+    if ( (*this_).gtk_settings_or_null != NULL )
+    {
+        /* no unref here, the gtk_settings_or_null is a singleton within gtk */
+        /* g_object_unref( (*this_).gtk_settings_or_null ); */
+        (*this_).gtk_settings_or_null = NULL;
+    }
 
     pencil_size_destroy( &((*this_).pencil_size) );
 }
@@ -126,6 +136,38 @@ static inline GdkRGBA gui_sketch_style_get_emphasized_bgcolor( const gui_sketch_
 static inline GdkRGBA gui_sketch_style_get_gray_out_color( const gui_sketch_style_t *this_ )
 {
     return pencil_size_get_gray_out_color( &((*this_).pencil_size) );
+}
+
+static inline bool gui_sketch_style_private_is_dark_mode( const gui_sketch_style_t *this_ )
+{
+    bool dark_mode = false;
+
+    if ( (*this_).gtk_settings_or_null != NULL )
+    {
+        /* initialize GValue */
+        GValue dark_light_val = G_VALUE_INIT;
+
+        /* set the expected type */
+        g_value_init( &dark_light_val, G_TYPE_INT );
+
+        /* retrieve the property */
+        g_object_get_property( G_OBJECT( (*this_).gtk_settings_or_null ), "gtk-interface-color-scheme", &dark_light_val );
+
+        /* extract the value */
+        gint dark_light = g_value_get_int( &dark_light_val );
+        U8_TRACE_INFO_INT( "gtk-interface-color-scheme:", dark_light );
+        dark_mode = ( dark_light == GTK_INTERFACE_COLOR_SCHEME_DARK );
+
+        /* clean up memory */
+        g_value_unset( &dark_light_val );
+    }
+
+    return dark_mode;
+}
+
+static inline pencil_color_scheme_t gui_sketch_style_get_color_mode( const gui_sketch_style_t *this_ )
+{
+    return (*this_).color_mode;
 }
 
 

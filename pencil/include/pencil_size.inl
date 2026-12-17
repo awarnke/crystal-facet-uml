@@ -23,35 +23,8 @@ static const char *PENCIL_SIZE_FONT_FAMILY = "Sans";
 
 static inline void pencil_size_init_empty( pencil_size_t *this_ )
 {
-    (*this_).standard_color.red = 0.0;
-    (*this_).standard_color.green = 0.0;
-    (*this_).standard_color.blue = 0.0;
-    (*this_).standard_color.alpha = 1.0;
-
-    (*this_).select_color.red = 1.0;
-    (*this_).select_color.green = 0.3;
-    (*this_).select_color.blue = 0.8;
-    (*this_).select_color.alpha = 1.0;
-
-    (*this_).highlight_color.red = 0.0;
-    (*this_).highlight_color.green = 0.6;
-    (*this_).highlight_color.blue = 0.4;
-    (*this_).highlight_color.alpha = 1.0;
-
-    (*this_).focus_color.red = 0.9;
-    (*this_).focus_color.green = 0.85;
-    (*this_).focus_color.blue = 0.0;
-    (*this_).focus_color.alpha = 1.0;
-
-    (*this_).emphasized_bgcolor.red = 1.0;
-    (*this_).emphasized_bgcolor.green = 1.0;
-    (*this_).emphasized_bgcolor.blue = 0.3;
-    (*this_).emphasized_bgcolor.alpha = 1.0;
-
-    (*this_).gray_out_color.red = 0.7;
-    (*this_).gray_out_color.green = 0.7;
-    (*this_).gray_out_color.blue = 0.7;
-    (*this_).gray_out_color.alpha = 1.0;
+    (*this_).color_mode = PENCIL_COLOR_SCHEME_LIGHT;
+    pencil_size_set_color_mode( this_, (*this_).color_mode );
 
     /* guess some default values: */
     (*this_).footnote_font_size = 9.0;
@@ -121,6 +94,30 @@ static inline void pencil_size_reinit( pencil_size_t *this_, double width, doubl
     (*this_).arrow_stroke_length = smaller_border/67;
     (*this_).arrow_stroke_087_length = (*this_).arrow_stroke_length*0.866025403784; /* =sqrt(0.75) */
     (*this_).classifier_symbol_height = smaller_border/20.0;
+}
+
+static inline void pencil_size_set_color_mode( pencil_size_t *this_, pencil_color_scheme_t color_mode )
+{
+    (*this_).color_mode = color_mode;
+
+    if ( color_mode == PENCIL_COLOR_SCHEME_DARK )
+    {
+        (*this_).standard_color =     (GdkRGBA){ .red = 0.8, .green = 0.8, .blue = 0.8, .alpha = 1.0 };
+        (*this_).select_color =       (GdkRGBA){ .red = 1.0, .green = 0.3, .blue = 0.8, .alpha = 1.0 };
+        (*this_).highlight_color =    (GdkRGBA){ .red = 0.0, .green = 0.6, .blue = 0.4, .alpha = 1.0 };
+        (*this_).focus_color =        (GdkRGBA){ .red = 0.9, .green = 0.85,.blue = 0.0, .alpha = 1.0 };
+        (*this_).emphasized_bgcolor = (GdkRGBA){ .red = 1.0, .green = 1.0, .blue = 0.3, .alpha = 1.0 };
+        (*this_).gray_out_color =     (GdkRGBA){ .red = 0.7, .green = 0.7, .blue = 0.7, .alpha = 1.0 };
+    }
+    else /* light mode */
+    {
+        (*this_).standard_color =     (GdkRGBA){ .red = 0.0, .green = 0.0, .blue = 0.0, .alpha = 1.0 };
+        (*this_).select_color =       (GdkRGBA){ .red = 1.0, .green = 0.3, .blue = 0.8, .alpha = 1.0 };
+        (*this_).highlight_color =    (GdkRGBA){ .red = 0.0, .green = 0.6, .blue = 0.4, .alpha = 1.0 };
+        (*this_).focus_color =        (GdkRGBA){ .red = 0.9, .green = 0.85,.blue = 0.0, .alpha = 1.0 };
+        (*this_).emphasized_bgcolor = (GdkRGBA){ .red = 1.0, .green = 1.0, .blue = 0.3, .alpha = 1.0 };
+        (*this_).gray_out_color =     (GdkRGBA){ .red = 0.7, .green = 0.7, .blue = 0.7, .alpha = 1.0 };
+    }
 }
 
 static inline double pencil_size_get_footnote_font_size( const pencil_size_t *this_ )

@@ -11,6 +11,7 @@
  */
 
 #include "pencil_size.h"
+#include "pencil_color_scheme.h"
 #include <pango/pangocairo.h>
 #include <cairo.h>
 #include "gui_gdk.h"
@@ -25,7 +26,8 @@ struct gui_sketch_style_struct {
     pencil_size_t pencil_size;  /*!< size, color and font settings derived from pencil package */
     double snap_to_grid_distance;  /*!< number of pixels by which a classifier which is close to a grid position is snapped to the grid */
     int32_t snap_to_relationship;  /*!< number of pixels by which a mouse position is selecting a close-by relationship */
-    GtkCssProvider *css_provider;  /*!< allows to determine dark mode or other modes */
+    GtkSettings *gtk_settings_or_null;  /*!< allows to determine dark mode or other modes */
+    pencil_color_scheme_t color_mode;  /*!< defines the color mode: dark or light */
 };
 
 typedef struct gui_sketch_style_struct gui_sketch_style_t;
@@ -183,6 +185,20 @@ static inline GdkRGBA gui_sketch_style_get_emphasized_bgcolor( const gui_sketch_
  *  \param this_ pointer to own object attributes
  */
 static inline GdkRGBA gui_sketch_style_get_gray_out_color( const gui_sketch_style_t *this_ );
+
+/*!
+ *  \brief gets the attribute of gtk_settings: dark_mode
+ *
+ *  \param this_ pointer to own object attributes
+ */
+static inline bool gui_sketch_style_private_is_dark_mode( const gui_sketch_style_t *this_ );
+
+/*!
+ *  \brief gets the attribute of gui_sketch_style_t: color_mode
+ *
+ *  \param this_ pointer to own object attributes
+ */
+static inline pencil_color_scheme_t gui_sketch_style_get_color_mode( const gui_sketch_style_t *this_ );
 
 #include "gui_sketch_style.inl"
 
