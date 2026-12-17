@@ -98,13 +98,6 @@ static inline void pencil_size_init( pencil_size_t *this_, double width, double 
 static inline void pencil_size_init_empty( pencil_size_t *this_ );
 
 /*!
- *  \brief destroys the pencil_size_t
- *
- *  \param this_ pointer to own object attributes
- */
-static inline void pencil_size_destroy( pencil_size_t *this_ );
-
-/*!
  *  \brief re-initializes the pencil_size_t
  *
  *  \param this_ pointer to own object attributes
@@ -112,6 +105,13 @@ static inline void pencil_size_destroy( pencil_size_t *this_ );
  *  \param height of the area where to draw the diagram
  */
 static inline void pencil_size_reinit( pencil_size_t *this_, double width, double height  );
+
+/*!
+ *  \brief destroys the pencil_size_t
+ *
+ *  \param this_ pointer to own object attributes
+ */
+static inline void pencil_size_destroy( pencil_size_t *this_ );
 
 /*!
  *  \brief sets the color mode of pencil_size_t

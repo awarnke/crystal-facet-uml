@@ -30,7 +30,8 @@ void pencil_artist_draw( pencil_artist_t *this_,
     double width = geometry_rectangle_get_width ( diagram_bounds );
     double height = geometry_rectangle_get_height ( diagram_bounds );
 
-    const pencil_size_t *const pencil_size = pencil_layouter_get_pencil_size_const( &((*this_).layouter) );
+    pencil_size_t *pencil_size = pencil_layouter_get_pencil_size_ptr( &((*this_).layouter));
+    pencil_size_set_color_mode( pencil_size, color_mode );
 
     /* draw diagram */
     const data_diagram_t *diag = data_visible_set_get_diagram_const( (*this_).input_data );
@@ -52,7 +53,7 @@ void pencil_artist_draw( pencil_artist_t *this_,
                                                 mark_focused,
                                                 mark_highlighted,
                                                 mark_selected,
-                                                color_mode,
+                                                pencil_size,
                                                 layout,
                                                 cr
                                               );
@@ -62,7 +63,7 @@ void pencil_artist_draw( pencil_artist_t *this_,
                                              mark_focused,
                                              mark_highlighted,
                                              mark_selected,
-                                             color_mode,
+                                             pencil_size,
                                              layout,
                                              cr
                                            );
@@ -72,7 +73,7 @@ void pencil_artist_draw( pencil_artist_t *this_,
                                                   mark_focused,
                                                   mark_highlighted,
                                                   mark_selected,
-                                                  color_mode,
+                                                  pencil_size,
                                                   layout,
                                                   cr
                                                 );
@@ -87,7 +88,7 @@ void pencil_artist_private_draw_classifiers( pencil_artist_t *this_,
                                              data_id_t mark_focused,
                                              data_id_t mark_highlighted,
                                              const data_small_set_t *mark_selected,
-                                             pencil_color_scheme_t color_mode,
+                                             const pencil_size_t *pencil_size,
                                              PangoLayout *layout,
                                              cairo_t *cr )
 {
@@ -102,8 +103,6 @@ void pencil_artist_private_draw_classifiers( pencil_artist_t *this_,
     for ( uint32_t index = 0; index < count; index ++ )
     {
         const layout_visible_classifier_t *const classifier_layout = layout_visible_set_get_visible_classifier_const( layout_data, index );
-
-        const pencil_size_t *const pencil_size = pencil_layouter_get_pencil_size_const( &((*this_).layouter) );
 
         pencil_classifier_painter_draw( &((*this_).classifier_painter),
                                         classifier_layout,
@@ -125,7 +124,7 @@ void pencil_artist_private_draw_features( pencil_artist_t *this_,
                                           data_id_t mark_focused,
                                           data_id_t mark_highlighted,
                                           const data_small_set_t *mark_selected,
-                                          pencil_color_scheme_t color_mode,
+                                          const pencil_size_t *pencil_size,
                                           PangoLayout *layout,
                                           cairo_t *cr )
 {
@@ -177,7 +176,7 @@ void pencil_artist_private_draw_features( pencil_artist_t *this_,
                                      (0 != ( display_flags & DATA_DIAGRAMELEMENT_FLAG_GRAY_OUT )),
                                      &relationships,
                                      (*this_).profile,
-                                     pencil_layouter_get_pencil_size_const( &((*this_).layouter) ),
+                                     pencil_size,
                                      layout,
                                      cr
                                    );
@@ -196,7 +195,7 @@ void pencil_artist_private_draw_relationships( pencil_artist_t *this_,
                                                data_id_t mark_focused,
                                                data_id_t mark_highlighted,
                                                const data_small_set_t *mark_selected,
-                                               pencil_color_scheme_t color_mode,
+                                               const pencil_size_t *pencil_size,
                                                PangoLayout *layout,
                                                cairo_t *cr )
 {
@@ -248,7 +247,6 @@ void pencil_artist_private_draw_relationships( pencil_artist_t *this_,
         }
         if (( PENCIL_VISIBILITY_SHOW == show_relation )||( PENCIL_VISIBILITY_GRAY_OUT == show_relation ))
         {
-            const pencil_size_t *const pencil_size = pencil_layouter_get_pencil_size_const( &((*this_).layouter) );
             pencil_relationship_painter_draw( &((*this_).relationship_painter),
                                               relationship_layout,
                                               data_id_equals_id( &mark_focused, DATA_TABLE_RELATIONSHIP, data_relationship_get_row(the_relationship) ),

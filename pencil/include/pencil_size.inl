@@ -9,16 +9,6 @@ static inline void pencil_size_init( pencil_size_t *this_, double width, double 
     pencil_size_reinit( this_, width, height);
 }
 
-static inline void pencil_size_destroy( pencil_size_t *this_ )
-{
-    pango_font_description_free ( (*this_).footnote_font_description );
-    (*this_).footnote_font_description = NULL;
-    pango_font_description_free ( (*this_).standard_font_description );
-    (*this_).standard_font_description = NULL;
-    pango_font_description_free ( (*this_).title_font_description );
-    (*this_).title_font_description = NULL;
-}
-
 static const char *PENCIL_SIZE_FONT_FAMILY = "Sans";
 
 static inline void pencil_size_init_empty( pencil_size_t *this_ )
@@ -94,6 +84,16 @@ static inline void pencil_size_reinit( pencil_size_t *this_, double width, doubl
     (*this_).arrow_stroke_length = smaller_border/67;
     (*this_).arrow_stroke_087_length = (*this_).arrow_stroke_length*0.866025403784; /* =sqrt(0.75) */
     (*this_).classifier_symbol_height = smaller_border/20.0;
+}
+
+static inline void pencil_size_destroy( pencil_size_t *this_ )
+{
+    pango_font_description_free ( (*this_).footnote_font_description );
+    (*this_).footnote_font_description = NULL;
+    pango_font_description_free ( (*this_).standard_font_description );
+    (*this_).standard_font_description = NULL;
+    pango_font_description_free ( (*this_).title_font_description );
+    (*this_).title_font_description = NULL;
 }
 
 static inline void pencil_size_set_color_mode( pencil_size_t *this_, pencil_color_scheme_t color_mode )

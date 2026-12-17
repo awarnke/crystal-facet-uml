@@ -135,6 +135,7 @@ static inline const layout_visible_set_t *pencil_artist_get_layout_data_const ( 
  *  \param mark_focused id of the object that is to be marked as "focused"
  *  \param mark_highlighted id of the object that is to be marked as "highlighted"
  *  \param mark_selected set of objects that are to be marked as "selected"
+ *  \param color_mode color scheme for drawings
  *  \param cr a cairo drawing context
  */
 void pencil_artist_draw ( pencil_artist_t *this_,
@@ -152,6 +153,7 @@ void pencil_artist_draw ( pencil_artist_t *this_,
  *  \param mark_focused id of the object that is to be marked as "focused"
  *  \param mark_highlighted id of the object that is to be marked as "highlighted"
  *  \param mark_selected set of objects that are to be marked as "selected"
+ *  \param pencil_size set of size and color values used to draw
  *  \param layout structure to layout fonts
  *  \param cr a cairo drawing context
  */
@@ -159,7 +161,7 @@ void pencil_artist_private_draw_classifiers ( pencil_artist_t *this_,
                                               data_id_t mark_focused,
                                               data_id_t mark_highlighted,
                                               const data_small_set_t *mark_selected,
-                                              pencil_color_scheme_t color_mode,
+                                              const pencil_size_t *pencil_size,
                                               PangoLayout *layout,
                                               cairo_t *cr
                                             );
@@ -171,6 +173,7 @@ void pencil_artist_private_draw_classifiers ( pencil_artist_t *this_,
  *  \param mark_focused id of the object that is to be marked as "focused"
  *  \param mark_highlighted id of the object that is to be marked as "highlighted"
  *  \param mark_selected set of objects that are to be marked as "selected"
+ *  \param pencil_size set of size and color values used to draw
  *  \param layout structure to layout fonts
  *  \param cr a cairo drawing context
  */
@@ -178,7 +181,7 @@ void pencil_artist_private_draw_features ( pencil_artist_t *this_,
                                            data_id_t mark_focused,
                                            data_id_t mark_highlighted,
                                            const data_small_set_t *mark_selected,
-                                           pencil_color_scheme_t color_mode,
+                                           const pencil_size_t *pencil_size,
                                            PangoLayout *layout,
                                            cairo_t *cr
                                          );
@@ -190,6 +193,7 @@ void pencil_artist_private_draw_features ( pencil_artist_t *this_,
  *  \param mark_focused id of the object that is to be marked as "focused"
  *  \param mark_highlighted id of the object that is to be marked as "highlighted"
  *  \param mark_selected set of objects that are to be marked as "selected"
+ *  \param pencil_size set of size and color values used to draw
  *  \param layout structure to layout fonts
  *  \param cr a cairo drawing context
  */
@@ -197,7 +201,7 @@ void pencil_artist_private_draw_relationships ( pencil_artist_t *this_,
                                                 data_id_t mark_focused,
                                                 data_id_t mark_highlighted,
                                                 const data_small_set_t *mark_selected,
-                                                pencil_color_scheme_t color_mode,
+                                                const pencil_size_t *pencil_size,
                                                 PangoLayout *layout,
                                                 cairo_t *cr
                                               );

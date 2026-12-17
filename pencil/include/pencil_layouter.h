@@ -70,10 +70,10 @@ typedef struct pencil_layouter_struct pencil_layouter_t;
  *  \param input_data pointer to the (cached) data to be layouted
  *  \param profile pointer to the profile-part that provides the stereotypes of the elements to be layouted
  */
-void pencil_layouter_init( pencil_layouter_t *this_,
-                           const data_visible_set_t *input_data,
-                           const data_profile_part_t *profile
-                         );
+void pencil_layouter_init ( pencil_layouter_t *this_,
+                            const data_visible_set_t *input_data,
+                            const data_profile_part_t *profile
+                          );
 
 /*!
  *  \brief re-initializes the layouter to layout new/other input_data
@@ -82,17 +82,17 @@ void pencil_layouter_init( pencil_layouter_t *this_,
  *  \param input_data pointer to the data to be layouted
  *  \param profile pointer to the profile-part that provides the stereotypes of the elements to be layouted
  */
-void pencil_layouter_reinit( pencil_layouter_t *this_,
-                             const data_visible_set_t *input_data,
-                             const data_profile_part_t *profile
-                           );
+void pencil_layouter_reinit ( pencil_layouter_t *this_,
+                              const data_visible_set_t *input_data,
+                              const data_profile_part_t *profile
+                            );
 
 /*!
  *  \brief destroys the layouter
  *
  *  \param this_ pointer to own object attributes
  */
-void pencil_layouter_destroy( pencil_layouter_t *this_ );
+void pencil_layouter_destroy ( pencil_layouter_t *this_ );
 
 /*!
  *  \brief resets previous layout data, synchronizes the internal layout data with the *input_data
@@ -129,25 +129,32 @@ static inline const geometry_grid_t *pencil_layouter_get_grid_const ( const penc
 void pencil_layouter_layout_elements ( pencil_layouter_t *this_, PangoLayout *font_layout );
 
 /* !
- *  \brief returns the layout_visible_set_t object
+ *  \brief returns the layout_visible_set_t object as mutable
  *
  *  \param this_ pointer to own object attributes
  */
 static inline layout_visible_set_t *pencil_layouter_get_layout_data_ptr ( pencil_layouter_t *this_ );
 
 /*!
- *  \brief returns the layout_visible_set_t object
+ *  \brief returns the layout_visible_set_t object as const
  *
  *  \param this_ pointer to own object attributes
  */
 static inline const layout_visible_set_t *pencil_layouter_get_layout_data_const ( const pencil_layouter_t *this_ );
 
 /*!
- *  \brief returns the pencil size object
+ *  \brief returns the pencil size object as mutable
  *
  *  \param this_ pointer to own object attributes
  */
-static inline const pencil_size_t *pencil_layouter_get_pencil_size_const ( pencil_layouter_t *this_ );
+static inline pencil_size_t *pencil_layouter_get_pencil_size_ptr ( pencil_layouter_t *this_ );
+
+/*!
+ *  \brief returns the pencil size object as const
+ *
+ *  \param this_ pointer to own object attributes
+ */
+static inline const pencil_size_t *pencil_layouter_get_pencil_size_const ( const pencil_layouter_t *this_ );
 
 /*!
  *  \brief gets the layout order for a classifier at a given position
