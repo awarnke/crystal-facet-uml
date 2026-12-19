@@ -32,7 +32,7 @@ void gui_sketch_nav_tree_init( gui_sketch_nav_tree_t *this_,
     shape_int_rectangle_init( &((*this_).bounds), 0, 0, 0, 0 );
 
     gui_sketch_style_init( &((*this_).sketch_style) );
-    gui_sketch_marker_init( &((*this_).sketch_marker), true );
+    gui_sketch_marker_init( &((*this_).sketch_marker), true, &((*this_).sketch_style) );
     (*this_).resources = resources;
     (*this_).texture_downloader = texture_downloader;
 

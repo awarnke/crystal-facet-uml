@@ -9,19 +9,19 @@
 
 void gui_sketch_background_init( gui_sketch_background_t *this_,
                                  const gui_resources_t *resources,
-                                 gui_sketch_texture_t *texture_downloader )
+                                 gui_sketch_texture_t *texture_downloader,
+                                 const gui_sketch_style_t *sketch_style )
 {
     U8_TRACE_BEGIN();
     assert( resources != NULL );
     assert( texture_downloader != NULL );
+    assert( sketch_style != NULL );
 
     shape_int_rectangle_init( &((*this_).card_bounds), 0, 0, 0, 0 );
     shape_int_rectangle_init( &((*this_).label_bounds), 0, 0, 0, 0 );
     (*this_).resources = resources;
     (*this_).texture_downloader = texture_downloader;
-#if 0
-    gui_sketch_background_private_write_as_ints( this_ );
-#endif
+    (*this_).sketch_style = sketch_style;
 
     U8_TRACE_END();
 }
@@ -34,30 +34,11 @@ void gui_sketch_background_destroy( gui_sketch_background_t *this_ )
     shape_int_rectangle_destroy( &((*this_).label_bounds) );
     (*this_).resources = NULL;
     (*this_).texture_downloader = NULL;
+    (*this_).sketch_style = NULL;
 
     U8_TRACE_END();
 }
 
-static const double BLACK_R = 0.0;
-static const double BLACK_G = 0.0;
-static const double BLACK_B = 0.0;
-static const double BLACK_A = 1.0;
-static const double DARK_R = 0.375;
-static const double DARK_G = 0.375;
-static const double DARK_B = 0.375;
-static const double DARK_A = 1.0;
-static const double GREY_R = 0.75;
-static const double GREY_G = 0.75;
-static const double GREY_B = 0.75;
-static const double GREY_A = 1.0;
-static const double ORANGE_R = 1.0;
-static const double ORANGE_G = 0.75;
-static const double ORANGE_B = 0.5;
-static const double ORANGE_A = 1.0;
-static const double LIGHT_R = 0.875;
-static const double LIGHT_G = 0.875;
-static const double LIGHT_B = 0.875;
-static const double LIGHT_A = 1.0;
 static const double BORDER = 8;  /* border between text/icons and ground rectangle */
 
 void gui_sketch_background_draw_introduction( gui_sketch_background_t *this_,
@@ -93,7 +74,8 @@ void gui_sketch_background_draw_introduction( gui_sketch_background_t *this_,
         text_area_start = left;
     }
 
-    cairo_set_source_rgba( cr, GREY_R, GREY_G, GREY_B, GREY_A );
+    const GdkRGBA bgcolor = gui_sketch_style_get_widget_bgcolor( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, bgcolor.red, bgcolor.green, bgcolor.blue, bgcolor.alpha );
     cairo_rectangle ( cr, text_area_start, top, width-text_area_start, height );
     cairo_fill (cr);
 
@@ -147,7 +129,10 @@ void gui_sketch_background_draw_navigation( gui_sketch_background_t *this_,
     const int32_t label_top = shape_int_rectangle_get_top( &((*this_).label_bounds) );
     const uint32_t label_width = shape_int_rectangle_get_width( &((*this_).label_bounds) );
     const uint32_t label_height = shape_int_rectangle_get_height( &((*this_).label_bounds) );
-    cairo_set_source_rgba( cr, LIGHT_R, LIGHT_G, LIGHT_B, LIGHT_A );
+
+    const GdkRGBA color = gui_sketch_style_get_card_bgcolor( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, color.red, color.green, color.blue, color.alpha );
+
     cairo_rectangle ( cr, label_left, label_top, label_width, label_height );
     cairo_fill (cr);
 
@@ -157,14 +142,9 @@ void gui_sketch_background_draw_navigation( gui_sketch_background_t *this_,
     const uint32_t width = shape_int_rectangle_get_width( &((*this_).card_bounds) );
     const uint32_t height = shape_int_rectangle_get_height( &((*this_).card_bounds) );
 
-    if ( 0 == tree_depth )
-    {
-        cairo_set_source_rgba( cr, LIGHT_R, LIGHT_G, LIGHT_B, LIGHT_A );
-    }
-    else
-    {
-        cairo_set_source_rgba( cr, DARK_R, DARK_G, DARK_B, DARK_A );
-    }
+    const GdkRGBA bgcolor = gui_sketch_style_get_widget_bgcolor( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, bgcolor.red, bgcolor.green, bgcolor.blue, bgcolor.alpha );
+
     cairo_rectangle ( cr, left, top, width, height );
     cairo_fill (cr);
 
@@ -188,7 +168,10 @@ void gui_sketch_background_draw_search( gui_sketch_background_t *this_, cairo_t 
     const int32_t label_top = shape_int_rectangle_get_top( &((*this_).label_bounds) );
     const uint32_t label_width = shape_int_rectangle_get_width( &((*this_).label_bounds) );
     const uint32_t label_height = shape_int_rectangle_get_height( &((*this_).label_bounds) );
-    cairo_set_source_rgba( cr, LIGHT_R, LIGHT_G, LIGHT_B, LIGHT_A );
+
+    const GdkRGBA color = gui_sketch_style_get_card_bgcolor( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, color.red, color.green, color.blue, color.alpha );
+
     cairo_rectangle ( cr, label_left, label_top, label_width, label_height );
     cairo_fill (cr);
 
@@ -198,7 +181,9 @@ void gui_sketch_background_draw_search( gui_sketch_background_t *this_, cairo_t 
     const uint32_t width = shape_int_rectangle_get_width( &((*this_).card_bounds) );
     const uint32_t height = shape_int_rectangle_get_height( &((*this_).card_bounds) );
 
-    cairo_set_source_rgba( cr, DARK_R, DARK_G, DARK_B, DARK_A );
+    const GdkRGBA bgcolor = gui_sketch_style_get_widget_bgcolor( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, bgcolor.red, bgcolor.green, bgcolor.blue, bgcolor.alpha );
+
     cairo_rectangle ( cr, left, top, width, height );
     cairo_fill (cr);
 
@@ -215,7 +200,9 @@ void gui_sketch_background_draw_edit( gui_sketch_background_t *this_, cairo_t *c
     const uint32_t width = shape_int_rectangle_get_width( &((*this_).card_bounds) );
     const uint32_t height = shape_int_rectangle_get_height( &((*this_).card_bounds) );
 
-    cairo_set_source_rgba( cr, DARK_R, DARK_G, DARK_B, DARK_A );
+    const GdkRGBA bgcolor = gui_sketch_style_get_widget_bgcolor( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, bgcolor.red, bgcolor.green, bgcolor.blue, bgcolor.alpha );
+
     cairo_rectangle ( cr, left, top, width, height );
     cairo_fill (cr);
 
@@ -232,7 +219,9 @@ void gui_sketch_background_draw_create( gui_sketch_background_t *this_, cairo_t 
     const uint32_t width = shape_int_rectangle_get_width( &((*this_).card_bounds) );
     const uint32_t height = shape_int_rectangle_get_height( &((*this_).card_bounds) );
 
-    cairo_set_source_rgba( cr, ORANGE_R, ORANGE_G, ORANGE_B, ORANGE_A );
+    const GdkRGBA bgcolor = gui_sketch_style_get_create_bgcolor( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, bgcolor.red, bgcolor.green, bgcolor.blue, bgcolor.alpha );
+
     cairo_rectangle ( cr, left, top, width, height );
     cairo_fill (cr);
 
@@ -257,7 +246,9 @@ void gui_sketch_background_draw_appears_link( gui_sketch_background_t *this_,
     const uint32_t card_right = shape_int_rectangle_get_right( card_box );
     const uint32_t card_bottom = shape_int_rectangle_get_bottom( card_box );
 
-    cairo_set_source_rgba( cr, GREY_R, GREY_G, GREY_B, GREY_A );
+    const GdkRGBA bgcolor = gui_sketch_style_get_highlight_bgcolor( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, bgcolor.red, bgcolor.green, bgcolor.blue, bgcolor.alpha );
+
     cairo_move_to( cr, label_right, label_top );
     if ( label_top > card_bottom )
     {
@@ -320,7 +311,10 @@ void gui_sketch_background_private_draw_quick_introduction( gui_sketch_backgroun
     const int32_t TAB_ROW1_Y = TAB_Y + BORDER + 48;
     const int32_t TAB_ROW2_Y = TAB_Y + BORDER + 96;
 
-    cairo_set_source_rgba( cr, GREY_R, GREY_G, GREY_B, GREY_A );
+    /* use the card background color to enhance contrast to font */
+    const GdkRGBA bgcolor = gui_sketch_style_get_card_bgcolor( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, bgcolor.red, bgcolor.green, bgcolor.blue, bgcolor.alpha );
+
     cairo_rectangle ( cr, TAB_X, TAB_Y, TAB_WIDTH, TAB_HEIGHT );
     cairo_fill (cr);
 
@@ -401,7 +395,9 @@ void gui_sketch_background_private_draw_icon_and_message( gui_sketch_background_
     const double icon_width = gdk_texture_get_width ( icon_1 );
     gui_sketch_texture_draw( (*this_).texture_downloader, icon_1, x, y, cr );
 
-    cairo_set_source_rgba( cr, BLACK_R, BLACK_G, BLACK_B, BLACK_A );
+    const GdkRGBA fgcolor = gui_sketch_style_get_standard_color( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, fgcolor.red, fgcolor.green, fgcolor.blue, fgcolor.alpha );
+
     cairo_set_font_size ( cr, 12.0 );
     cairo_move_to ( cr, x+icon_width+BORDER, y + 14 );
     cairo_show_text ( cr, text_1 );

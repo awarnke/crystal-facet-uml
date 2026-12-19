@@ -11,6 +11,7 @@
 
 #include "gui_resources.h"
 #include "sketch/gui_sketch_texture.h"
+#include "sketch/gui_sketch_style.h"
 #include "shape/shape_int_rectangle.h"
 #include "gui_gtk.h"
 #include <stdbool.h>
@@ -23,6 +24,7 @@ struct gui_sketch_background_struct {
     shape_int_rectangle_t label_bounds;  /*!< bounding box of the background of the nav_tree or the search result list */
     const gui_resources_t *resources;  /*!< pointer to external resources */
     gui_sketch_texture_t *texture_downloader;  /*!< pointer to external gui_sketch_texture_t */
+    const gui_sketch_style_t *sketch_style;  /*!< pointer to external color scheme and drawing-distances and font sizes */
 };
 
 typedef struct gui_sketch_background_struct gui_sketch_background_t;
@@ -33,18 +35,20 @@ typedef struct gui_sketch_background_struct gui_sketch_background_t;
  *  \param this_ pointer to own object attributes
  *  \param resources pointer to a resource provider
  *  \param texture_downloader pointer to a gui_sketch_texture_t that can draw a texture onto a cairo drawing context
+ *  \param sketch_style color scheme and drawing-distances and font sizes
  */
-void gui_sketch_background_init( gui_sketch_background_t *this_,
-                                 const gui_resources_t *resources,
-                                 gui_sketch_texture_t *texture_downloader
-                               );
+void gui_sketch_background_init ( gui_sketch_background_t *this_,
+                                  const gui_resources_t *resources,
+                                  gui_sketch_texture_t *texture_downloader,
+                                  const gui_sketch_style_t *sketch_style
+                                );
 
 /*!
  *  \brief destroys the sketch background
  *
  *  \param this_ pointer to own object attributes
  */
-void gui_sketch_background_destroy( gui_sketch_background_t *this_ );
+void gui_sketch_background_destroy ( gui_sketch_background_t *this_ );
 
 /*!
  *  \brief gets the bounds rectangle of the cards area
@@ -52,7 +56,7 @@ void gui_sketch_background_destroy( gui_sketch_background_t *this_ );
  *  \param this_ pointer to own object attributes
  *  \return returns the bounding box of this sketch areas card area
  */
-static inline const shape_int_rectangle_t *gui_sketch_background_get_card_bounds( gui_sketch_background_t *this_ );
+static inline const shape_int_rectangle_t *gui_sketch_background_get_card_bounds ( gui_sketch_background_t *this_ );
 
 /*!
  *  \brief gets the bounds rectangle of the list labels
@@ -60,7 +64,7 @@ static inline const shape_int_rectangle_t *gui_sketch_background_get_card_bounds
  *  \param this_ pointer to own object attributes
  *  \return returns the bounding box of this sketch areas list label area
  */
-static inline const shape_int_rectangle_t *gui_sketch_background_get_label_bounds( gui_sketch_background_t *this_ );
+static inline const shape_int_rectangle_t *gui_sketch_background_get_label_bounds ( gui_sketch_background_t *this_ );
 
 /*!
  *  \brief sets the bounds rectangle
@@ -69,10 +73,10 @@ static inline const shape_int_rectangle_t *gui_sketch_background_get_label_bound
  *  \param card_bounds bounding box of this sketch areas card area
  *  \param label_bounds bounding box of this sketch areas list label area
  */
-static inline void gui_sketch_background_set_bounds( gui_sketch_background_t *this_,
-                                                     const shape_int_rectangle_t *card_bounds,
-                                                     const shape_int_rectangle_t *label_bounds
-                                                   );
+static inline void gui_sketch_background_set_bounds ( gui_sketch_background_t *this_,
+                                                      const shape_int_rectangle_t *card_bounds,
+                                                      const shape_int_rectangle_t *label_bounds
+                                                    );
 
 /*!
  *  \brief draws background graphics to the cairo context, including the introduction
@@ -80,9 +84,7 @@ static inline void gui_sketch_background_set_bounds( gui_sketch_background_t *th
  *  \param this_ pointer to own object attributes
  *  \param cr cairo drawing context
  */
-void gui_sketch_background_draw_introduction( gui_sketch_background_t *this_,
-                                              cairo_t *cr
-                                            );
+void gui_sketch_background_draw_introduction ( gui_sketch_background_t *this_, cairo_t *cr );
 
 /*!
  *  \brief draws background graphics to the cairo context for navigation mode
@@ -92,11 +94,11 @@ void gui_sketch_background_draw_introduction( gui_sketch_background_t *this_,
  *  \param num_children number of children at the current diagram.
  *  \param cr cairo drawing context
  */
-void gui_sketch_background_draw_navigation( gui_sketch_background_t *this_,
-                                            unsigned int tree_depth,
-                                            unsigned int num_children,
-                                            cairo_t *cr
-                                          );
+void gui_sketch_background_draw_navigation ( gui_sketch_background_t *this_,
+                                             unsigned int tree_depth,
+                                             unsigned int num_children,
+                                             cairo_t *cr
+                                           );
 
 /*!
  *  \brief draws background graphics to the cairo context for search mode
@@ -104,7 +106,7 @@ void gui_sketch_background_draw_navigation( gui_sketch_background_t *this_,
  *  \param this_ pointer to own object attributes
  *  \param cr cairo drawing context
  */
-void gui_sketch_background_draw_search( gui_sketch_background_t *this_, cairo_t *cr );
+void gui_sketch_background_draw_search ( gui_sketch_background_t *this_, cairo_t *cr );
 
 /*!
  *  \brief draws background graphics to the cairo context for edit mode
@@ -112,7 +114,7 @@ void gui_sketch_background_draw_search( gui_sketch_background_t *this_, cairo_t 
  *  \param this_ pointer to own object attributes
  *  \param cr cairo drawing context
  */
-void gui_sketch_background_draw_edit( gui_sketch_background_t *this_, cairo_t *cr );
+void gui_sketch_background_draw_edit ( gui_sketch_background_t *this_, cairo_t *cr );
 
 /*!
  *  \brief draws background graphics to the cairo context for create mode
@@ -120,7 +122,7 @@ void gui_sketch_background_draw_edit( gui_sketch_background_t *this_, cairo_t *c
  *  \param this_ pointer to own object attributes
  *  \param cr cairo drawing context
  */
-void gui_sketch_background_draw_create( gui_sketch_background_t *this_, cairo_t *cr );
+void gui_sketch_background_draw_create ( gui_sketch_background_t *this_, cairo_t *cr );
 
 /*!
  *  \brief draws a connector line from the object box to the diagram card box
@@ -130,11 +132,11 @@ void gui_sketch_background_draw_create( gui_sketch_background_t *this_, cairo_t 
  *  \param card_box bounding box of the diagram card
  *  \param cr cairo drawing context
  */
-void gui_sketch_background_draw_appears_link( gui_sketch_background_t *this_,
-                                              const shape_int_rectangle_t *label_box,
-                                              const shape_int_rectangle_t *card_box,
-                                              cairo_t *cr
-                                            );
+void gui_sketch_background_draw_appears_link ( gui_sketch_background_t *this_,
+                                               const shape_int_rectangle_t *label_box,
+                                               const shape_int_rectangle_t *card_box,
+                                               cairo_t *cr
+                                             );
 
 /*!
  *  \brief draws a quick-introduction to the cairo context
@@ -142,7 +144,7 @@ void gui_sketch_background_draw_appears_link( gui_sketch_background_t *this_,
  *  \param this_ pointer to own object attributes
  *  \param cr cairo drawing context
  */
-void gui_sketch_background_private_draw_quick_introduction( gui_sketch_background_t *this_, cairo_t *cr );
+void gui_sketch_background_private_draw_quick_introduction ( gui_sketch_background_t *this_, cairo_t *cr );
 
 /*!
  *  \brief draws an icon and two lines of text
@@ -155,14 +157,14 @@ void gui_sketch_background_private_draw_quick_introduction( gui_sketch_backgroun
  *  \param y coordinate of the output location
  *  \param cr cairo drawing context
  */
-void gui_sketch_background_private_draw_icon_and_message( gui_sketch_background_t *this_,
-                                                          GdkTexture *icon_1,
-                                                          const char *text_1,
-                                                          const char *text_2,
-                                                          int x,
-                                                          int y,
-                                                          cairo_t *cr
-                                                        );
+void gui_sketch_background_private_draw_icon_and_message ( gui_sketch_background_t *this_,
+                                                           GdkTexture *icon_1,
+                                                           const char *text_1,
+                                                           const char *text_2,
+                                                           int x,
+                                                           int y,
+                                                           cairo_t *cr
+                                                         );
 
 #include "gui_sketch_background.inl"
 

@@ -17,8 +17,8 @@ void gui_sketch_card_init( gui_sketch_card_t *this_ )
     data_visible_set_init( &((*this_).painter_input_data) );
     data_profile_part_init( &((*this_).profile) );
     pencil_artist_init( &((*this_).painter), &((*this_).painter_input_data), &((*this_).profile) );
-    gui_sketch_marker_init( &((*this_).sketch_marker), false );
     gui_sketch_style_init( &((*this_).sketch_style) );
+    gui_sketch_marker_init( &((*this_).sketch_marker), false, &((*this_).sketch_style) );
 
     U8_TRACE_END();
 }
@@ -27,8 +27,8 @@ void gui_sketch_card_destroy( gui_sketch_card_t *this_ )
 {
     U8_TRACE_BEGIN();
 
-    gui_sketch_style_destroy( &((*this_).sketch_style) );
     gui_sketch_marker_destroy( &((*this_).sketch_marker) );
+    gui_sketch_style_destroy( &((*this_).sketch_style) );
     pencil_artist_destroy( &((*this_).painter) );
     data_profile_part_destroy( &((*this_).profile) );
     data_visible_set_destroy( &((*this_).painter_input_data) );

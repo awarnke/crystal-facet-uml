@@ -30,7 +30,7 @@ void gui_sketch_result_list_init( gui_sketch_result_list_t *this_,
 
     /* helper classes to perform drawing */
     gui_sketch_style_init( &((*this_).sketch_style) );
-    gui_sketch_marker_init( &((*this_).sketch_marker), true );
+    gui_sketch_marker_init( &((*this_).sketch_marker), true, &((*this_).sketch_style) );
     (*this_).resources = resources;
     gui_type_resource_list_init( &((*this_).selector), resources );
     (*this_).texture_downloader = texture_downloader;

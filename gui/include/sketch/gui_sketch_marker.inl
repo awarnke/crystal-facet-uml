@@ -3,15 +3,20 @@
 #include "u8/u8_trace.h"
 #include <assert.h>
 
-static inline void gui_sketch_marker_init( gui_sketch_marker_t *this_, bool with_pencil_markers )
+static inline void gui_sketch_marker_init( gui_sketch_marker_t *this_,
+                                           bool with_pencil_markers,
+                                           const gui_sketch_style_t *sketch_style )
 {
+    assert( sketch_style != NULL );
     (*this_).with_pencil_markers = with_pencil_markers;
     pencil_marker_init( &((*this_).pencil_marker) );
+    (*this_).sketch_style = sketch_style;
 }
 
 static inline void gui_sketch_marker_destroy( gui_sketch_marker_t *this_ )
 {
     pencil_marker_destroy( &((*this_).pencil_marker) );
+    (*this_).sketch_style = NULL;
 }
 
 

@@ -12,11 +12,11 @@ static inline void gui_sketch_card_painter_private_draw_rect ( const gui_sketch_
     assert( rect != NULL );
     assert( cr != NULL );
 
-    static const double WHITE_R = 1.0;
-    static const double WHITE_G = 1.0;
-    static const double WHITE_B = 1.0;
-    static const double WHITE_A = 1.0;
-    cairo_set_source_rgba( cr, WHITE_R, WHITE_G, WHITE_B, WHITE_A );
+    /* prepare draw */
+    const GdkRGBA color = gui_sketch_style_get_card_bgcolor( &((*this_).sketch_style) );
+    cairo_set_source_rgba( cr, color.red, color.green, color.blue, color.alpha );
+
+    /* draw */
     cairo_rectangle( cr,
                      geometry_rectangle_get_left( rect ),
                      geometry_rectangle_get_top( rect ),
@@ -36,11 +36,8 @@ static inline void gui_sketch_card_painter_private_draw_border ( const gui_sketc
     assert( cr != NULL );
 
     /* prepare draw */
-    static const double WHITE_R = 1.0;
-    static const double WHITE_G = 1.0;
-    static const double WHITE_B = 1.0;
-    static const double WHITE_A = 1.0;
-    cairo_set_source_rgba( cr, WHITE_R, WHITE_G, WHITE_B, WHITE_A );
+    const GdkRGBA color = gui_sketch_style_get_card_bgcolor( &((*this_).sketch_style) );
+    cairo_set_source_rgba( cr, color.red, color.green, color.blue, color.alpha );
 
     /* plan to draw */
     {

@@ -76,15 +76,11 @@ void gui_sketch_marker_prepare_draw ( const gui_sketch_marker_t *this_,
     }
 
     /* set color to mark highlighted */
-    if ( data_id_equals( &element_id, &highlighted_id ) )
-    {
-        /* use same color as in pencil_size.inl */
-        cairo_set_source_rgba( cr, 0.0, 0.6, 0.4, 1.0 );
-    }
-    else
-    {
-        cairo_set_source_rgba( cr, BLACK_R, BLACK_G, BLACK_B, BLACK_A );
-    }
+    const GdkRGBA fgcolor
+        = ( data_id_equals( &element_id, &highlighted_id ) )
+        ? gui_sketch_style_get_highlight_color( (*this_).sketch_style )
+        : gui_sketch_style_get_standard_color( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, fgcolor.red, fgcolor.green, fgcolor.blue, fgcolor.alpha );
 }
 
 

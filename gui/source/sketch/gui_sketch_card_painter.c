@@ -890,31 +890,12 @@ void gui_sketch_card_painter_draw_paper( gui_sketch_card_painter_t *this_,
         const uint32_t height = shape_int_rectangle_get_height( &bounds );
 
         /* draw paper */
-        pencil_color_scheme_t color_mode = gui_sketch_style_get_color_mode( &((*this_).sketch_style) );
-        if ( create_tool )
-        {
-            static const double GRAY_R = 0.875;
-            static const double GRAY_G = 0.875;
-            static const double GRAY_B = 0.875;
-            static const double GRAY_A = 1.0;
-            cairo_set_source_rgba( cr, GRAY_R, GRAY_G, GRAY_B, GRAY_A );
-        }
-        else if ( color_mode == PENCIL_COLOR_SCHEME_DARK )
-        {
-            static const double WHITE_R = 0.125;
-            static const double WHITE_G = 0.125;
-            static const double WHITE_B = 0.125;
-            static const double WHITE_A = 1.0;
-            cairo_set_source_rgba( cr, WHITE_R, WHITE_G, WHITE_B, WHITE_A );
-        }
-        else
-        {
-            static const double WHITE_R = 1.0;
-            static const double WHITE_G = 1.0;
-            static const double WHITE_B = 1.0;
-            static const double WHITE_A = 1.0;
-            cairo_set_source_rgba( cr, WHITE_R, WHITE_G, WHITE_B, WHITE_A );
-        }
+        const GdkRGBA color
+            = create_tool
+            ? gui_sketch_style_get_inactive_bgcolor( &((*this_).sketch_style) )
+            : gui_sketch_style_get_card_bgcolor( &((*this_).sketch_style) );
+        cairo_set_source_rgba( cr, color.red, color.green, color.blue, color.alpha );
+
         cairo_rectangle ( cr, left, top, width, height );
         cairo_fill (cr);
 

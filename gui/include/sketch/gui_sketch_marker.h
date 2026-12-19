@@ -10,6 +10,7 @@
  */
 
 #include "gui_marked_set.h"
+#include "sketch/gui_sketch_style.h"
 #include "shape/shape_int_rectangle.h"
 #include "pencil_marker.h"
 #include "entity/data_id.h"
@@ -22,6 +23,7 @@
 struct gui_sketch_marker_struct {
     bool with_pencil_markers;
     pencil_marker_t pencil_marker;
+    const gui_sketch_style_t *sketch_style;  /*!< pointer to external color scheme and drawing-distances and font sizes */
 };
 
 typedef struct gui_sketch_marker_struct gui_sketch_marker_t;
@@ -32,15 +34,19 @@ typedef struct gui_sketch_marker_struct gui_sketch_marker_t;
  *  \param this_ pointer to own object attributes
  *  \param with_pencil_markers true if pencil markers shall also be drawn,
  *                             false if not, e.g. when pencil is called anyway.
+ *  \param sketch_style color scheme and drawing-distances and font sizes
  */
-static inline void gui_sketch_marker_init( gui_sketch_marker_t *this_, bool with_pencil_markers );
+static inline void gui_sketch_marker_init ( gui_sketch_marker_t *this_,
+                                            bool with_pencil_markers,
+                                            const gui_sketch_style_t *sketch_style
+                                          );
 
 /*!
  *  \brief destroys the marker
  *
  *  \param this_ pointer to own object attributes
  */
-static inline void gui_sketch_marker_destroy( gui_sketch_marker_t *this_ );
+static inline void gui_sketch_marker_destroy ( gui_sketch_marker_t *this_ );
 
 /*!
  *  \brief draws markers around the destination area of the cairo drawing context
