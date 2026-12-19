@@ -117,7 +117,7 @@ static inline void pencil_size_destroy( pencil_size_t *this_ );
  *  \brief sets the color mode of pencil_size_t
  *
  *  \param this_ pointer to own object attributes
- *  \param color_mode elects dark or light colors
+ *  \param color_mode selects dark or light colors
  */
 static inline void pencil_size_set_color_mode( pencil_size_t *this_, pencil_color_scheme_t color_mode );
 

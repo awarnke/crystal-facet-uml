@@ -26,6 +26,13 @@ struct gui_sketch_style_struct {
     pencil_size_t pencil_size;  /*!< size, color and font settings derived from pencil package */
     double snap_to_grid_distance;  /*!< number of pixels by which a classifier which is close to a grid position is snapped to the grid */
     int32_t snap_to_relationship;  /*!< number of pixels by which a mouse position is selecting a close-by relationship */
+    /* Colors */
+    GdkRGBA widget_bgcolor;  /*!< background color of all standard objects */
+    GdkRGBA card_bgcolor;  /*!< background color of all currently selected objects (user selected set): pink */
+    GdkRGBA highlight_bgcolor;  /*!< background color of the current highlighted/mouse over object: turquoise */
+    GdkRGBA highlight_border_color;  /*!< border color of the current highlighted/mouse over object: white */
+    GdkRGBA create_bgcolor;  /*!< background color while in create mode: orange */
+    GdkRGBA inactive_bgcolor;  /*!< background color of not selected objects: gray */
     GtkSettings *gtk_settings_or_null;  /*!< allows to determine dark mode or other modes */
     pencil_color_scheme_t color_mode;  /*!< defines the color mode: dark or light */
 };
@@ -187,6 +194,48 @@ static inline GdkRGBA gui_sketch_style_get_emphasized_bgcolor( const gui_sketch_
 static inline GdkRGBA gui_sketch_style_get_gray_out_color( const gui_sketch_style_t *this_ );
 
 /*!
+ *  \brief gets the background-color attribute of gui_sketch_style_t: widget_bgcolor
+ *
+ *  \param this_ pointer to own object attributes
+ */
+static inline GdkRGBA gui_sketch_style_get_widget_bgcolor( const gui_sketch_style_t *this_ );
+
+/*!
+ *  \brief gets the background-color attribute of gui_sketch_style_t: card_bgcolor
+ *
+ *  \param this_ pointer to own object attributes
+ */
+static inline GdkRGBA gui_sketch_style_get_card_bgcolor( const gui_sketch_style_t *this_ );
+
+/*!
+ *  \brief gets the background-color attribute of gui_sketch_style_t: highlight_bgcolor
+ *
+ *  \param this_ pointer to own object attributes
+ */
+static inline GdkRGBA gui_sketch_style_get_highlight_bgcolor( const gui_sketch_style_t *this_ );
+
+/*!
+ *  \brief gets the background-color attribute of gui_sketch_style_t: highlight_border_color
+ *
+ *  \param this_ pointer to own object attributes
+ */
+static inline GdkRGBA gui_sketch_style_get_highlight_border_color( const gui_sketch_style_t *this_ );
+
+/*!
+ *  \brief gets the background-color attribute of gui_sketch_style_t: create_bgcolor
+ *
+ *  \param this_ pointer to own object attributes
+ */
+static inline GdkRGBA gui_sketch_style_get_create_bgcolor( const gui_sketch_style_t *this_ );
+
+/*!
+ *  \brief gets the background-color attribute of gui_sketch_style_t: inactive_bgcolor
+ *
+ *  \param this_ pointer to own object attributes
+ */
+static inline GdkRGBA gui_sketch_style_get_inactive_bgcolor( const gui_sketch_style_t *this_ );
+
+/*!
  *  \brief gets the attribute of gtk_settings: dark_mode
  *
  *  \param this_ pointer to own object attributes
@@ -199,6 +248,14 @@ static inline bool gui_sketch_style_private_is_dark_mode( const gui_sketch_style
  *  \param this_ pointer to own object attributes
  */
 static inline pencil_color_scheme_t gui_sketch_style_get_color_mode( const gui_sketch_style_t *this_ );
+
+/*!
+ *  \brief sets the color mode of gui_sketch_style_t and updates the colors
+ *
+ *  \param this_ pointer to own object attributes
+ *  \param color_mode selects dark or light colors
+ */
+static inline void gui_sketch_style_set_color_mode( gui_sketch_style_t *this_, pencil_color_scheme_t color_mode );
 
 #include "gui_sketch_style.inl"
 

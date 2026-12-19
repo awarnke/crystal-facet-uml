@@ -22,7 +22,7 @@ static inline void gui_sketch_style_init( gui_sketch_style_t *this_ )
         = gui_sketch_style_private_is_dark_mode( this_ )
         ? PENCIL_COLOR_SCHEME_DARK
         : PENCIL_COLOR_SCHEME_LIGHT;
-    pencil_size_set_color_mode( &((*this_).pencil_size), (*this_).color_mode );
+    gui_sketch_style_set_color_mode( this_, (*this_).color_mode );
 }
 
 static inline void gui_sketch_style_destroy( gui_sketch_style_t *this_ )
@@ -138,6 +138,36 @@ static inline GdkRGBA gui_sketch_style_get_gray_out_color( const gui_sketch_styl
     return pencil_size_get_gray_out_color( &((*this_).pencil_size) );
 }
 
+static inline GdkRGBA gui_sketch_style_get_widget_bgcolor( const gui_sketch_style_t *this_ )
+{
+    return (*this_).widget_bgcolor;
+}
+
+static inline GdkRGBA gui_sketch_style_get_card_bgcolor( const gui_sketch_style_t *this_ )
+{
+    return (*this_).card_bgcolor;
+}
+
+static inline GdkRGBA gui_sketch_style_get_highlight_bgcolor( const gui_sketch_style_t *this_ )
+{
+    return (*this_).highlight_bgcolor;
+}
+
+static inline GdkRGBA gui_sketch_style_get_highlight_border_color( const gui_sketch_style_t *this_ )
+{
+    return (*this_).highlight_border_color;
+}
+
+static inline GdkRGBA gui_sketch_style_get_create_bgcolor( const gui_sketch_style_t *this_ )
+{
+    return (*this_).create_bgcolor;
+}
+
+static inline GdkRGBA gui_sketch_style_get_inactive_bgcolor( const gui_sketch_style_t *this_ )
+{
+    return (*this_).inactive_bgcolor;
+}
+
 static inline bool gui_sketch_style_private_is_dark_mode( const gui_sketch_style_t *this_ )
 {
     bool dark_mode = false;
@@ -168,6 +198,32 @@ static inline bool gui_sketch_style_private_is_dark_mode( const gui_sketch_style
 static inline pencil_color_scheme_t gui_sketch_style_get_color_mode( const gui_sketch_style_t *this_ )
 {
     return (*this_).color_mode;
+}
+
+static inline void gui_sketch_style_set_color_mode( gui_sketch_style_t *this_, pencil_color_scheme_t color_mode )
+{
+    pencil_size_set_color_mode( &((*this_).pencil_size), (*this_).color_mode );
+
+    (*this_).color_mode = color_mode;
+
+    if ( color_mode == PENCIL_COLOR_SCHEME_DARK )
+    {
+        (*this_).widget_bgcolor =     (GdkRGBA){ .red = 0.8, .green = 0.8, .blue = 0.8, .alpha = 1.0 };
+        (*this_).card_bgcolor =       (GdkRGBA){ .red = 1.0, .green = 0.3, .blue = 0.8, .alpha = 1.0 };
+        (*this_).highlight_bgcolor =    (GdkRGBA){ .red = 0.0, .green = 0.6, .blue = 0.4, .alpha = 1.0 };
+        (*this_).highlight_border_color =        (GdkRGBA){ .red = 0.9, .green = 0.85,.blue = 0.0, .alpha = 1.0 };
+        (*this_).create_bgcolor = (GdkRGBA){ .red = 1.0, .green = 1.0, .blue = 0.3, .alpha = 1.0 };
+        (*this_).inactive_bgcolor =     (GdkRGBA){ .red = 0.7, .green = 0.7, .blue = 0.7, .alpha = 1.0 };
+    }
+    else /* light mode */
+    {
+        (*this_).widget_bgcolor =     (GdkRGBA){ .red = 0.0, .green = 0.0, .blue = 0.0, .alpha = 1.0 };
+        (*this_).card_bgcolor =       (GdkRGBA){ .red = 1.0, .green = 0.3, .blue = 0.8, .alpha = 1.0 };
+        (*this_).highlight_bgcolor =    (GdkRGBA){ .red = 0.0, .green = 0.6, .blue = 0.4, .alpha = 1.0 };
+        (*this_).highlight_border_color =        (GdkRGBA){ .red = 0.9, .green = 0.85,.blue = 0.0, .alpha = 1.0 };
+        (*this_).create_bgcolor = (GdkRGBA){ .red = 1.0, .green = 1.0, .blue = 0.3, .alpha = 1.0 };
+        (*this_).inactive_bgcolor =     (GdkRGBA){ .red = 0.7, .green = 0.7, .blue = 0.7, .alpha = 1.0 };
+    }
 }
 
 
