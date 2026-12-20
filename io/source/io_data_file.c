@@ -357,16 +357,16 @@ u8_error_t io_data_file_sync_to_disk ( io_data_file_t *this_ )
 {
     U8_TRACE_BEGIN();
 
-    u8_error_t result = data_database_flush_caches( &((*this_).database) );
-
-    if ( (*this_).auto_writeback_to_json )  /* ignore if already in_sync - if explicitly requested, simply do sync (again) */
-    {
-        result |= io_data_file_private_export( this_, utf8stringbuf_get_string( &((*this_).json_file_name) ) );
-    }
-
     /* update head data */
     if ( data_database_is_open( &((*this_).database) ) )
     {
+        u8_error_t result = data_database_flush_caches( &((*this_).database) );
+
+        if ( (*this_).auto_writeback_to_json )  /* ignore if already in_sync - if explicitly requested, simply do sync (again) */
+        {
+            result |= io_data_file_private_export( this_, utf8stringbuf_get_string( &((*this_).json_file_name) ) );
+        }
+
         /* get sync revision */
         (*this_).sync_revision = data_database_get_revision( &((*this_).database) );
         U8_TRACE_INFO_INT( "sync_revision", (*this_).sync_revision );
