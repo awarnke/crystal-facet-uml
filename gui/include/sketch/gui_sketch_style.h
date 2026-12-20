@@ -30,7 +30,7 @@ struct gui_sketch_style_struct {
     GdkRGBA widget_bgcolor;  /*!< background color of all standard objects */
     GdkRGBA card_bgcolor;  /*!< background color of all currently selected objects (user selected set): pink */
     GdkRGBA highlight_bgcolor;  /*!< background color of the current highlighted/mouse over object: turquoise */
-    GdkRGBA highlight_border_color;  /*!< border color of the current highlighted/mouse over object: white */
+    GdkRGBA focus_line_color;  /*!< focus_line_color of the current focused object: yellow/black */
     GdkRGBA create_bgcolor;  /*!< background color while in create mode: orange */
     GdkRGBA inactive_bgcolor;  /*!< background color of not selected objects: gray */
     GtkSettings *gtk_settings_or_null;  /*!< allows to determine dark mode or other modes */
@@ -215,11 +215,11 @@ static inline GdkRGBA gui_sketch_style_get_card_bgcolor( const gui_sketch_style_
 static inline GdkRGBA gui_sketch_style_get_highlight_bgcolor( const gui_sketch_style_t *this_ );
 
 /*!
- *  \brief gets the background-color attribute of gui_sketch_style_t: highlight_border_color
+ *  \brief gets the focus_line_color attribute of gui_sketch_style_t: focus_line_color
  *
  *  \param this_ pointer to own object attributes
  */
-static inline GdkRGBA gui_sketch_style_get_highlight_border_color( const gui_sketch_style_t *this_ );
+static inline GdkRGBA gui_sketch_style_get_focus_line_color( const gui_sketch_style_t *this_ );
 
 /*!
  *  \brief gets the background-color attribute of gui_sketch_style_t: create_bgcolor

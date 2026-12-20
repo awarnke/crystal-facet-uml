@@ -6,15 +6,6 @@
 #include <stdlib.h>
 #include <assert.h>
 
-static const double BLACK_R = 0.0;
-static const double BLACK_G = 0.0;
-static const double BLACK_B = 0.0;
-static const double BLACK_A = 1.0;
-static const double WHITE_R = 1.0;
-static const double WHITE_G = 1.0;
-static const double WHITE_B = 1.0;
-static const double WHITE_A = 1.0;
-
 static const double LINE_W = 1.0;
 
 void gui_sketch_marker_prepare_draw ( const gui_sketch_marker_t *this_,
@@ -38,20 +29,22 @@ void gui_sketch_marker_prepare_draw ( const gui_sketch_marker_t *this_,
         ||( data_id_equals( &element_id, &highlighted_diag_id ) ))
     {
         /* draw a white border around the target rectangle */
-        {
-            cairo_set_source_rgba( cr, WHITE_R, WHITE_G, WHITE_B, WHITE_A );
-            cairo_rectangle ( cr, left-3, top-1, 2.0*LINE_W, height+2 );
-            cairo_rectangle ( cr, left-3, top-3, width+6, 2.0*LINE_W );
-            cairo_rectangle ( cr, left+width+1, top-1, 2.0*LINE_W, height+2 );
-            cairo_rectangle ( cr, left-3, top+height+1, width+6, 2.0*LINE_W );
-            cairo_fill (cr);
-        }
+        const GdkRGBA fgcolor = gui_sketch_style_get_highlight_color( (*this_).sketch_style );
+        cairo_set_source_rgba( cr, fgcolor.red, fgcolor.green, fgcolor.blue, fgcolor.alpha );
+
+        cairo_rectangle ( cr, left-3, top-1, 2.0*LINE_W, height+2 );
+        cairo_rectangle ( cr, left-3, top-3, width+6, 2.0*LINE_W );
+        cairo_rectangle ( cr, left+width+1, top-1, 2.0*LINE_W, height+2 );
+        cairo_rectangle ( cr, left-3, top+height+1, width+6, 2.0*LINE_W );
+        cairo_fill (cr);
     }
 
     /* mark focused diagram */
     if ( data_id_equals( &element_id, &focused_id ) )
     {
-        cairo_set_source_rgba( cr, BLACK_R, BLACK_G, BLACK_B, BLACK_A );
+        const GdkRGBA fgcolor = gui_sketch_style_get_focus_line_color( (*this_).sketch_style );
+        cairo_set_source_rgba( cr, fgcolor.red, fgcolor.green, fgcolor.blue, fgcolor.alpha );
+
         cairo_rectangle ( cr, left-2, top-1, LINE_W, height+2 );
         cairo_rectangle ( cr, left-2, top-2, width+4, LINE_W );
         cairo_rectangle ( cr, left+width+1, top-1, LINE_W, height+2 );
