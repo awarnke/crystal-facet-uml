@@ -174,6 +174,17 @@ static inline bool gui_sketch_style_private_is_dark_mode( const gui_sketch_style
 
     if ( (*this_).gtk_settings_or_null != NULL )
     {
+        GtkInterfaceColorScheme color_scheme = GTK_INTERFACE_COLOR_SCHEME_UNSUPPORTED;
+        g_object_get( (*this_).gtk_settings_or_null,
+                      "gtk-interface-color-scheme", 
+                      &color_scheme,
+                      NULL
+                    );
+
+        U8_TRACE_INFO_INT( "gtk-interface-color-scheme:", (int) color_scheme );
+        dark_mode = ( color_scheme  == GTK_INTERFACE_COLOR_SCHEME_DARK );
+
+        #if 0
         /* initialize GValue */
         GValue dark_light_val = G_VALUE_INIT;
 
@@ -190,6 +201,7 @@ static inline bool gui_sketch_style_private_is_dark_mode( const gui_sketch_style
 
         /* clean up memory */
         g_value_unset( &dark_light_val );
+        #endif
     }
 
     return dark_mode;
