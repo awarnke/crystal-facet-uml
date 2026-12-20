@@ -356,11 +356,12 @@ u8_error_t io_data_file_close ( io_data_file_t *this_ )
 u8_error_t io_data_file_sync_to_disk ( io_data_file_t *this_ )
 {
     U8_TRACE_BEGIN();
+    u8_error_t result = U8_ERROR_NONE;
 
     /* update head data */
     if ( data_database_is_open( &((*this_).database) ) )
     {
-        u8_error_t result = data_database_flush_caches( &((*this_).database) );
+        result = data_database_flush_caches( &((*this_).database) );
 
         if ( (*this_).auto_writeback_to_json )  /* ignore if already in_sync - if explicitly requested, simply do sync (again) */
         {
