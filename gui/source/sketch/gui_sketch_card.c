@@ -7,9 +7,10 @@
 #include "u8/u8_log.h"
 #include "gui_gdk.h"
 
-void gui_sketch_card_init( gui_sketch_card_t *this_ )
+void gui_sketch_card_init( gui_sketch_card_t *this_, const gui_sketch_style_t *sketch_style )
 {
     U8_TRACE_BEGIN();
+    assert( sketch_style != NULL );
 
     (*this_).visible = false;
     (*this_).dirty_elements_layout = false;
@@ -17,8 +18,8 @@ void gui_sketch_card_init( gui_sketch_card_t *this_ )
     data_visible_set_init( &((*this_).painter_input_data) );
     data_profile_part_init( &((*this_).profile) );
     pencil_artist_init( &((*this_).painter), &((*this_).painter_input_data), &((*this_).profile) );
-    gui_sketch_style_init( &((*this_).sketch_style) );
-    gui_sketch_marker_init( &((*this_).sketch_marker), false, &((*this_).sketch_style) );
+    (*this_).sketch_style = sketch_style;
+    gui_sketch_marker_init( &((*this_).sketch_marker), false, (*this_).sketch_style );
 
     U8_TRACE_END();
 }
@@ -28,7 +29,7 @@ void gui_sketch_card_destroy( gui_sketch_card_t *this_ )
     U8_TRACE_BEGIN();
 
     gui_sketch_marker_destroy( &((*this_).sketch_marker) );
-    gui_sketch_style_destroy( &((*this_).sketch_style) );
+    (*this_).sketch_style = NULL;
     pencil_artist_destroy( &((*this_).painter) );
     data_profile_part_destroy( &((*this_).profile) );
     data_visible_set_destroy( &((*this_).painter_input_data) );
@@ -266,7 +267,7 @@ layout_subelement_id_t gui_sketch_card_private_get_relationship_at_pos( const gu
     U8_TRACE_BEGIN();
     layout_subelement_id_t result;
     layout_subelement_id_init_void( &result );
-    const int32_t snap_distance = gui_sketch_style_get_snap_to_relationship( &((*this_).sketch_style) );
+    const int32_t snap_distance = gui_sketch_style_get_snap_to_relationship( (*this_).sketch_style );
 
     const layout_visible_set_t *const layout = pencil_artist_get_layout_data_const( &((*this_).painter) );
     const uint32_t count_relations
@@ -332,7 +333,7 @@ void gui_sketch_card_draw( gui_sketch_card_t *this_, gui_marked_set_t *marker, c
                             mark_focused,
                             mark_highlighted,
                             mark_selected_set,
-                            gui_sketch_style_get_color_mode( &((*this_).sketch_style) ),
+                            gui_sketch_style_get_color_mode( (*this_).sketch_style ),
                             cr
                           );
     }

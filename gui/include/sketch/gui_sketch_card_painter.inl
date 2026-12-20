@@ -13,7 +13,7 @@ static inline void gui_sketch_card_painter_private_draw_rect ( const gui_sketch_
     assert( cr != NULL );
 
     /* prepare draw */
-    const GdkRGBA color = gui_sketch_style_get_card_bgcolor( &((*this_).sketch_style) );
+    const GdkRGBA color = gui_sketch_style_get_card_bgcolor( (*this_).sketch_style );
     cairo_set_source_rgba( cr, color.red, color.green, color.blue, color.alpha );
 
     /* draw */
@@ -36,7 +36,7 @@ static inline void gui_sketch_card_painter_private_draw_border ( const gui_sketc
     assert( cr != NULL );
 
     /* prepare draw */
-    const GdkRGBA color = gui_sketch_style_get_card_bgcolor( &((*this_).sketch_style) );
+    const GdkRGBA color = gui_sketch_style_get_card_bgcolor( (*this_).sketch_style );
     cairo_set_source_rgba( cr, color.red, color.green, color.blue, color.alpha );
 
     /* plan to draw */

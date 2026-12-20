@@ -33,14 +33,14 @@ typedef struct gui_sketch_background_struct gui_sketch_background_t;
  *  \brief initializes the sketch background
  *
  *  \param this_ pointer to own object attributes
+ *  \param sketch_style color scheme and drawing-distances and font sizes
  *  \param resources pointer to a resource provider
  *  \param texture_downloader pointer to a gui_sketch_texture_t that can draw a texture onto a cairo drawing context
- *  \param sketch_style color scheme and drawing-distances and font sizes
  */
 void gui_sketch_background_init ( gui_sketch_background_t *this_,
+                                  const gui_sketch_style_t *sketch_style,
                                   const gui_resources_t *resources,
-                                  gui_sketch_texture_t *texture_downloader,
-                                  const gui_sketch_style_t *sketch_style
+                                  gui_sketch_texture_t *texture_downloader
                                 );
 
 /*!

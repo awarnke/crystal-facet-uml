@@ -26,7 +26,6 @@ ideas for future versions:
   [ ] In Nav-View, show the first sentence of the Diagram-Description for better orientation.
   [ ] In Nav+Search view, no linebreaks are introduced to long words in titles
 ! [ ] In Nav-View, allow to scroll like in search view.
-! [ ] Toggle a Dark Mode / improve icons for dark mode
 ! [ ] Include all resources in executable file using glib-compile-resources on windows
   @pencil
   [?] Asynchronous calls shall be slightly diagonal

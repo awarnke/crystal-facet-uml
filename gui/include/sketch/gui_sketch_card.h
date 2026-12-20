@@ -41,7 +41,7 @@ struct gui_sketch_card_struct {
 
     /* helper classes to perform drawing */
     gui_sketch_marker_t sketch_marker;
-    gui_sketch_style_t sketch_style;  /*!< helper class to perform drawing and calculating distances */
+    const gui_sketch_style_t *sketch_style;  /*!< pointer to external color scheme and drawing-distances and font sizes */
 };
 
 typedef struct gui_sketch_card_struct gui_sketch_card_t;
@@ -50,8 +50,9 @@ typedef struct gui_sketch_card_struct gui_sketch_card_t;
  *  \brief initializes the gui_sketch_card_t struct
  *
  *  \param this_ pointer to own object attributes
+ *  \param sketch_style color scheme and drawing-distances and font sizes
  */
-void gui_sketch_card_init ( gui_sketch_card_t *this_ );
+void gui_sketch_card_init ( gui_sketch_card_t *this_, const gui_sketch_style_t *sketch_style );
 
 /*!
  *  \brief destroys the gui_sketch_card_t struct

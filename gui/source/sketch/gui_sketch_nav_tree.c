@@ -13,10 +13,12 @@ static const int GAP_HEIGHT = 2;
 static const int GUI_SKETCH_NAV_TREE_PANGO_AUTO_DETECT_LENGTH = -1;  /*!< pango automatically determines the string length */
 
 void gui_sketch_nav_tree_init( gui_sketch_nav_tree_t *this_,
+                               const gui_sketch_style_t *sketch_style,
                                const gui_resources_t *resources,
                                gui_sketch_texture_t *texture_downloader )
 {
     U8_TRACE_BEGIN();
+    assert( sketch_style != NULL );
     assert( resources != NULL );
     assert( texture_downloader != NULL );
 
@@ -31,8 +33,8 @@ void gui_sketch_nav_tree_init( gui_sketch_nav_tree_t *this_,
     (*this_).visible = false;
     shape_int_rectangle_init( &((*this_).bounds), 0, 0, 0, 0 );
 
-    gui_sketch_style_init( &((*this_).sketch_style) );
-    gui_sketch_marker_init( &((*this_).sketch_marker), true, &((*this_).sketch_style) );
+    (*this_).sketch_style = sketch_style;
+    gui_sketch_marker_init( &((*this_).sketch_marker), true, (*this_).sketch_style );
     (*this_).resources = resources;
     (*this_).texture_downloader = texture_downloader;
 
@@ -46,7 +48,7 @@ void gui_sketch_nav_tree_destroy( gui_sketch_nav_tree_t *this_ )
     (*this_).resources = NULL;
     (*this_).texture_downloader = NULL;
     gui_sketch_marker_destroy( &((*this_).sketch_marker) );
-    gui_sketch_style_destroy( &((*this_).sketch_style) );
+    (*this_).sketch_style = NULL;
 
     gui_sketch_nav_tree_invalidate_data( this_ );
 
@@ -178,7 +180,7 @@ void gui_sketch_nav_tree_do_layout( gui_sketch_nav_tree_t *this_, cairo_t *cr )
     {
         font_layout = pango_cairo_create_layout (cr);
         const PangoFontDescription *const std_font
-            = gui_sketch_style_get_standard_font_description( &((*this_).sketch_style ) );
+            = gui_sketch_style_get_standard_font_description( (*this_).sketch_style );
         pango_layout_set_font_description( font_layout, std_font );
     }
 
@@ -587,7 +589,7 @@ void gui_sketch_nav_tree_draw ( gui_sketch_nav_tree_t *this_, gui_marked_set_t *
         PangoLayout *font_layout = pango_cairo_create_layout (cr);
         {
             const PangoFontDescription *const std_font
-                = gui_sketch_style_get_standard_font_description( &((*this_).sketch_style ) );
+                = gui_sketch_style_get_standard_font_description( (*this_).sketch_style );
             pango_layout_set_font_description ( font_layout, std_font );
         }
 
@@ -640,7 +642,7 @@ void gui_sketch_nav_tree_private_draw_node( gui_sketch_nav_tree_t *this_,
     }
     else
     {
-        const GdkRGBA std_color = gui_sketch_style_get_standard_color( &((*this_).sketch_style) );
+        const GdkRGBA std_color = gui_sketch_style_get_standard_color( (*this_).sketch_style );
         cairo_set_source_rgba( cr, std_color.red, std_color.green, std_color.blue, std_color.alpha );
     }
 
@@ -713,7 +715,7 @@ void gui_sketch_nav_tree_draw_overlay( const gui_sketch_nav_tree_t *this_,
                                                          );
         if ( gap_err == GUI_ERROR_NONE )
         {
-            const GdkRGBA high_color = gui_sketch_style_get_highlight_color( &((*this_).sketch_style) );
+            const GdkRGBA high_color = gui_sketch_style_get_highlight_color( (*this_).sketch_style );
             cairo_set_source_rgba( cr, high_color.red, high_color.green, high_color.blue, high_color.alpha );
             cairo_rectangle( cr,
                              shape_int_rectangle_get_left(&out_gap_line),

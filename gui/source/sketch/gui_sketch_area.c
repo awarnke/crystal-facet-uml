@@ -52,14 +52,26 @@ void gui_sketch_area_init( gui_sketch_area_t *this_,
     (*this_).marker = marker;
     gui_sketch_style_init( &((*this_).sketch_style) );
     gui_sketch_texture_init( &((*this_).texture_downloader) );
-    gui_sketch_nav_tree_init( &((*this_).nav_tree), resources, &((*this_).texture_downloader) );
-    gui_sketch_result_list_init( &((*this_).result_list), resources, &((*this_).texture_downloader) );
+    gui_sketch_nav_tree_init( &((*this_).nav_tree),
+                              &((*this_).sketch_style),
+                              resources,
+                              &((*this_).texture_downloader)
+                            );
+    gui_sketch_result_list_init( &((*this_).result_list),
+                                 &((*this_).sketch_style),
+                                 resources,
+                                 &((*this_).texture_downloader)
+                               );
     gui_sketch_drag_state_init ( &((*this_).drag_state) );
-    gui_sketch_card_painter_init( &((*this_).card_overlay), resources, &((*this_).texture_downloader) );
+    gui_sketch_card_painter_init( &((*this_).card_overlay),
+                                  &((*this_).sketch_style),
+                                  resources,
+                                  &((*this_).texture_downloader)
+                                );
     gui_sketch_background_init( &((*this_).background),
+                                &((*this_).sketch_style),
                                 resources,
-                                &((*this_).texture_downloader),
-                                &((*this_).sketch_style)
+                                &((*this_).texture_downloader)
                               );
     gui_sketch_object_creator_init ( &((*this_).object_creator), controller, db_reader, message_to_user );
 
@@ -388,7 +400,7 @@ void gui_sketch_area_private_load_cards_data ( gui_sketch_area_t *this_ )
                 const data_id_t diag_id = data_small_set_get_id( requested_diagrams, index );
                 if ( (*this_).card_num < GUI_SKETCH_AREA_CONST_MAX_CARDS )
                 {
-                    gui_sketch_card_init( &((*this_).cards[(*this_).card_num]) );
+                    gui_sketch_card_init( &((*this_).cards[(*this_).card_num]), &((*this_).sketch_style) );
                     gui_sketch_card_load_data( &((*this_).cards[(*this_).card_num]), diag_id, (*this_).db_reader );
                     if ( gui_sketch_card_is_valid( &((*this_).cards[(*this_).card_num]) ) )
                     {
@@ -411,7 +423,7 @@ void gui_sketch_area_private_load_cards_data ( gui_sketch_area_t *this_ )
         {
             const data_id_t main_diagram_id = gui_sketch_request_get_focused_diagram( &((*this_).request) );
 
-            gui_sketch_card_init( &((*this_).cards[GUI_SKETCH_AREA_CONST_FOCUSED_CARD]) );
+            gui_sketch_card_init( &((*this_).cards[GUI_SKETCH_AREA_CONST_FOCUSED_CARD]), &((*this_).sketch_style) );
             gui_sketch_card_load_data( &((*this_).cards[GUI_SKETCH_AREA_CONST_FOCUSED_CARD]), main_diagram_id, (*this_).db_reader );
             (*this_).card_num = 1;
             gui_sketch_nav_tree_load_data( &((*this_).nav_tree), data_id_get_row( &main_diagram_id ), (*this_).db_reader );
@@ -442,7 +454,7 @@ void gui_sketch_area_private_load_cards_data ( gui_sketch_area_t *this_ )
             {
 
                 /* load parent even if there is no parent (-->VOID) */
-                gui_sketch_card_init( &((*this_).cards[GUI_SKETCH_AREA_CONST_PARENT_CARD]) );
+                gui_sketch_card_init( &((*this_).cards[GUI_SKETCH_AREA_CONST_PARENT_CARD]), &((*this_).sketch_style) );
                 gui_sketch_card_load_data( &((*this_).cards[GUI_SKETCH_AREA_CONST_PARENT_CARD]), parent_diagram_id, (*this_).db_reader );
                 (*this_).card_num = 2;
 
@@ -469,7 +481,7 @@ void gui_sketch_area_private_load_cards_data ( gui_sketch_area_t *this_ )
                         const data_id_t child = data_small_set_get_id( &children, index );
                         if ( (*this_).card_num < GUI_SKETCH_AREA_CONST_MAX_CARDS )
                         {
-                            gui_sketch_card_init( &((*this_).cards[(*this_).card_num]) );
+                            gui_sketch_card_init( &((*this_).cards[(*this_).card_num]), &((*this_).sketch_style) );
                             gui_sketch_card_load_data( &((*this_).cards[(*this_).card_num]), child, (*this_).db_reader );
                             (*this_).card_num ++;
                         }

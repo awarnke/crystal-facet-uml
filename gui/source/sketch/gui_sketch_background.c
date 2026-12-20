@@ -8,14 +8,14 @@
 #include <assert.h>
 
 void gui_sketch_background_init( gui_sketch_background_t *this_,
+                                 const gui_sketch_style_t *sketch_style,
                                  const gui_resources_t *resources,
-                                 gui_sketch_texture_t *texture_downloader,
-                                 const gui_sketch_style_t *sketch_style )
+                                 gui_sketch_texture_t *texture_downloader )
 {
     U8_TRACE_BEGIN();
+    assert( sketch_style != NULL );
     assert( resources != NULL );
     assert( texture_downloader != NULL );
-    assert( sketch_style != NULL );
 
     shape_int_rectangle_init( &((*this_).card_bounds), 0, 0, 0, 0 );
     shape_int_rectangle_init( &((*this_).label_bounds), 0, 0, 0, 0 );

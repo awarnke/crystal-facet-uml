@@ -80,7 +80,7 @@ static inline layout_order_t gui_sketch_card_get_order_at_pos( const gui_sketch_
     layout_order_t result;
     pencil_error_t pen_err;
 
-    const double snap_to_grid = gui_sketch_style_get_snap_to_grid( &((*this_).sketch_style) );
+    const double snap_to_grid = gui_sketch_style_get_snap_to_grid( (*this_).sketch_style );
     pen_err = pencil_artist_get_order_at_pos ( &((*this_).painter),
                                                       obj_id,
                                                       (double) x,

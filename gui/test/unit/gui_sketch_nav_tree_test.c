@@ -39,6 +39,7 @@ static const int WIDTH = 50;
 static const int HEIGHT = 400;
 
 struct test_fixture_struct {
+    gui_sketch_style_t sketch_style;
     gui_resources_t res;
     gui_sketch_texture_t texture_downloader;
     shape_int_rectangle_t bounds;
@@ -67,6 +68,7 @@ static test_fixture_t * set_up( void )
         (*fix).font_layout = pango_cairo_create_layout( (*fix).cr );
     }
 
+    gui_sketch_style_init( &((*fix).sketch_style) );
     gui_resources_init( &((*fix).res) );
     gui_sketch_texture_init( &((*fix).texture_downloader) );
     shape_int_rectangle_init( &((*fix).bounds), LEFT, TOP, WIDTH, HEIGHT );
@@ -94,6 +96,7 @@ static void tear_down( test_fixture_t *fix )
     shape_int_rectangle_destroy( &((*fix).bounds) );
     gui_sketch_texture_destroy( &((*fix).texture_downloader) );
     gui_resources_destroy( &((*fix).res) );
+    gui_sketch_style_destroy( &((*fix).sketch_style) );
 
     /* destroy cairo and pango objects */
     {
@@ -123,7 +126,7 @@ static test_case_result_t test_get_object_at_pos_on_no_diagram( test_fixture_t *
     /* init the testee, because a gui_sketch_nav_tree_t contains some hundred diagrams, each abobe 10kB */
     static gui_sketch_nav_tree_t testee;
     {
-        gui_sketch_nav_tree_init( &testee, &((*fix).res), &((*fix).texture_downloader) );
+        gui_sketch_nav_tree_init( &testee, &((*fix).sketch_style), &((*fix).res), &((*fix).texture_downloader) );
         gui_sketch_nav_tree_set_bounds( &testee, ((*fix).bounds) );
         gui_sketch_nav_tree_do_layout( &testee, (*fix).cr );
     }
@@ -173,7 +176,7 @@ static test_case_result_t test_get_object_at_pos_on_single_diagram( test_fixture
     /* init the testee, because a gui_sketch_nav_tree_t contains some hundred diagrams, each abobe 10kB */
     static gui_sketch_nav_tree_t testee;
     {
-        gui_sketch_nav_tree_init( &testee, &((*fix).res), &((*fix).texture_downloader) );
+        gui_sketch_nav_tree_init( &testee, &((*fix).sketch_style), &((*fix).res), &((*fix).texture_downloader) );
         gui_sketch_nav_tree_set_bounds( &testee, (*fix).bounds );
         {
             testee.ancestors_count = 1;
@@ -248,7 +251,7 @@ static test_case_result_t test_get_object_at_pos_on_1parent_1child_diagram( test
     /* init the testee, because a gui_sketch_nav_tree_t contains some hundred diagrams, each abobe 10kB */
     static gui_sketch_nav_tree_t testee;
     {
-        gui_sketch_nav_tree_init( &testee, &((*fix).res), &((*fix).texture_downloader) );
+        gui_sketch_nav_tree_init( &testee, &((*fix).sketch_style), &((*fix).res), &((*fix).texture_downloader) );
         gui_sketch_nav_tree_set_bounds( &testee, (*fix).bounds );
         {
             testee.ancestors_count = 2;
@@ -365,7 +368,7 @@ static test_case_result_t test_get_object_at_pos_on_2parent_2siblings_diagram( t
     /* init the testee, because a gui_sketch_nav_tree_t contains some hundred diagrams, each abobe 10kB */
     static gui_sketch_nav_tree_t testee;
     {
-        gui_sketch_nav_tree_init( &testee, &((*fix).res), &((*fix).texture_downloader) );
+        gui_sketch_nav_tree_init( &testee, &((*fix).sketch_style), &((*fix).res), &((*fix).texture_downloader) );
         gui_sketch_nav_tree_set_bounds( &testee, ((*fix).bounds) );
         {
             testee.ancestors_count = 3;

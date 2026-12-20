@@ -8,14 +8,16 @@
 #include <assert.h>
 
 void gui_sketch_card_painter_init( gui_sketch_card_painter_t *this_,
+                                   const gui_sketch_style_t *sketch_style,
                                    const gui_resources_t *resources,
                                    gui_sketch_texture_t *texture_downloader )
 {
     U8_TRACE_BEGIN();
+    assert( sketch_style != NULL );
     assert( resources != NULL );
     assert( texture_downloader != NULL );
 
-    gui_sketch_style_init( &((*this_).sketch_style) );
+    (*this_).sketch_style = sketch_style;
     (*this_).resources = resources;
     (*this_).texture_downloader = texture_downloader;
 
@@ -28,7 +30,7 @@ void gui_sketch_card_painter_destroy( gui_sketch_card_painter_t *this_ )
 
     (*this_).resources = NULL;
     (*this_).texture_downloader = NULL;
-    gui_sketch_style_destroy( &((*this_).sketch_style) );
+    (*this_).sketch_style = NULL;
 
     U8_TRACE_END();
 }
@@ -277,7 +279,7 @@ void gui_sketch_card_painter_private_draw_arrow( gui_sketch_card_painter_t *this
     U8_TRACE_BEGIN();
     assert( NULL != cr );
 
-    const GdkRGBA high_color = gui_sketch_style_get_highlight_color( &((*this_).sketch_style) );
+    const GdkRGBA high_color = gui_sketch_style_get_highlight_color( (*this_).sketch_style );
     cairo_set_source_rgba( cr, high_color.red, high_color.green, high_color.blue, high_color.alpha );
     cairo_move_to ( cr, from_x, from_y );
     cairo_line_to ( cr, to_x, to_y );
@@ -372,7 +374,7 @@ void gui_sketch_card_painter_private_visualize_order( gui_sketch_card_painter_t 
     /* fetch input data: grid */
     const geometry_grid_t *const grid = gui_sketch_card_get_grid_const( card_under_mouse);
     const geometry_grid_kind_t grid_kind = geometry_grid_get_kind( grid );
-    const double snap_interval = gui_sketch_style_get_snap_to_grid( &((*this_).sketch_style) );
+    const double snap_interval = gui_sketch_style_get_snap_to_grid( (*this_).sketch_style );
     const geometry_non_linear_scale_t *const x_scale = geometry_grid_get_x_scale_const( grid );
     const int32_t order_at_x = geometry_non_linear_scale_get_order( x_scale, (double) x, snap_interval );
     const geometry_non_linear_scale_t *const y_scale = geometry_grid_get_y_scale_const( grid );
@@ -387,7 +389,7 @@ void gui_sketch_card_painter_private_visualize_order( gui_sketch_card_painter_t 
     const uint32_t classifiers = layout_visible_set_get_visible_classifier_count( layout_data );
 
     /* prepare draw */
-    const GdkRGBA high_color = gui_sketch_style_get_highlight_color( &((*this_).sketch_style) );
+    const GdkRGBA high_color = gui_sketch_style_get_highlight_color( (*this_).sketch_style );
     cairo_set_source_rgba( cr, high_color.red, high_color.green, high_color.blue, high_color.alpha );
 
     /* to draw x, follow y from top to bottom */
@@ -699,7 +701,7 @@ void gui_sketch_card_painter_private_draw_element_space( const gui_sketch_card_p
     assert( NULL != cr );
     const layout_diagram_t *const layout_diag = layout_visible_set_get_diagram_const( layouted_set );
     const double label_border = 2.0;  /* additional visible border that just draws a box nicely, without effect for selecting */
-    const double connector_border = (double) gui_sketch_style_get_snap_to_relationship( &((*this_).sketch_style) );
+    const double connector_border = (double) gui_sketch_style_get_snap_to_relationship( (*this_).sketch_style );
 
     geometry_rectangle_t highlight;
     geometry_rectangle_init_empty( &highlight );
@@ -892,8 +894,8 @@ void gui_sketch_card_painter_draw_paper( gui_sketch_card_painter_t *this_,
         /* draw paper */
         const GdkRGBA color
             = create_tool
-            ? gui_sketch_style_get_inactive_bgcolor( &((*this_).sketch_style) )
-            : gui_sketch_style_get_card_bgcolor( &((*this_).sketch_style) );
+            ? gui_sketch_style_get_inactive_bgcolor( (*this_).sketch_style )
+            : gui_sketch_style_get_card_bgcolor( (*this_).sketch_style );
         cairo_set_source_rgba( cr, color.red, color.green, color.blue, color.alpha );
 
         cairo_rectangle ( cr, left, top, width, height );

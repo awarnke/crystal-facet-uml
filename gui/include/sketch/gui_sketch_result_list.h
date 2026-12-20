@@ -48,7 +48,7 @@ struct gui_sketch_result_list_struct {
     pos_search_result_page_t page;  /*!< page constains list data elements and layouting information */
 
     /* helper classes to perform drawing */
-    gui_sketch_style_t sketch_style;
+    const gui_sketch_style_t *sketch_style;  /*!< pointer to external color scheme and drawing-distances and font sizes */
     gui_sketch_marker_t sketch_marker;
     const gui_resources_t *resources;  /*!< pointer to external resources */
     gui_type_resource_list_t selector;  /*!< own instance of a type-icon resource selector */
@@ -61,10 +61,12 @@ typedef struct gui_sketch_result_list_struct gui_sketch_result_list_t;
  *  \brief initializes the gui_sketch_result_list_t struct
  *
  *  \param this_ pointer to own object attributes
+ *  \param sketch_style color scheme and drawing-distances and font sizes
  *  \param resources pointer to a graphics resource provider
  *  \param texture_downloader pointer to a gui_sketch_texture_t that can draw a texture onto a cairo drawing context
  */
 void gui_sketch_result_list_init ( gui_sketch_result_list_t *this_,
+                                   const gui_sketch_style_t *sketch_style,
                                    const gui_resources_t *resources,
                                    gui_sketch_texture_t *texture_downloader
                                  );

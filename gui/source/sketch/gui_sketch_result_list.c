@@ -13,10 +13,12 @@ static const int GUI_SKETCH_RESULT_LIST_PANGO_UNLIMITED_WIDTH = -1;
 static const int OBJ_GAP = 4;
 
 void gui_sketch_result_list_init( gui_sketch_result_list_t *this_,
+                                  const gui_sketch_style_t *sketch_style,
                                   const gui_resources_t *resources,
                                   gui_sketch_texture_t *texture_downloader )
 {
     U8_TRACE_BEGIN();
+    assert( sketch_style != NULL );
     assert( resources != NULL );
     assert( texture_downloader != NULL );
 
@@ -29,8 +31,8 @@ void gui_sketch_result_list_init( gui_sketch_result_list_t *this_,
     pos_search_result_page_init( &((*this_).page), 0 /* buffer_start */ );
 
     /* helper classes to perform drawing */
-    gui_sketch_style_init( &((*this_).sketch_style) );
-    gui_sketch_marker_init( &((*this_).sketch_marker), true, &((*this_).sketch_style) );
+    (*this_).sketch_style = sketch_style;
+    gui_sketch_marker_init( &((*this_).sketch_marker), true, (*this_).sketch_style );
     (*this_).resources = resources;
     gui_type_resource_list_init( &((*this_).selector), resources );
     (*this_).texture_downloader = texture_downloader;
@@ -47,7 +49,7 @@ void gui_sketch_result_list_destroy( gui_sketch_result_list_t *this_ )
     gui_type_resource_list_destroy( &((*this_).selector) );
     (*this_).resources = NULL;
     gui_sketch_marker_destroy( &((*this_).sketch_marker) );
-    gui_sketch_style_destroy( &((*this_).sketch_style) );
+    (*this_).sketch_style = NULL;
 
     /* data and layouting information of search results */
     pos_search_result_page_destroy( &((*this_).page) );
@@ -73,7 +75,7 @@ void gui_sketch_result_list_do_layout( gui_sketch_result_list_t *this_, cairo_t 
     {
         font_layout = pango_cairo_create_layout (cr);
         const PangoFontDescription *const std_font
-            = gui_sketch_style_get_standard_font_description( &((*this_).sketch_style ) );
+            = gui_sketch_style_get_standard_font_description( (*this_).sketch_style );
         pango_layout_set_font_description( font_layout, std_font );
     }
 
@@ -257,7 +259,7 @@ void gui_sketch_result_list_draw ( gui_sketch_result_list_t *this_, const gui_ma
         PangoLayout *font_layout = pango_cairo_create_layout (cr);
         {
             const PangoFontDescription *const std_font
-                = gui_sketch_style_get_standard_font_description( &((*this_).sketch_style ) );
+                = gui_sketch_style_get_standard_font_description( (*this_).sketch_style );
             pango_layout_set_font_description ( font_layout, std_font );
         }
 
@@ -273,7 +275,7 @@ void gui_sketch_result_list_draw ( gui_sketch_result_list_t *this_, const gui_ma
             const uint_fast32_t icon_width = gdk_texture_get_width ( undef_icon );
 
             /* draw text first, use the above set color and font */
-            const GdkRGBA std_color = gui_sketch_style_get_standard_color( &((*this_).sketch_style) );
+            const GdkRGBA std_color = gui_sketch_style_get_standard_color( (*this_).sketch_style );
             cairo_set_source_rgba( cr, std_color.red, std_color.green, std_color.blue, std_color.alpha );
             cairo_move_to( cr, left+OBJ_GAP+icon_width, top+OBJ_GAP );
             pango_layout_set_text( font_layout, "no results", GUI_SKETCH_RESULT_LIST_PANGO_AUTO_DETECT_LENGTH );
@@ -366,7 +368,7 @@ void gui_sketch_result_list_private_draw_element( gui_sketch_result_list_t *this
                                       );
         if ( data_id_equals( &highlighted, data_search_result_get_diagram_id_const( result ) ) )
         {
-            const GdkRGBA high_color = gui_sketch_style_get_highlight_color( &((*this_).sketch_style) );
+            const GdkRGBA high_color = gui_sketch_style_get_highlight_color( (*this_).sketch_style );
             cairo_set_source_rgba( cr, high_color.red, high_color.green, high_color.blue, high_color.alpha );
         }
 
