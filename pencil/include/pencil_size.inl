@@ -102,12 +102,12 @@ static inline void pencil_size_set_color_mode( pencil_size_t *this_, pencil_colo
 
     if ( color_mode == PENCIL_COLOR_SCHEME_DARK )
     {
-        (*this_).standard_color =     (GdkRGBA){ .red = 0.8, .green = 0.8, .blue = 0.8, .alpha = 1.0 };
+        (*this_).standard_color =     (GdkRGBA){ .red = 1.0, .green = 1.0, .blue = 1.0, .alpha = 1.0 };
         (*this_).select_color =       (GdkRGBA){ .red = 1.0, .green = 0.3, .blue = 0.8, .alpha = 1.0 };
         (*this_).highlight_color =    (GdkRGBA){ .red = 0.0, .green = 0.6, .blue = 0.4, .alpha = 1.0 };
         (*this_).focus_color =        (GdkRGBA){ .red = 0.9, .green = 0.85,.blue = 0.0, .alpha = 1.0 };
-        (*this_).emphasized_bgcolor = (GdkRGBA){ .red = 1.0, .green = 1.0, .blue = 0.3, .alpha = 1.0 };
-        (*this_).gray_out_color =     (GdkRGBA){ .red = 0.7, .green = 0.7, .blue = 0.7, .alpha = 1.0 };
+        (*this_).emphasized_bgcolor = (GdkRGBA){ .red = 0.6, .green = 0.55,.blue = 0.0, .alpha = 1.0 };
+        (*this_).gray_out_color =     (GdkRGBA){ .red = 0.5, .green = 0.5, .blue = 0.5, .alpha = 1.0 };
     }
     else /* light mode */
     {

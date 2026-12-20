@@ -74,19 +74,29 @@ void gui_sketch_background_draw_introduction( gui_sketch_background_t *this_,
         text_area_start = left;
     }
 
-    const GdkRGBA bgcolor = gui_sketch_style_get_widget_bgcolor( (*this_).sketch_style );
-    cairo_set_source_rgba( cr, bgcolor.red, bgcolor.green, bgcolor.blue, bgcolor.alpha );
+    const GdkRGBA back_color = gui_sketch_style_get_widget_bgcolor( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, back_color.red, back_color.green, back_color.blue, back_color.alpha );
     cairo_rectangle ( cr, text_area_start, top, width-text_area_start, height );
     cairo_fill (cr);
 
+    const int TAB_X = text_area_start + 16;
     const int TAB_ROW0_Y = 48;
     const int TAB_ROW1_Y = 96;
     const int TAB_ROW2_Y = 192;
+
+    /* use the card background color to enhance contrast to font */
+    const GdkRGBA bgcolor = gui_sketch_style_get_card_bgcolor( (*this_).sketch_style );
+    cairo_set_source_rgba( cr, bgcolor.red, bgcolor.green, bgcolor.blue, bgcolor.alpha );
+
+    cairo_rectangle ( cr, TAB_X, TAB_ROW0_Y - BORDER, 600, 224 );
+    cairo_fill (cr);
+
+
     gui_sketch_background_private_draw_icon_and_message( this_,
                                                          gui_resources_get_crystal_facet_uml( (*this_).resources ),
                                                          "Welcome to",
                                                          META_INFO_PROGRAM_NAME_STR,
-                                                         text_area_start+BORDER,
+                                                         TAB_X+BORDER,
                                                          top+BORDER+TAB_ROW0_Y,
                                                          cr
                                                        );
@@ -95,7 +105,7 @@ void gui_sketch_background_draw_introduction( gui_sketch_background_t *this_,
                                                          gui_resources_get_file_new( (*this_).resources ),
                                                          "To begin, please",
                                                          "create a new file first.",
-                                                         text_area_start+BORDER,
+                                                         TAB_X+BORDER,
                                                          top+BORDER+TAB_ROW1_Y,
                                                          cr
                                                        );
@@ -108,7 +118,7 @@ void gui_sketch_background_draw_introduction( gui_sketch_background_t *this_,
 #else
                                                          "in the net",
 #endif
-                                                         text_area_start+BORDER,
+                                                         TAB_X+BORDER,
                                                          top+BORDER+TAB_ROW2_Y,
                                                          cr
                                                        );

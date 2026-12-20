@@ -213,13 +213,13 @@ static inline void gui_sketch_style_set_color_mode( gui_sketch_style_t *this_, p
         (*this_).highlight_bgcolor =      (GdkRGBA){ .red = 0.5,  .green = 0.5,  .blue = 0.5,  .alpha = 1.0 };
         (*this_).focus_line_color =       (GdkRGBA){ .red = 0.8,  .green = 0.75, .blue = 0.0,  .alpha = 1.0 };
         (*this_).create_bgcolor =         (GdkRGBA){ .red = 0.75, .green = 0.5,  .blue = 0.25, .alpha = 1.0 };
-        (*this_).inactive_bgcolor =       (GdkRGBA){ .red = 0.125,.green = 0.125,.blue = 0.125,.alpha = 1.0 };
+        (*this_).inactive_bgcolor =       (GdkRGBA){ .red = 0.375,.green = 0.375,.blue = 0.375,.alpha = 1.0 };
     }
     else /* light mode */
     {
         (*this_).widget_bgcolor =         (GdkRGBA){ .red = 0.75, .green = 0.75, .blue = 0.75, .alpha = 1.0 };
         (*this_).card_bgcolor =           (GdkRGBA){ .red = 1.0,  .green = 1.0,  .blue = 1.0,  .alpha = 1.0 };
-        (*this_).highlight_bgcolor =      (GdkRGBA){ .red = 0.75, .green = 0.75, .blue = 0.75, .alpha = 1.0 };
+        (*this_).highlight_bgcolor =      (GdkRGBA){ .red = 0.875,.green = 0.875,.blue = 0.875,.alpha = 1.0 };
         (*this_).focus_line_color =       (GdkRGBA){ .red = 0.0,  .green = 0.0,  .blue = 0.0,  .alpha = 1.0 };
         (*this_).create_bgcolor =         (GdkRGBA){ .red = 1.0,  .green = 0.75, .blue = 0.5,  .alpha = 1.0 };
         (*this_).inactive_bgcolor =       (GdkRGBA){ .red = 0.875,.green = 0.875,.blue = 0.875,.alpha = 1.0 };
