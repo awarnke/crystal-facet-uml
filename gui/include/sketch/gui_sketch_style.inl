@@ -2,6 +2,8 @@
 
 #include "u8/u8_log.h"
 #include "u8/u8_trace.h"
+#include "utf8stringbuf/utf8string.h"
+#include <stdlib.h>  /* for getenv */
 #include <assert.h>
 
 static const char *const GUI_SKETCH_STYLE_FONT_FAMILY = "Sans";
@@ -181,8 +183,12 @@ static inline bool gui_sketch_style_private_is_dark_mode( const gui_sketch_style
                       NULL
                     );
 
-        U8_TRACE_INFO_INT( "gtk-interface-color-scheme:", (int) color_scheme );
-        dark_mode = ( color_scheme  == GTK_INTERFACE_COLOR_SCHEME_DARK );
+        /* to allow dark mode also on windows, read the environment variable GTK_THEME */
+        const char *theme = getenv("GTK_THEME");
+        const bool overwrite_to_dark = ( theme != NULL ) ? (bool) utf8string_ends_with_str( theme, ":dark" ) : false;
+
+        U8_TRACE_INFO_INT_INT( "gtk-interface-color-scheme:", (int) color_scheme, overwrite_to_dark );
+        dark_mode = ( color_scheme  == GTK_INTERFACE_COLOR_SCHEME_DARK ) || overwrite_to_dark;
 
         #if 0
         /* initialize GValue */
