@@ -176,26 +176,21 @@ static inline bool gui_sketch_style_private_is_dark_mode( const gui_sketch_style
 
     if ( (*this_).gtk_settings_or_null != NULL )
     {
+        /* GtkInterfaceColorScheme is not supported in older gtk4 apps */
+#if 0
         GtkInterfaceColorScheme color_scheme = GTK_INTERFACE_COLOR_SCHEME_UNSUPPORTED;
         g_object_get( (*this_).gtk_settings_or_null,
                       "gtk-interface-color-scheme", 
                       &color_scheme,
                       NULL
                     );
+#endif
 
-        /* to allow dark mode also on windows, read the environment variable GTK_THEME */
-        const char *theme = getenv("GTK_THEME");
-        const bool overwrite_to_dark = ( theme != NULL ) ? (bool) utf8string_ends_with_str( theme, ":dark" ) : false;
-
-        U8_TRACE_INFO_INT_INT( "gtk-interface-color-scheme:", (int) color_scheme, overwrite_to_dark );
-        dark_mode = ( color_scheme  == GTK_INTERFACE_COLOR_SCHEME_DARK ) || overwrite_to_dark;
-
-        #if 0
         /* initialize GValue */
         GValue dark_light_val = G_VALUE_INIT;
 
         /* set the expected type */
-        g_value_init( &dark_light_val, G_TYPE_INT );
+        g_value_init( &dark_light_val, G_TYPE_ENUM );
 
         /* retrieve the property */
         g_object_get_property( G_OBJECT( (*this_).gtk_settings_or_null ), "gtk-interface-color-scheme", &dark_light_val );
@@ -207,7 +202,13 @@ static inline bool gui_sketch_style_private_is_dark_mode( const gui_sketch_style
 
         /* clean up memory */
         g_value_unset( &dark_light_val );
-        #endif
+
+        /* to allow dark mode also on windows, read the environment variable GTK_THEME */
+        const char *theme = getenv("GTK_THEME");
+        const bool overwrite_to_dark = ( theme != NULL ) ? (bool) utf8string_ends_with_str( theme, ":dark" ) : false;
+
+        U8_TRACE_INFO_INT_INT( "gtk-interface-color-scheme:", (int) color_scheme, overwrite_to_dark );
+        dark_mode = ( color_scheme  == GTK_INTERFACE_COLOR_SCHEME_DARK ) || overwrite_to_dark;
     }
 
     return dark_mode;
