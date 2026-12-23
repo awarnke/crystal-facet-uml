@@ -122,6 +122,13 @@ static inline void pencil_size_destroy( pencil_size_t *this_ );
 static inline void pencil_size_set_color_mode( pencil_size_t *this_, pencil_color_scheme_t color_mode );
 
 /*!
+ *  \brief gets the attribute of pencil_size_t: color_mode
+ *
+ *  \param this_ pointer to own object attributes
+ */
+static inline pencil_color_scheme_t pencil_size_get_color_mode( const pencil_size_t *this_ );
+
+/*!
  *  \brief gets the attribute of pencil_size_t: footnote_font_size
  *
  *  \param this_ pointer to own object attributes

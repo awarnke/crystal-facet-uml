@@ -1,7 +1,7 @@
 crystal-facet-uml (1.73.0) UNRELEASED; urgency=medium
 
   [ Andreas Warnke ]
-  * dark mode on linux
+  * dark mode
 
  -- Andreas Warnke <cfu@andreaswarnke.de>  Sun, 27 Dec 2026 20:30:00 +0100
 

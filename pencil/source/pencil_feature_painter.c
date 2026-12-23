@@ -335,8 +335,12 @@ void pencil_feature_painter_private_draw_port_pin_icon ( pencil_feature_painter_
     /* cairo_set_source( cr, defined_color );                         */
     /* cairo_pattern_destroy( defined_color );                        */
 
-    cairo_set_source_rgba( cr, 1.0, 1.0, 1.0, 1.0 );  /* white background */
-    cairo_fill_preserve (cr);
+    const GdkRGBA bg_color
+        = ( PENCIL_COLOR_SCHEME_DARK == pencil_size_get_color_mode( pencil_size ) )
+        ? (GdkRGBA){ .red=0.0, .green=0.0, .blue=0.0, .alpha=1.0 }
+        : (GdkRGBA){ .red=1.0, .green=1.0, .blue=1.0, .alpha=1.0 };
+    cairo_set_source_rgba( cr, bg_color.red, bg_color.green, bg_color.blue, bg_color.alpha );  /* background */
+    cairo_fill_preserve (cr);  /* preserve allows to use the path again below: */
     cairo_set_source_rgba( cr, foreground_color.red, foreground_color.green, foreground_color.blue, foreground_color.alpha );
     cairo_stroke (cr);
 
@@ -448,8 +452,12 @@ void pencil_feature_painter_private_draw_entry_exit_icon ( pencil_feature_painte
     cairo_curve_to ( cr, right - ctrl_x_offset, top, right, top + ctrl_y_offset, right /* end point x */, center_y /* end point y */ );
     cairo_curve_to ( cr, right, bottom - ctrl_y_offset, right - ctrl_x_offset, bottom, center_x /* end point x */, bottom /* end point y */ );
 
-    cairo_set_source_rgba( cr, 1.0, 1.0, 1.0, 1.0 );  /* white background */
-    cairo_fill_preserve (cr);
+    const GdkRGBA bg_color
+        = ( PENCIL_COLOR_SCHEME_DARK == pencil_size_get_color_mode( pencil_size ) )
+        ? (GdkRGBA){ .red=0.0, .green=0.0, .blue=0.0, .alpha=1.0 }
+        : (GdkRGBA){ .red=1.0, .green=1.0, .blue=1.0, .alpha=1.0 };
+    cairo_set_source_rgba( cr, bg_color.red, bg_color.green, bg_color.blue, bg_color.alpha );  /* background */
+    cairo_fill_preserve (cr);  /* preserve allows to use the path again below: */
     cairo_set_source_rgba( cr, foreground_color.red, foreground_color.green, foreground_color.blue, foreground_color.alpha );
     cairo_stroke (cr);
 

@@ -120,6 +120,11 @@ static inline void pencil_size_set_color_mode( pencil_size_t *this_, pencil_colo
     }
 }
 
+static inline pencil_color_scheme_t pencil_size_get_color_mode( const pencil_size_t *this_ )
+{
+    return (*this_).color_mode;
+}
+
 static inline double pencil_size_get_footnote_font_size( const pencil_size_t *this_ )
 {
     return (*this_).footnote_font_size;

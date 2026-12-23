@@ -6,7 +6,7 @@
     "major_version": 2,
     "minor_version": 0,
     "generator_name": "crystal-facet-uml",
-    "generator_version": "1.72.0"
+    "generator_version": "1.73.0-pre2"
   }
   ,
   "views":
@@ -7925,7 +7925,7 @@
         "type": "Stereotype", "type_id": 139,
         "name": "SW",
         "description": [
-                "<path fill=\"#eeffdd\" d=\"\n",
+                "<path fill=\"#eeffdd\" stroke=\"#007700\" d=\"\n",
                 "M 0,-1\n",
                 "M 1.5,5 \n",
                 "L 2,3\n",
