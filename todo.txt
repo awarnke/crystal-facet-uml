@@ -25,8 +25,8 @@ ideas for future versions:
   [?] to pink-mark several objects - require shift key
   [ ] In Nav-View, show the first sentence of the Diagram-Description for better orientation.
   [ ] In Nav+Search view, no linebreaks are introduced to long words in titles
-! [ ] In Nav-View, allow to scroll like in search view.
-! [ ] Include all resources in executable file using glib-compile-resources on windows
+  [ ] In Nav-View, allow to scroll like in search view.
+  [ ] Include all resources in executable file using glib-compile-resources on windows
   @pencil
   [?] Asynchronous calls shall be slightly diagonal
   [ ] sequence diagrams need if/loop-boxes

@@ -337,7 +337,7 @@ void pencil_feature_painter_private_draw_port_pin_icon ( pencil_feature_painter_
 
     const GdkRGBA bg_color
         = ( PENCIL_COLOR_SCHEME_DARK == pencil_size_get_color_mode( pencil_size ) )
-        ? (GdkRGBA){ .red=0.0, .green=0.0, .blue=0.0, .alpha=1.0 }
+        ? (GdkRGBA){ .red=0.25, .green=0.25, .blue=0.25, .alpha=1.0 }
         : (GdkRGBA){ .red=1.0, .green=1.0, .blue=1.0, .alpha=1.0 };
     cairo_set_source_rgba( cr, bg_color.red, bg_color.green, bg_color.blue, bg_color.alpha );  /* background */
     cairo_fill_preserve (cr);  /* preserve allows to use the path again below: */
@@ -454,7 +454,7 @@ void pencil_feature_painter_private_draw_entry_exit_icon ( pencil_feature_painte
 
     const GdkRGBA bg_color
         = ( PENCIL_COLOR_SCHEME_DARK == pencil_size_get_color_mode( pencil_size ) )
-        ? (GdkRGBA){ .red=0.0, .green=0.0, .blue=0.0, .alpha=1.0 }
+        ? (GdkRGBA){ .red=0.25, .green=0.25, .blue=0.25, .alpha=1.0 }
         : (GdkRGBA){ .red=1.0, .green=1.0, .blue=1.0, .alpha=1.0 };
     cairo_set_source_rgba( cr, bg_color.red, bg_color.green, bg_color.blue, bg_color.alpha );  /* background */
     cairo_fill_preserve (cr);  /* preserve allows to use the path again below: */

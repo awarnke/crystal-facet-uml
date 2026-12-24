@@ -723,4 +723,11 @@
 
         </section>
     </section>
+    <section>
+        <title>Additional features</title>
+        <para>
+            To enable the dark mode on linux, set appearance/style to dark in the settings app.
+            Alternatively, set the environment variable <command>GTK_THEME=Adwaita:dark</command>.
+        </para>
+    </section>
 </section>

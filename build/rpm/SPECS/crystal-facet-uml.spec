@@ -18,7 +18,7 @@
 
 
 Name:           crystal-facet-uml
-Version:        1.72.2
+Version:        1.73.0
 Release:        2.d_t.1
 Summary:        Draws UML/SysML Diagrams
 License:        Apache-2.0

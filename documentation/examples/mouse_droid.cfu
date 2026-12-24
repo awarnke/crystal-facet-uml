@@ -6,7 +6,7 @@
     "major_version": 2,
     "minor_version": 0,
     "generator_name": "crystal-facet-uml",
-    "generator_version": "1.73.0-pre2"
+    "generator_version": "1.73.0"
   }
   ,
   "views":
@@ -1524,7 +1524,6 @@
             "id":   54,
             "node_name": "Electronics",
             "node": "c1419268-c407-4e91-a9de-386c65b7459b",
-            "display_tags": "Emphasis", "display_flags": 16777216,
             "uuid": "c28e7aec-d085-4a62-a5cc-145585ca16c9"
           },
           {
@@ -3147,7 +3146,6 @@
             "id":   136,
             "node_name": "Cosmic Rays Information",
             "node": "e8222fca-a1d1-4ba4-a1e7-b24e0dd92b30",
-            "display_tags": "Emphasis", "display_flags": 16777216,
             "uuid": "ef314d4e-bf2b-4fcf-8c1a-d6b9de19ab96"
           },
           {
