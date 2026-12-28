@@ -1,0 +1,2761 @@
+{
+  "head": {
+    "encoding": "utf-8",
+    "structure_format": "rfc-8259 w/o hexadecimal escapes",
+    "format": "cfu-json",
+    "major_version": 2,
+    "minor_version": 0,
+    "generator_name": "crystal-facet-uml",
+    "generator_version": "1.73.0"
+  }
+  ,
+  "views":
+  [
+    {
+      "diagram": {
+        "id":   1,
+        "type": "List", "type_id": 0,
+        "name": "Overview on Layers",
+        "description": [
+                "Following its definition, UML is based on MOF, a small subset language ",
+                "describing\n",
+                "- Meta Classifiers\n",
+                "- Meta Features/Attributes\n",
+                "- Meta Relationships/Associations\n",
+                "\n",
+                "Crystal-facet-tuml basically follows this idea since its beginning - leaving ",
+                "out some model complexity and focusing on base concepts.\n",
+                "\n",
+                "The json file format introduced in version 1.35 (2022) pulled a simple graph ",
+                "notation to the base of todays data structure: classifiers are nodes, features ",
+                "are ports, relationships are edges.\n",
+                "\n",
+                "When looking at the picture as a whole, a concrete project can use stereotypes, ",
+                "contraints and tagges values to adapt UML to project-specific needs;\n",
+                "UML provides a rich feature-set to model views; graphs are a generic way to ",
+                "express networks of things.\n",
+                "\n",
+                "Between Graphs and UML, a semantic layer is missing that provides a modelling ",
+                "context: graphs and MOF are too weak for that: these do not answer questions ",
+                "like:\n",
+                "Are only objects or also classes valid in interaction diagrams; are multiple ",
+                "instances of interaction-uses instantiating their lifelines more than once?"
+        ],
+        "order": 0,
+        "uuid": "722671a7-4317-40b7-94b4-0b47c808b053",
+        "elements":
+        [
+          {
+            "id":   1,
+            "node_name": "Graph Layer",
+            "node": "b3cc433f-5a5c-4e11-8996-75a7e41f7f94",
+            "uuid": "162187f0-3c16-4aa3-94fa-3a7f21b65e06"
+          },
+          {
+            "id":   2,
+            "node_name": "Defs_and_Uses Layer",
+            "node": "1e8a68b1-7d2c-4e9f-a747-37d1a7c88cac",
+            "uuid": "81744bb5-f73c-4629-a2a6-28f74cb49dde"
+          },
+          {
+            "id":   3,
+            "node_name": "UML Layer",
+            "node": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+            "uuid": "557a9f98-b056-4605-b045-0d2e06ceb7ee"
+          },
+          {
+            "id":   4,
+            "node_name": "Real-World Project Layer",
+            "node": "178f92f0-7bcb-41ed-b2e1-c5dfc98142a2",
+            "uuid": "34c388cf-44c2-49a3-a7b2-d17b1c8ccb73"
+          }
+        ]
+      }
+    },
+    {
+      "diagram": {
+        "id":   2,
+        "type": "Class Diagram", "type_id": 34,
+        "name": "Graph Layer",
+        "description": [
+                ""
+        ],
+        "order": 0,
+        "parent_name": "Overview on Layers",
+        "parent": "722671a7-4317-40b7-94b4-0b47c808b053",
+        "uuid": "70b7d096-e737-4bb2-9974-ddf8289436b2",
+        "elements":
+        [
+          {
+            "id":   11,
+            "node_name": "Graph Layer",
+            "node": "b3cc433f-5a5c-4e11-8996-75a7e41f7f94",
+            "uuid": "35dacb96-c8a0-4fa7-a6a9-01776c8545f6"
+          },
+          {
+            "id":   12,
+            "node_name": "Node",
+            "node": "946a500d-f688-45ad-bc24-fbc7df33d7ce",
+            "uuid": "83585a69-a082-432e-b01d-8c8cd2eff6dd"
+          },
+          {
+            "id":   21,
+            "node_name": "Edge",
+            "node": "8042b593-28b4-4590-b999-34b3b35e7330",
+            "uuid": "f9402ccc-0010-4b5a-9ede-afcf77014a2a"
+          },
+          {
+            "id":   22,
+            "node_name": "Port",
+            "node": "65cf4db7-e4b4-4411-b3b0-d5b74141c7a2",
+            "uuid": "98dd6acf-efd5-491c-bd29-80ffb4871a50"
+          },
+          {
+            "id":   23,
+            "node_name": "View",
+            "node": "a9b92be3-3f48-4536-ac23-0a6705634293",
+            "uuid": "69a8e6ed-546d-45c8-8b97-9a8b1c0e254b"
+          },
+          {
+            "id":   24,
+            "node_name": "Endpoint",
+            "node": "3b52165e-3950-4410-a8fa-41993d01414b",
+            "display_tags": "Gray", "display_flags": 33554432,
+            "uuid": "9e5bae2b-e7ba-4fb6-a865-949775c61197"
+          }
+        ]
+      }
+    },
+    {
+      "diagram": {
+        "id":   5,
+        "type": "Class Diagram", "type_id": 34,
+        "name": "Defs_and_Uses Layer",
+        "description": [
+                ""
+        ],
+        "order": 0,
+        "parent_name": "Overview on Layers",
+        "parent": "722671a7-4317-40b7-94b4-0b47c808b053",
+        "uuid": "168cd6be-ff39-401f-9a69-40d1a376e8bb",
+        "elements":
+        [
+          {
+            "id":   20,
+            "node_name": "Defs_and_Uses Layer",
+            "node": "1e8a68b1-7d2c-4e9f-a747-37d1a7c88cac",
+            "uuid": "88b227cf-7ea3-4212-b10c-8cb8965049a7"
+          },
+          {
+            "id":   25,
+            "node_name": "Classifier",
+            "node": "70612c5f-0f06-4b03-bb42-5635a5accfbd",
+            "uuid": "755d25a2-a82e-4292-bfe9-3b490568a8ed"
+          },
+          {
+            "id":   26,
+            "node_name": "Instance",
+            "node": "1bf2805b-564b-4d89-92d3-a856c48a8e44",
+            "uuid": "87b99b06-4af4-4796-8b2a-528e83fc7f3c"
+          },
+          {
+            "id":   27,
+            "node_name": "Feature",
+            "node": "fdbf473f-6168-45d5-95f7-7fa98fe2a32c",
+            "uuid": "46b8d0f2-3255-4db6-ab75-444869ce5a75"
+          },
+          {
+            "id":   28,
+            "node_name": "Feature-Instance",
+            "node": "212d875f-b341-439d-9b12-b8196cc94f3b",
+            "uuid": "bd0c75b2-b195-48f2-8238-64f38ec77d88"
+          },
+          {
+            "id":   29,
+            "node_name": "EndPoint",
+            "node": "6562259e-2d21-4a7f-ac2a-558ae6a24a42",
+            "display_tags": "Gray", "display_flags": 33554432,
+            "uuid": "30c72cb6-bb5e-4461-998f-5bea2ebd7b79"
+          },
+          {
+            "id":   30,
+            "node_name": "Relationship",
+            "node": "35ebd991-c106-4bc1-baf9-13bd8bd5ac78",
+            "uuid": "2678c9e4-81a4-463b-9a28-51f2895e29ac"
+          }
+        ]
+      }
+    },
+    {
+      "diagram": {
+        "id":   6,
+        "type": "Component Diagram", "type_id": 31,
+        "name": "Brainstorming",
+        "description": [
+                ""
+        ],
+        "order": 32768,
+        "parent_name": "Defs_and_Uses Layer",
+        "parent": "168cd6be-ff39-401f-9a69-40d1a376e8bb",
+        "uuid": "6fadeefe-5a1c-4339-8751-3ead161698a9",
+        "elements":
+        [
+        ]
+      }
+    },
+    {
+      "diagram": {
+        "id":   7,
+        "type": "Class Diagram", "type_id": 34,
+        "name": "Andis Concept Draw",
+        "description": [
+                ""
+        ],
+        "order": 32768,
+        "parent_name": "Brainstorming",
+        "parent": "6fadeefe-5a1c-4339-8751-3ead161698a9",
+        "uuid": "18f8cab0-2755-40bf-94d2-f79f15c5acac",
+        "elements":
+        [
+          {
+            "id":   49,
+            "node_name": "dashed line Box",
+            "node": "e97dd085-1518-423a-a62b-3f4b54c59fd5",
+            "uuid": "90e0803c-64ca-4d7d-a080-425e1b30d229"
+          },
+          {
+            "id":   50,
+            "node_name": "dashed line Channel",
+            "node": "e75e83c2-cf37-4400-a864-b0f7b01248db",
+            "uuid": "049131cf-e5ed-4945-8d7d-5d7767e9078d"
+          },
+          {
+            "id":   51,
+            "node_name": "life span",
+            "node": "3f52323d-d149-42ff-b9ab-80993a03712a",
+            "uuid": "cc6e2056-c30d-4d52-b544-a806174b6972"
+          },
+          {
+            "id":   52,
+            "node_name": "architectural guardrails",
+            "node": "296b6053-b2ec-4a7a-9baf-382aca6841b9",
+            "uuid": "ff260097-3adc-4088-9479-c63dfd2168e9"
+          },
+          {
+            "id":   53,
+            "node_name": "instances",
+            "node": "d660b2db-f344-425d-8ba0-e38d2bbdd967",
+            "uuid": "d6067888-090f-46e6-940e-d0b0711ea9e9"
+          },
+          {
+            "id":   54,
+            "node_name": "Classifier Instance",
+            "node": "9999c772-ff76-4124-9592-0387bf329203",
+            "uuid": "864c727e-2bd3-4130-b819-b24f94093c9d"
+          },
+          {
+            "id":   55,
+            "node_name": "Feature Instance",
+            "node": "ef3e91d8-f1f3-4220-9701-342ae25570c4",
+            "uuid": "7da0f4f7-37a7-4082-b463-1f35b3e248eb"
+          },
+          {
+            "id":   56,
+            "node_name": "Limited Relationship",
+            "node": "7bb6fe80-413e-45ca-91af-07a2e7ea7a86",
+            "uuid": "8a1fb594-42c6-479d-a0a2-fef475021037"
+          }
+        ]
+      }
+    },
+    {
+      "diagram": {
+        "id":   8,
+        "type": "Class Diagram", "type_id": 34,
+        "name": "KerML Core",
+        "description": [
+                ""
+        ],
+        "order": 65536,
+        "parent_name": "Defs_and_Uses Layer",
+        "parent": "168cd6be-ff39-401f-9a69-40d1a376e8bb",
+        "uuid": "449fbab4-cd93-4fe2-a9ff-8a48984a25fa",
+        "elements":
+        [
+          {
+            "id":   58,
+            "node_name": "KerML Core Layer",
+            "node": "81b2bd99-336f-4359-983a-14fbd6d9d4d1",
+            "uuid": "74cf2304-bdeb-4bd0-9ded-f5c8e41bf8ff"
+          },
+          {
+            "id":   59,
+            "node_name": "universe delta (all things)",
+            "node": "95e7ecf9-dbe4-4ee2-aea0-c95f53579cbd",
+            "uuid": "8a5915ad-71d4-441f-829a-9666e9271ec1"
+          },
+          {
+            "id":   60,
+            "node_name": "marking set P (ordered)",
+            "node": "8a35d11e-9061-4e4c-9019-a503a8a80d5b",
+            "uuid": "b44e3df2-2bb0-4d2c-b053-daa3ae9782ca"
+          },
+          {
+            "id":   61,
+            "node_name": "set S of sequences",
+            "node": "6f6972df-359c-41e6-8270-2648a2909fde",
+            "uuid": "4e97c432-f002-411f-b115-5643b1e5305c"
+          },
+          {
+            "id":   62,
+            "node_name": "interpretation I",
+            "node": "c3f6fc0e-ee90-4ad6-a727-1b34e8e07460",
+            "uuid": "ee0e6fac-7427-4d46-8b38-f3688d166860"
+          }
+        ]
+      }
+    },
+    {
+      "diagram": {
+        "id":   9,
+        "type": "Package Diagram", "type_id": 33,
+        "name": "KerML Kernel",
+        "description": [
+                ""
+        ],
+        "order": 1073774591,
+        "parent_name": "Defs_and_Uses Layer",
+        "parent": "168cd6be-ff39-401f-9a69-40d1a376e8bb",
+        "uuid": "48243a1e-3bb5-4cfb-b1f6-544a6a761d60",
+        "elements":
+        [
+          {
+            "id":   63,
+            "node_name": "KerML Kernel Layer",
+            "node": "aa90634b-1889-409b-b08b-480ce840eb4f",
+            "uuid": "3deeb0aa-2175-4b3a-a9be-7eb2e1a27bfc"
+          },
+          {
+            "id":   64,
+            "node_name": "Usage",
+            "node": "de0005b3-7ab4-410a-a308-168d7c78207b",
+            "uuid": "66f3ee36-085e-4210-bcea-6b96ab3ca2e7"
+          },
+          {
+            "id":   65,
+            "node_name": "Definition",
+            "node": "d38706b7-02c9-4dc2-892f-70eb3f2ca348",
+            "uuid": "50d37c39-7ec3-46df-8922-3b63e6fd8097"
+          }
+        ]
+      }
+    },
+    {
+      "diagram": {
+        "id":   10,
+        "type": "Class Diagram", "type_id": 34,
+        "name": "Other Alternatives",
+        "description": [
+                ""
+        ],
+        "order": 1073807359,
+        "parent_name": "Defs_and_Uses Layer",
+        "parent": "168cd6be-ff39-401f-9a69-40d1a376e8bb",
+        "uuid": "ce82ddf2-410f-46f1-b27d-cb1f072c0602",
+        "elements":
+        [
+          {
+            "id":   66,
+            "node_name": "Basic Formal Ontology",
+            "node": "0b5edc37-d080-4d80-9201-8cec3e7c1a03",
+            "uuid": "33311961-de3d-43d1-bdd4-d09ca7c26805"
+          },
+          {
+            "id":   67,
+            "node_name": "Unified Foundational Ontology",
+            "node": "a2850fcd-51ec-4588-bcc1-82f69833c0e8",
+            "uuid": "dd3666a9-ac8a-4a92-b66b-61d94fbb8ed9"
+          }
+        ]
+      }
+    },
+    {
+      "diagram": {
+        "id":   3,
+        "type": "Class Diagram", "type_id": 34,
+        "name": "UML Layer",
+        "description": [
+                ""
+        ],
+        "order": 536870911,
+        "parent_name": "Overview on Layers",
+        "parent": "722671a7-4317-40b7-94b4-0b47c808b053",
+        "uuid": "85ddd633-546a-405d-88a1-e222651a5541",
+        "elements":
+        [
+          {
+            "id":   13,
+            "node_name": "UML Layer",
+            "node": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+            "uuid": "9fb59fd3-b8d2-4089-a720-bdd7ed135696"
+          },
+          {
+            "id":   14,
+            "node_name": "Interaction",
+            "node": "07e7928b-d15c-49e2-90cd-900f808b4fad",
+            "uuid": "09ce29b0-980b-40cb-a7e3-b7031bc384e0"
+          },
+          {
+            "id":   15,
+            "node_name": "Interaction Use",
+            "node": "2fb9d310-0e94-470a-a0bc-4dbd3988ee9f",
+            "uuid": "fa5d86c3-5bf5-4fff-af3a-355bf5cbaa7f"
+          },
+          {
+            "id":   31,
+            "node_name": "Activity",
+            "node": "3e56281a-da40-46a5-85ed-f757262a4870",
+            "uuid": "4093ba6f-20fe-47ea-8495-28aa4c7a31f0"
+          },
+          {
+            "id":   32,
+            "node_name": "State",
+            "node": "b2ff64d1-6c95-44e5-a79e-5a0112313727",
+            "uuid": "d446e05e-ff50-467f-b849-8ab0efebd62a"
+          },
+          {
+            "id":   33,
+            "node_name": "Start",
+            "node": "57cdd61f-4727-4168-b6ae-6921854b5311",
+            "uuid": "8273b078-5009-4ac1-af57-ac80775867b7"
+          },
+          {
+            "id":   34,
+            "node_name": "End",
+            "node": "ad417693-35e7-4a2a-b7af-2ffac3ee9d8e",
+            "uuid": "e35d29e6-dcac-448a-ae54-839ccc50cf34"
+          },
+          {
+            "id":   35,
+            "node_name": "Choice",
+            "node": "bc6187de-cc6f-4522-86e0-19369391ee48",
+            "uuid": "1281df87-e028-4a48-b5a4-7731979c956e"
+          },
+          {
+            "id":   36,
+            "node_name": "Class",
+            "node": "f4befc8c-4b1f-48de-81e5-b362d273afb8",
+            "uuid": "a02a9825-9bf0-4c4b-963b-99aa58a1d80a"
+          },
+          {
+            "id":   37,
+            "node_name": "Structural Diagrams",
+            "node": "4bd2e512-23cf-4853-bc31-48856d46606b",
+            "uuid": "efbe8f9e-a756-44ac-a6e6-48f9f210da0b"
+          },
+          {
+            "id":   38,
+            "node_name": "Behavioral Diagrams",
+            "node": "02481f4a-6868-45aa-9360-2edebb43ee0a",
+            "uuid": "eb12c1bb-6336-4fb4-86a7-295f27b6215c"
+          },
+          {
+            "id":   39,
+            "node_name": "Message",
+            "node": "17410425-5638-4606-b121-18547fcd048d",
+            "uuid": "bfc3e91f-4867-4c2f-9d0d-41787ceb8652"
+          },
+          {
+            "id":   40,
+            "node_name": "Aggregation",
+            "node": "ca952f2e-a409-456c-a987-6fa54a872cde",
+            "uuid": "de0863d8-91fe-45f7-8487-f27a29987bc7"
+          },
+          {
+            "id":   41,
+            "node_name": "Dependency",
+            "node": "dd512822-808c-4a46-9e76-3a906c653925",
+            "uuid": "b53bb100-ca50-4148-ba45-24a0bba036ea"
+          },
+          {
+            "id":   42,
+            "node_name": "Association",
+            "node": "be394c0a-3f07-4726-b61a-520213533701",
+            "uuid": "e19f5562-ec3e-44a3-a269-2e0a168b24cc"
+          },
+          {
+            "id":   43,
+            "node_name": "Object",
+            "node": "2d241bdb-5a87-4d39-a822-5b13380c838f",
+            "uuid": "d4165fc7-9f03-406f-8cd4-67d42879f4bc"
+          },
+          {
+            "id":   44,
+            "node_name": "Part",
+            "node": "62cbadb5-9d5c-4c20-9f61-b1a6af081bb4",
+            "uuid": "d10886b4-50ef-434f-9ea9-2fb94e238012"
+          },
+          {
+            "id":   45,
+            "node_name": "Component",
+            "node": "fe38f5f1-781b-4410-a3da-54404e8358d9",
+            "uuid": "2da84058-8153-40ce-b066-05a62b646c5c"
+          },
+          {
+            "id":   48,
+            "node_name": "Lifeline",
+            "node": "32f4b645-6236-417c-b0e9-5ac948f54c5b",
+            "uuid": "49c6319c-6bc2-4ff4-a26b-fe03f81344cb"
+          }
+        ]
+      }
+    },
+    {
+      "diagram": {
+        "id":   4,
+        "type": "Class Diagram", "type_id": 34,
+        "name": "Real World Project Layer",
+        "description": [
+                ""
+        ],
+        "order": 1073741823,
+        "parent_name": "Overview on Layers",
+        "parent": "722671a7-4317-40b7-94b4-0b47c808b053",
+        "uuid": "fc900892-cf79-4f5b-9097-5d2cd1f6cd74",
+        "elements":
+        [
+          {
+            "id":   16,
+            "node_name": "Stereotypes",
+            "node": "ae7298a7-8781-4bc6-bf66-01d58b62d0b9",
+            "uuid": "b305bd08-a6e3-4ab7-b1a1-dc78dc1ecc38"
+          },
+          {
+            "id":   17,
+            "node_name": "Constraints",
+            "node": "5319b78f-bd98-4272-ab78-c3ca4346388c",
+            "uuid": "e7e6bfb6-0275-45ce-9d90-7b69c1725e68"
+          },
+          {
+            "id":   18,
+            "node_name": "Tagged Values",
+            "node": "3f070f3c-725c-4f26-b291-f9317cab5911",
+            "uuid": "83a18344-8770-439c-97ea-1fbec67d1f6b"
+          },
+          {
+            "id":   19,
+            "node_name": "Real-World Project Layer",
+            "node": "178f92f0-7bcb-41ed-b2e1-c5dfc98142a2",
+            "uuid": "5cc013c0-ff58-44f3-975a-37accb6c6065"
+          },
+          {
+            "id":   46,
+            "node_name": "Templates",
+            "node": "3c6382ca-cc16-4df8-afcf-fe0797f152d0",
+            "uuid": "938cb860-cbf1-41e6-8605-e0f8395b7066"
+          },
+          {
+            "id":   47,
+            "node_name": "Icons",
+            "node": "11a04139-6dc2-4101-b6cb-73f150646f86",
+            "uuid": "083414c7-535b-43c2-92d4-6d595e8b9b2b"
+          }
+        ]
+      }
+    }
+  ]
+  ,
+  "nodes":
+  [
+    {
+      "classifier": {
+        "id":   1,
+        "type": "Package", "type_id": 124,
+        "name": "Graph Layer",
+        "description": [
+                ""
+        ],
+        "x_order": -725632689,
+        "y_order": 1783264623,
+        "order": 1394192841,
+        "uuid": "b3cc433f-5a5c-4e11-8996-75a7e41f7f94",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   2,
+        "type": "Package", "type_id": 124,
+        "name": "Defs_and_Uses Layer",
+        "description": [
+                ""
+        ],
+        "x_order": -725632689,
+        "y_order": 1520045851,
+        "order": 513380045,
+        "uuid": "1e8a68b1-7d2c-4e9f-a747-37d1a7c88cac",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   3,
+        "type": "Package", "type_id": 124,
+        "name": "UML Layer",
+        "description": [
+                ""
+        ],
+        "x_order": -725632689,
+        "y_order": 1468628858,
+        "order": -662737819,
+        "uuid": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   4,
+        "type": "Package", "type_id": 124,
+        "name": "Real-World Project Layer",
+        "description": [
+                ""
+        ],
+        "x_order": -725632689,
+        "y_order": -467022095,
+        "order": -1553637723,
+        "uuid": "178f92f0-7bcb-41ed-b2e1-c5dfc98142a2",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   5,
+        "type": "Class", "type_id": 125,
+        "name": "Stereotypes",
+        "description": [
+                ""
+        ],
+        "x_order": -718794735,
+        "y_order": 1928407931,
+        "order": 1928407931,
+        "uuid": "ae7298a7-8781-4bc6-bf66-01d58b62d0b9",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   6,
+        "type": "Class", "type_id": 125,
+        "name": "Tagged Values",
+        "description": [
+                ""
+        ],
+        "x_order": -710540247,
+        "y_order": 1987097814,
+        "order": 1987097814,
+        "uuid": "3f070f3c-725c-4f26-b291-f9317cab5911",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   7,
+        "type": "Class", "type_id": 125,
+        "name": "Constraints",
+        "description": [
+                ""
+        ],
+        "x_order": -715349898,
+        "y_order": 1987097814,
+        "order": 1975219120,
+        "uuid": "5319b78f-bd98-4272-ab78-c3ca4346388c",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   8,
+        "type": "Class", "type_id": 125,
+        "name": "Interaction",
+        "description": [
+                ""
+        ],
+        "x_order": -732031074,
+        "y_order": 1727369568,
+        "order": 1657620635,
+        "uuid": "07e7928b-d15c-49e2-90cd-900f808b4fad",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   9,
+        "type": "Class", "type_id": 125,
+        "name": "Interaction Use",
+        "description": [
+                ""
+        ],
+        "x_order": -149829413,
+        "y_order": 1727369568,
+        "order": 1727148930,
+        "uuid": "2fb9d310-0e94-470a-a0bc-4dbd3988ee9f",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   10,
+        "type": "Class", "type_id": 125,
+        "name": "Node",
+        "description": [
+                ""
+        ],
+        "x_order": 313399224,
+        "y_order": -277601027,
+        "order": -295354486,
+        "uuid": "946a500d-f688-45ad-bc24-fbc7df33d7ce",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   11,
+        "type": "Class", "type_id": 125,
+        "name": "Edge",
+        "description": [
+                ""
+        ],
+        "x_order": 436101296,
+        "y_order": -282129714,
+        "order": -169805990,
+        "uuid": "8042b593-28b4-4590-b999-34b3b35e7330",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   12,
+        "type": "Class", "type_id": 125,
+        "name": "Port",
+        "description": [
+                ""
+        ],
+        "x_order": 436101296,
+        "y_order": -240205882,
+        "order": -240205882,
+        "uuid": "65cf4db7-e4b4-4411-b3b0-d5b74141c7a2",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   13,
+        "type": "Class", "type_id": 125,
+        "name": "View",
+        "description": [
+                ""
+        ],
+        "x_order": 993352110,
+        "y_order": -277601027,
+        "order": -277195551,
+        "uuid": "a9b92be3-3f48-4536-ac23-0a6705634293",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   14,
+        "type": "Class", "type_id": 125,
+        "stereotype": "abstract",
+        "name": "Endpoint",
+        "description": [
+                ""
+        ],
+        "x_order": 313399224,
+        "y_order": -282536053,
+        "order": -282536053,
+        "uuid": "3b52165e-3950-4410-a8fa-41993d01414b",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   15,
+        "type": "Class", "type_id": 125,
+        "name": "Classifier",
+        "description": [
+                ""
+        ],
+        "x_order": -142257122,
+        "y_order": 693085520,
+        "order": 573598135,
+        "uuid": "70612c5f-0f06-4b03-bb42-5635a5accfbd",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   16,
+        "type": "Class", "type_id": 125,
+        "name": "Instance",
+        "description": [
+                ""
+        ],
+        "x_order": -142257122,
+        "y_order": 705142005,
+        "order": 705142005,
+        "uuid": "1bf2805b-564b-4d89-92d3-a856c48a8e44",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   17,
+        "type": "Class", "type_id": 125,
+        "name": "Feature",
+        "description": [
+                ""
+        ],
+        "x_order": -1281611783,
+        "y_order": 693085520,
+        "order": 700690866,
+        "uuid": "fdbf473f-6168-45d5-95f7-7fa98fe2a32c",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   18,
+        "type": "Class", "type_id": 125,
+        "name": "Feature-Instance",
+        "description": [
+                ""
+        ],
+        "x_order": -1281611783,
+        "y_order": 705142005,
+        "order": 777490332,
+        "uuid": "212d875f-b341-439d-9b12-b8196cc94f3b",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   19,
+        "type": "Class", "type_id": 125,
+        "stereotype": "abstract",
+        "name": "EndPoint",
+        "description": [
+                ""
+        ],
+        "x_order": -1160900994,
+        "y_order": 367170716,
+        "order": 702071371,
+        "uuid": "6562259e-2d21-4a7f-ac2a-558ae6a24a42",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   20,
+        "type": "Class", "type_id": 125,
+        "name": "Relationship",
+        "description": [
+                ""
+        ],
+        "x_order": 627243628,
+        "y_order": 635583808,
+        "order": 635583808,
+        "uuid": "35ebd991-c106-4bc1-baf9-13bd8bd5ac78",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   21,
+        "type": "Class", "type_id": 125,
+        "name": "Activity",
+        "description": [
+                ""
+        ],
+        "x_order": -732031074,
+        "y_order": 1727685277,
+        "order": 1657620635,
+        "uuid": "3e56281a-da40-46a5-85ed-f757262a4870",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   22,
+        "type": "Class", "type_id": 125,
+        "name": "State",
+        "description": [
+                ""
+        ],
+        "x_order": 365296211,
+        "y_order": 1727685277,
+        "order": 1760674926,
+        "uuid": "b2ff64d1-6c95-44e5-a79e-5a0112313727",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   23,
+        "type": "Class", "type_id": 125,
+        "name": "Start",
+        "description": [
+                ""
+        ],
+        "x_order": 365296211,
+        "y_order": 1727645659,
+        "order": 1730052020,
+        "uuid": "57cdd61f-4727-4168-b6ae-6921854b5311",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   24,
+        "type": "Class", "type_id": 125,
+        "name": "End",
+        "description": [
+                ""
+        ],
+        "x_order": 365296211,
+        "y_order": 1727445152,
+        "order": 1727452893,
+        "uuid": "ad417693-35e7-4a2a-b7af-2ffac3ee9d8e",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   25,
+        "type": "Class", "type_id": 125,
+        "name": "Choice",
+        "description": [
+                ""
+        ],
+        "x_order": 365296211,
+        "y_order": 1727269034,
+        "order": 1727269034,
+        "uuid": "bc6187de-cc6f-4522-86e0-19369391ee48",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   26,
+        "type": "Class", "type_id": 125,
+        "name": "Class",
+        "description": [
+                ""
+        ],
+        "x_order": -732031074,
+        "y_order": 1727645659,
+        "order": 1727269034,
+        "uuid": "f4befc8c-4b1f-48de-81e5-b362d273afb8",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   27,
+        "type": "Class", "type_id": 125,
+        "name": "Structural Diagrams",
+        "description": [
+                ""
+        ],
+        "x_order": 641866216,
+        "y_order": 1727369568,
+        "order": 1721598855,
+        "uuid": "4bd2e512-23cf-4853-bc31-48856d46606b",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   28,
+        "type": "Class", "type_id": 125,
+        "name": "Behavioral Diagrams",
+        "description": [
+                ""
+        ],
+        "x_order": 641866216,
+        "y_order": 1727482288,
+        "order": 1727224809,
+        "uuid": "02481f4a-6868-45aa-9360-2edebb43ee0a",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   29,
+        "type": "Class", "type_id": 125,
+        "name": "Message",
+        "description": [
+                ""
+        ],
+        "x_order": 614268764,
+        "y_order": 1727685277,
+        "order": 1728998272,
+        "uuid": "17410425-5638-4606-b121-18547fcd048d",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   30,
+        "type": "Class", "type_id": 125,
+        "name": "Aggregation",
+        "description": [
+                ""
+        ],
+        "x_order": 614268764,
+        "y_order": 1727369568,
+        "order": 1727369568,
+        "uuid": "ca952f2e-a409-456c-a987-6fa54a872cde",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   31,
+        "type": "Class", "type_id": 125,
+        "name": "Dependency",
+        "description": [
+                ""
+        ],
+        "x_order": 614268764,
+        "y_order": 1727678773,
+        "order": 1727885846,
+        "uuid": "dd512822-808c-4a46-9e76-3a906c653925",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   32,
+        "type": "Class", "type_id": 125,
+        "name": "Association",
+        "description": [
+                ""
+        ],
+        "x_order": 614268764,
+        "y_order": 1727482288,
+        "order": 1727760273,
+        "uuid": "be394c0a-3f07-4726-b61a-520213533701",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   33,
+        "type": "Class", "type_id": 125,
+        "name": "Object",
+        "description": [
+                ""
+        ],
+        "x_order": -149829413,
+        "y_order": 1727645659,
+        "order": 1727458014,
+        "uuid": "2d241bdb-5a87-4d39-a822-5b13380c838f",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   34,
+        "type": "Class", "type_id": 125,
+        "name": "Part",
+        "description": [
+                ""
+        ],
+        "x_order": -149829413,
+        "y_order": 1727679631,
+        "order": 1727680662,
+        "uuid": "62cbadb5-9d5c-4c20-9f61-b1a6af081bb4",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   35,
+        "type": "Class", "type_id": 125,
+        "name": "Component",
+        "description": [
+                ""
+        ],
+        "x_order": -732031074,
+        "y_order": 1727679631,
+        "order": 1727679631,
+        "uuid": "fe38f5f1-781b-4410-a3da-54404e8358d9",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   36,
+        "type": "Class", "type_id": 125,
+        "name": "Templates",
+        "description": [
+                ""
+        ],
+        "x_order": -718794735,
+        "y_order": 1987097814,
+        "order": 1987097814,
+        "uuid": "3c6382ca-cc16-4df8-afcf-fe0797f152d0",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   37,
+        "type": "Class", "type_id": 125,
+        "name": "Icons",
+        "description": [
+                ""
+        ],
+        "x_order": -710540247,
+        "y_order": 1928407931,
+        "order": 1933261703,
+        "uuid": "11a04139-6dc2-4101-b6cb-73f150646f86",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   38,
+        "type": "Class", "type_id": 125,
+        "name": "Lifeline",
+        "description": [
+                ""
+        ],
+        "x_order": 485946050,
+        "y_order": 1727679296,
+        "order": 1727679296,
+        "uuid": "32f4b645-6236-417c-b0e9-5ac948f54c5b",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   39,
+        "type": "Class", "type_id": 125,
+        "name": "dashed line Box",
+        "description": [
+                ""
+        ],
+        "x_order": -1101187143,
+        "y_order": -799596867,
+        "order": -799596867,
+        "uuid": "e97dd085-1518-423a-a62b-3f4b54c59fd5",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   40,
+        "type": "Class", "type_id": 125,
+        "name": "dashed line Channel",
+        "description": [
+                ""
+        ],
+        "x_order": 946530931,
+        "y_order": -1153894688,
+        "order": -1153894688,
+        "uuid": "e75e83c2-cf37-4400-a864-b0f7b01248db",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   41,
+        "type": "Class", "type_id": 125,
+        "name": "life span",
+        "description": [
+                ""
+        ],
+        "x_order": -1431345705,
+        "y_order": -1276994631,
+        "order": -1276994631,
+        "uuid": "3f52323d-d149-42ff-b9ab-80993a03712a",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   42,
+        "type": "Package", "type_id": 124,
+        "name": "architectural guardrails",
+        "description": [
+                ""
+        ],
+        "x_order": -381217783,
+        "y_order": -1621551804,
+        "order": -1621551804,
+        "uuid": "296b6053-b2ec-4a7a-9baf-382aca6841b9",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   43,
+        "type": "Class", "type_id": 125,
+        "name": "instances",
+        "description": [
+                ""
+        ],
+        "x_order": -1372719041,
+        "y_order": 1323682020,
+        "order": 1323682020,
+        "uuid": "d660b2db-f344-425d-8ba0-e38d2bbdd967",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   44,
+        "type": "Class", "type_id": 125,
+        "name": "Classifier Instance",
+        "description": [
+                ""
+        ],
+        "x_order": -1365975296,
+        "y_order": 1454776666,
+        "order": 1454776666,
+        "uuid": "9999c772-ff76-4124-9592-0387bf329203",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   45,
+        "type": "Class", "type_id": 125,
+        "name": "Feature Instance",
+        "description": [
+                ""
+        ],
+        "x_order": -1267649852,
+        "y_order": 1528734166,
+        "order": 1528734166,
+        "uuid": "ef3e91d8-f1f3-4220-9701-342ae25570c4",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   46,
+        "type": "Class", "type_id": 125,
+        "name": "Limited Relationship",
+        "description": [
+                ""
+        ],
+        "x_order": -1252636248,
+        "y_order": 1654745262,
+        "order": 1654745262,
+        "uuid": "7bb6fe80-413e-45ca-91af-07a2e7ea7a86",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   48,
+        "type": "Package", "type_id": 124,
+        "name": "KerML Core Layer",
+        "description": [
+                ""
+        ],
+        "x_order": -395966399,
+        "y_order": -1387258787,
+        "order": -1387258787,
+        "uuid": "81b2bd99-336f-4359-983a-14fbd6d9d4d1",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   49,
+        "type": "Class", "type_id": 125,
+        "name": "universe delta (all things)",
+        "description": [
+                ""
+        ],
+        "x_order": -803354899,
+        "y_order": -1040710123,
+        "order": -1040710123,
+        "uuid": "95e7ecf9-dbe4-4ee2-aea0-c95f53579cbd",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   50,
+        "type": "Class", "type_id": 125,
+        "name": "marking set P (ordered)",
+        "description": [
+                ""
+        ],
+        "x_order": 165690599,
+        "y_order": -853743125,
+        "order": -853743125,
+        "uuid": "8a35d11e-9061-4e4c-9019-a503a8a80d5b",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   51,
+        "type": "Class", "type_id": 125,
+        "name": "set S of sequences",
+        "description": [
+                ""
+        ],
+        "x_order": -590353612,
+        "y_order": -853743125,
+        "order": -853743125,
+        "uuid": "6f6972df-359c-41e6-8270-2648a2909fde",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   52,
+        "type": "Class", "type_id": 125,
+        "name": "interpretation I",
+        "description": [
+                ""
+        ],
+        "x_order": -776714979,
+        "y_order": -384237821,
+        "order": -384237821,
+        "uuid": "c3f6fc0e-ee90-4ad6-a727-1b34e8e07460",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   53,
+        "type": "Package", "type_id": 124,
+        "name": "KerML Kernel Layer",
+        "description": [
+                ""
+        ],
+        "x_order": -188925145,
+        "y_order": -1034923488,
+        "order": -1034923488,
+        "uuid": "aa90634b-1889-409b-b08b-480ce840eb4f",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   54,
+        "type": "Class", "type_id": 125,
+        "name": "Usage",
+        "description": [
+                ""
+        ],
+        "x_order": -724721116,
+        "y_order": -686490069,
+        "order": -686490069,
+        "uuid": "de0005b3-7ab4-410a-a308-168d7c78207b",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   55,
+        "type": "Class", "type_id": 125,
+        "name": "Definition",
+        "description": [
+                ""
+        ],
+        "x_order": 359853757,
+        "y_order": -686490069,
+        "order": -419458454,
+        "uuid": "d38706b7-02c9-4dc2-892f-70eb3f2ca348",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   56,
+        "type": "Class", "type_id": 125,
+        "name": "Basic Formal Ontology",
+        "description": [
+                "https://en.wikipedia.org/wiki/Basic_Formal_Ontology"
+        ],
+        "x_order": -344206086,
+        "y_order": -1174218839,
+        "order": -1174218839,
+        "uuid": "0b5edc37-d080-4d80-9201-8cec3e7c1a03",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   57,
+        "type": "Class", "type_id": 125,
+        "name": "Unified Foundational Ontology",
+        "description": [
+                "https://en.wikipedia.org/wiki/Unified_Foundational_Ontology"
+        ],
+        "x_order": 290683588,
+        "y_order": -1936670559,
+        "order": -1870077671,
+        "uuid": "a2850fcd-51ec-4588-bcc1-82f69833c0e8",
+        "features":
+        [
+        ]
+      }
+    }
+  ]
+  ,
+  "edges":
+  [
+    {
+      "relationship": {
+        "id":   6,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -295354486,
+        "from_name": "Graph Layer",
+        "from": "b3cc433f-5a5c-4e11-8996-75a7e41f7f94",
+        "to_name": "Node",
+        "to":   "946a500d-f688-45ad-bc24-fbc7df33d7ce",
+        "uuid": "0cbd6836-bd1c-4be2-841b-3a63e88f924d"
+      }
+    },
+    {
+      "relationship": {
+        "id":   7,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -169805990,
+        "from_name": "Graph Layer",
+        "from": "b3cc433f-5a5c-4e11-8996-75a7e41f7f94",
+        "to_name": "Edge",
+        "to":   "8042b593-28b4-4590-b999-34b3b35e7330",
+        "uuid": "ec1b4a85-1302-46f3-a2a0-40dcabfedd0c"
+      }
+    },
+    {
+      "relationship": {
+        "id":   8,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -240205882,
+        "from_name": "Graph Layer",
+        "from": "b3cc433f-5a5c-4e11-8996-75a7e41f7f94",
+        "to_name": "Port",
+        "to":   "65cf4db7-e4b4-4411-b3b0-d5b74141c7a2",
+        "uuid": "c93fb972-dc1a-42e9-a2f3-ca6a5e8d4784"
+      }
+    },
+    {
+      "relationship": {
+        "id":   9,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -277195551,
+        "from_name": "Graph Layer",
+        "from": "b3cc433f-5a5c-4e11-8996-75a7e41f7f94",
+        "to_name": "View",
+        "to":   "a9b92be3-3f48-4536-ac23-0a6705634293",
+        "uuid": "65591d66-536e-40f2-acb5-e3744d8e9614"
+      }
+    },
+    {
+      "relationship": {
+        "id":   11,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -282536053,
+        "from_name": "Graph Layer",
+        "from": "b3cc433f-5a5c-4e11-8996-75a7e41f7f94",
+        "to_name": "Endpoint",
+        "to":   "3b52165e-3950-4410-a8fa-41993d01414b",
+        "uuid": "8282ce6c-3e83-4bdd-aff8-332b60194154"
+      }
+    },
+    {
+      "relationship": {
+        "id":   16,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 573598135,
+        "from_name": "Defs_and_Uses Layer",
+        "from": "1e8a68b1-7d2c-4e9f-a747-37d1a7c88cac",
+        "to_name": "Classifier",
+        "to":   "70612c5f-0f06-4b03-bb42-5635a5accfbd",
+        "uuid": "896d9a3c-2bc6-4e02-ae3d-0b87fa513380"
+      }
+    },
+    {
+      "relationship": {
+        "id":   17,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 705142005,
+        "from_name": "Defs_and_Uses Layer",
+        "from": "1e8a68b1-7d2c-4e9f-a747-37d1a7c88cac",
+        "to_name": "Instance",
+        "to":   "1bf2805b-564b-4d89-92d3-a856c48a8e44",
+        "uuid": "e857079b-d057-4b40-a8e2-e2e9809d8967"
+      }
+    },
+    {
+      "relationship": {
+        "id":   19,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 700690866,
+        "from_name": "Defs_and_Uses Layer",
+        "from": "1e8a68b1-7d2c-4e9f-a747-37d1a7c88cac",
+        "to_name": "Feature",
+        "to":   "fdbf473f-6168-45d5-95f7-7fa98fe2a32c",
+        "uuid": "6be38194-bc74-4d8d-ae12-f6c29a573a3d"
+      }
+    },
+    {
+      "relationship": {
+        "id":   21,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 777490332,
+        "from_name": "Defs_and_Uses Layer",
+        "from": "1e8a68b1-7d2c-4e9f-a747-37d1a7c88cac",
+        "to_name": "Feature-Instance",
+        "to":   "212d875f-b341-439d-9b12-b8196cc94f3b",
+        "uuid": "a18e7030-406a-454c-8af7-f27014acbfac"
+      }
+    },
+    {
+      "relationship": {
+        "id":   24,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 702071371,
+        "from_name": "Defs_and_Uses Layer",
+        "from": "1e8a68b1-7d2c-4e9f-a747-37d1a7c88cac",
+        "to_name": "EndPoint",
+        "to":   "6562259e-2d21-4a7f-ac2a-558ae6a24a42",
+        "uuid": "b5d1b05d-eed9-442e-b40c-c302d1c94e3c"
+      }
+    },
+    {
+      "relationship": {
+        "id":   29,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 635583808,
+        "from_name": "Defs_and_Uses Layer",
+        "from": "1e8a68b1-7d2c-4e9f-a747-37d1a7c88cac",
+        "to_name": "Relationship",
+        "to":   "35ebd991-c106-4bc1-baf9-13bd8bd5ac78",
+        "uuid": "1b7896fc-57b9-486c-a5fa-dfc1733dd360"
+      }
+    },
+    {
+      "relationship": {
+        "id":   4,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1657620635,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Interaction",
+        "to":   "07e7928b-d15c-49e2-90cd-900f808b4fad",
+        "uuid": "26d9081a-8d6e-4afd-a491-1edfe252eae1"
+      }
+    },
+    {
+      "relationship": {
+        "id":   5,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1727148930,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Interaction Use",
+        "to":   "2fb9d310-0e94-470a-a0bc-4dbd3988ee9f",
+        "uuid": "d53cf66e-d74d-46c1-b91b-97a6257e4e05"
+      }
+    },
+    {
+      "relationship": {
+        "id":   32,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1657620635,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Activity",
+        "to":   "3e56281a-da40-46a5-85ed-f757262a4870",
+        "uuid": "76912868-51bd-4802-827a-9f4306a345ec"
+      }
+    },
+    {
+      "relationship": {
+        "id":   33,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1760674926,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "State",
+        "to":   "b2ff64d1-6c95-44e5-a79e-5a0112313727",
+        "uuid": "76433511-5863-4df9-8627-4c7292553d68"
+      }
+    },
+    {
+      "relationship": {
+        "id":   34,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1730052020,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Start",
+        "to":   "57cdd61f-4727-4168-b6ae-6921854b5311",
+        "uuid": "92a82df2-db99-45bc-b3c1-7986adf9ac9c"
+      }
+    },
+    {
+      "relationship": {
+        "id":   35,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1727452893,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "End",
+        "to":   "ad417693-35e7-4a2a-b7af-2ffac3ee9d8e",
+        "uuid": "d1ffaec4-7abd-4655-aab8-512809a91978"
+      }
+    },
+    {
+      "relationship": {
+        "id":   36,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1727269034,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Choice",
+        "to":   "bc6187de-cc6f-4522-86e0-19369391ee48",
+        "uuid": "35f5670e-877b-4896-b912-bfde42486241"
+      }
+    },
+    {
+      "relationship": {
+        "id":   37,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1727269034,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Class",
+        "to":   "f4befc8c-4b1f-48de-81e5-b362d273afb8",
+        "uuid": "beefee63-041a-4bef-b5d6-48e382311834"
+      }
+    },
+    {
+      "relationship": {
+        "id":   38,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1721598855,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Structural Diagrams",
+        "to":   "4bd2e512-23cf-4853-bc31-48856d46606b",
+        "uuid": "c47a3d87-a775-49e5-a4e3-723cb08ac086"
+      }
+    },
+    {
+      "relationship": {
+        "id":   39,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1727224809,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Behavioral Diagrams",
+        "to":   "02481f4a-6868-45aa-9360-2edebb43ee0a",
+        "uuid": "0639568d-d2d2-4023-aea2-4afef6b692ec"
+      }
+    },
+    {
+      "relationship": {
+        "id":   40,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1728998272,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Message",
+        "to":   "17410425-5638-4606-b121-18547fcd048d",
+        "uuid": "0d920d10-dc48-44c9-aa9a-e45c74545191"
+      }
+    },
+    {
+      "relationship": {
+        "id":   41,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1727369568,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Aggregation",
+        "to":   "ca952f2e-a409-456c-a987-6fa54a872cde",
+        "uuid": "e037d5f4-6c29-400b-93ec-f96a5a5eddb2"
+      }
+    },
+    {
+      "relationship": {
+        "id":   42,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1727885846,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Dependency",
+        "to":   "dd512822-808c-4a46-9e76-3a906c653925",
+        "uuid": "39b97fcb-6d84-4273-95ac-298b30be3ebb"
+      }
+    },
+    {
+      "relationship": {
+        "id":   43,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1727760273,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Association",
+        "to":   "be394c0a-3f07-4726-b61a-520213533701",
+        "uuid": "7ede464f-8f1a-4364-8c8f-094f2e6d2696"
+      }
+    },
+    {
+      "relationship": {
+        "id":   44,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1727458014,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Object",
+        "to":   "2d241bdb-5a87-4d39-a822-5b13380c838f",
+        "uuid": "aa94c319-510f-40ed-8855-76124c088f6b"
+      }
+    },
+    {
+      "relationship": {
+        "id":   45,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1727680662,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Part",
+        "to":   "62cbadb5-9d5c-4c20-9f61-b1a6af081bb4",
+        "uuid": "0425e82a-32bc-4204-8863-719d40bbb49f"
+      }
+    },
+    {
+      "relationship": {
+        "id":   46,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1727679631,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Component",
+        "to":   "fe38f5f1-781b-4410-a3da-54404e8358d9",
+        "uuid": "23e69172-273d-4f04-b0a0-84c6b2a04279"
+      }
+    },
+    {
+      "relationship": {
+        "id":   54,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1727679296,
+        "from_name": "UML Layer",
+        "from": "7b454ddb-5d25-4e69-b0b1-6ec215a00020",
+        "to_name": "Lifeline",
+        "to":   "32f4b645-6236-417c-b0e9-5ac948f54c5b",
+        "uuid": "a620b155-6adc-4e82-9c38-e7a380f21750"
+      }
+    },
+    {
+      "relationship": {
+        "id":   1,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1928407931,
+        "from_name": "Real-World Project Layer",
+        "from": "178f92f0-7bcb-41ed-b2e1-c5dfc98142a2",
+        "to_name": "Stereotypes",
+        "to":   "ae7298a7-8781-4bc6-bf66-01d58b62d0b9",
+        "uuid": "a9352c67-befc-4f08-8f95-31537636513a"
+      }
+    },
+    {
+      "relationship": {
+        "id":   2,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1987097814,
+        "from_name": "Real-World Project Layer",
+        "from": "178f92f0-7bcb-41ed-b2e1-c5dfc98142a2",
+        "to_name": "Tagged Values",
+        "to":   "3f070f3c-725c-4f26-b291-f9317cab5911",
+        "uuid": "88c42464-afba-4230-bf78-42f78c9ae7a2"
+      }
+    },
+    {
+      "relationship": {
+        "id":   3,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1975219120,
+        "from_name": "Real-World Project Layer",
+        "from": "178f92f0-7bcb-41ed-b2e1-c5dfc98142a2",
+        "to_name": "Constraints",
+        "to":   "5319b78f-bd98-4272-ab78-c3ca4346388c",
+        "uuid": "89406757-0d64-40c0-82b2-c5b714e491a0"
+      }
+    },
+    {
+      "relationship": {
+        "id":   50,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1987097814,
+        "from_name": "Real-World Project Layer",
+        "from": "178f92f0-7bcb-41ed-b2e1-c5dfc98142a2",
+        "to_name": "Templates",
+        "to":   "3c6382ca-cc16-4df8-afcf-fe0797f152d0",
+        "uuid": "1764b7f5-3d6b-4150-bee6-2652d83f5389"
+      }
+    },
+    {
+      "relationship": {
+        "id":   52,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1933261703,
+        "from_name": "Real-World Project Layer",
+        "from": "178f92f0-7bcb-41ed-b2e1-c5dfc98142a2",
+        "to_name": "Icons",
+        "to":   "11a04139-6dc2-4101-b6cb-73f150646f86",
+        "uuid": "b459ecf3-08cd-4a6b-9ae4-bb15f0aa0677"
+      }
+    },
+    {
+      "relationship": {
+        "id":   51,
+        "type": "Composition", "type_id": 202,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1987130582,
+        "from_name": "Stereotypes",
+        "from": "ae7298a7-8781-4bc6-bf66-01d58b62d0b9",
+        "to_name": "Templates",
+        "to":   "3c6382ca-cc16-4df8-afcf-fe0797f152d0",
+        "uuid": "ace67993-cdf3-4891-aa9e-4d6a46227943"
+      }
+    },
+    {
+      "relationship": {
+        "id":   53,
+        "type": "Composition", "type_id": 202,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1987163350,
+        "from_name": "Stereotypes",
+        "from": "ae7298a7-8781-4bc6-bf66-01d58b62d0b9",
+        "to_name": "Icons",
+        "to":   "11a04139-6dc2-4101-b6cb-73f150646f86",
+        "uuid": "29364791-d4b5-4350-9513-bc40d88754f5"
+      }
+    },
+    {
+      "relationship": {
+        "id":   49,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1760773230,
+        "from_name": "Interaction Use",
+        "from": "2fb9d310-0e94-470a-a0bc-4dbd3988ee9f",
+        "to_name": "Interaction",
+        "to":   "07e7928b-d15c-49e2-90cd-900f808b4fad",
+        "uuid": "163c23da-da9b-4208-be90-c98f3279d194"
+      }
+    },
+    {
+      "relationship": {
+        "id":   10,
+        "type": "Composition", "type_id": 202,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 32768,
+        "from_name": "Node",
+        "from": "946a500d-f688-45ad-bc24-fbc7df33d7ce",
+        "to_name": "Port",
+        "to":   "65cf4db7-e4b4-4411-b3b0-d5b74141c7a2",
+        "uuid": "76804b95-034c-472f-987b-de3edbf87de6"
+      }
+    },
+    {
+      "relationship": {
+        "id":   13,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 98304,
+        "from_name": "Node",
+        "from": "946a500d-f688-45ad-bc24-fbc7df33d7ce",
+        "to_name": "Endpoint",
+        "to":   "3b52165e-3950-4410-a8fa-41993d01414b",
+        "uuid": "3c0173b5-c264-4e5f-bda6-9ecc4d48f44e"
+      }
+    },
+    {
+      "relationship": {
+        "id":   14,
+        "type": "Association", "type_id": 200,
+        "name": "from",
+        "description": [
+                ""
+        ],
+        "order": 131072,
+        "from_name": "Edge",
+        "from": "8042b593-28b4-4590-b999-34b3b35e7330",
+        "to_name": "Endpoint",
+        "to":   "3b52165e-3950-4410-a8fa-41993d01414b",
+        "uuid": "51e2a0b9-2b64-492c-ba24-0b18ecbab399"
+      }
+    },
+    {
+      "relationship": {
+        "id":   15,
+        "type": "Association", "type_id": 200,
+        "name": "to",
+        "description": [
+                ""
+        ],
+        "order": 163840,
+        "from_name": "Edge",
+        "from": "8042b593-28b4-4590-b999-34b3b35e7330",
+        "to_name": "Endpoint",
+        "to":   "3b52165e-3950-4410-a8fa-41993d01414b",
+        "uuid": "11142098-0160-446e-bc24-44ce3f7a194e"
+      }
+    },
+    {
+      "relationship": {
+        "id":   12,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 65536,
+        "from_name": "Port",
+        "from": "65cf4db7-e4b4-4411-b3b0-d5b74141c7a2",
+        "to_name": "Endpoint",
+        "to":   "3b52165e-3950-4410-a8fa-41993d01414b",
+        "uuid": "95b4931f-9ca5-401b-a81e-b3552272d388"
+      }
+    },
+    {
+      "relationship": {
+        "id":   20,
+        "type": "Composition", "type_id": 202,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 705207541,
+        "from_name": "Classifier",
+        "from": "70612c5f-0f06-4b03-bb42-5635a5accfbd",
+        "to_name": "Feature",
+        "to":   "fdbf473f-6168-45d5-95f7-7fa98fe2a32c",
+        "uuid": "4fb26b33-8955-45d6-97a1-91f35d45cd1f"
+      }
+    },
+    {
+      "relationship": {
+        "id":   25,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 777588636,
+        "from_name": "Classifier",
+        "from": "70612c5f-0f06-4b03-bb42-5635a5accfbd",
+        "to_name": "EndPoint",
+        "to":   "6562259e-2d21-4a7f-ac2a-558ae6a24a42",
+        "uuid": "d5326ad4-36f8-424a-baa7-4d72537f1688"
+      }
+    },
+    {
+      "relationship": {
+        "id":   18,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 705174773,
+        "from_name": "Instance",
+        "from": "1bf2805b-564b-4d89-92d3-a856c48a8e44",
+        "to_name": "Classifier",
+        "to":   "70612c5f-0f06-4b03-bb42-5635a5accfbd",
+        "uuid": "44ed2367-9695-43a1-9b0e-8cb2fb2465d3"
+      }
+    },
+    {
+      "relationship": {
+        "id":   22,
+        "type": "Association", "type_id": 200,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 777523100,
+        "from_name": "Instance",
+        "from": "1bf2805b-564b-4d89-92d3-a856c48a8e44",
+        "to_name": "Feature-Instance",
+        "to":   "212d875f-b341-439d-9b12-b8196cc94f3b",
+        "uuid": "959c9977-efef-4f74-aa85-42937022ef63"
+      }
+    },
+    {
+      "relationship": {
+        "id":   26,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 777621404,
+        "from_name": "Instance",
+        "from": "1bf2805b-564b-4d89-92d3-a856c48a8e44",
+        "to_name": "EndPoint",
+        "to":   "6562259e-2d21-4a7f-ac2a-558ae6a24a42",
+        "uuid": "98e64f49-ca46-4679-bea9-8313adbe4124"
+      }
+    },
+    {
+      "relationship": {
+        "id":   28,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 777686940,
+        "from_name": "Feature",
+        "from": "fdbf473f-6168-45d5-95f7-7fa98fe2a32c",
+        "to_name": "EndPoint",
+        "to":   "6562259e-2d21-4a7f-ac2a-558ae6a24a42",
+        "uuid": "01bde484-8486-4ab3-840c-04e160c3bbe3"
+      }
+    },
+    {
+      "relationship": {
+        "id":   23,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 777555868,
+        "from_name": "Feature-Instance",
+        "from": "212d875f-b341-439d-9b12-b8196cc94f3b",
+        "to_name": "Feature",
+        "to":   "fdbf473f-6168-45d5-95f7-7fa98fe2a32c",
+        "uuid": "ba668cfc-7e45-4370-b05c-2347948b4377"
+      }
+    },
+    {
+      "relationship": {
+        "id":   27,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 777654172,
+        "from_name": "Feature-Instance",
+        "from": "212d875f-b341-439d-9b12-b8196cc94f3b",
+        "to_name": "EndPoint",
+        "to":   "6562259e-2d21-4a7f-ac2a-558ae6a24a42",
+        "uuid": "d3c20f18-39c1-4458-92e9-e5f80c9edac1"
+      }
+    },
+    {
+      "relationship": {
+        "id":   30,
+        "type": "Association", "type_id": 200,
+        "name": "from",
+        "description": [
+                ""
+        ],
+        "order": 777719708,
+        "from_name": "Relationship",
+        "from": "35ebd991-c106-4bc1-baf9-13bd8bd5ac78",
+        "to_name": "EndPoint",
+        "to":   "6562259e-2d21-4a7f-ac2a-558ae6a24a42",
+        "uuid": "d18fb098-6cc3-40bd-8872-6a61117b37ec"
+      }
+    },
+    {
+      "relationship": {
+        "id":   31,
+        "type": "Association", "type_id": 200,
+        "name": "to",
+        "description": [
+                ""
+        ],
+        "order": 777752476,
+        "from_name": "Relationship",
+        "from": "35ebd991-c106-4bc1-baf9-13bd8bd5ac78",
+        "to_name": "EndPoint",
+        "to":   "6562259e-2d21-4a7f-ac2a-558ae6a24a42",
+        "uuid": "6d6cae33-b386-4a93-a82d-98cee9adc060"
+      }
+    },
+    {
+      "relationship": {
+        "id":   48,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1760740462,
+        "from_name": "Object",
+        "from": "2d241bdb-5a87-4d39-a822-5b13380c838f",
+        "to_name": "Class",
+        "to":   "f4befc8c-4b1f-48de-81e5-b362d273afb8",
+        "uuid": "8b3aa7de-dc59-4c38-8f56-5ca349ede2c1"
+      }
+    },
+    {
+      "relationship": {
+        "id":   56,
+        "type": "Composition", "type_id": 202,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1760838766,
+        "from_name": "Object",
+        "from": "2d241bdb-5a87-4d39-a822-5b13380c838f",
+        "to_name": "Lifeline",
+        "to":   "32f4b645-6236-417c-b0e9-5ac948f54c5b",
+        "uuid": "c9189de9-7d7a-4e0a-a6de-5b5b0f96707b"
+      }
+    },
+    {
+      "relationship": {
+        "id":   47,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1760707694,
+        "from_name": "Part",
+        "from": "62cbadb5-9d5c-4c20-9f61-b1a6af081bb4",
+        "to_name": "Component",
+        "to":   "fe38f5f1-781b-4410-a3da-54404e8358d9",
+        "uuid": "662b665b-f847-44bf-a220-9775a06d0c4b"
+      }
+    },
+    {
+      "relationship": {
+        "id":   55,
+        "type": "Composition", "type_id": 202,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1760805998,
+        "from_name": "Part",
+        "from": "62cbadb5-9d5c-4c20-9f61-b1a6af081bb4",
+        "to_name": "Lifeline",
+        "to":   "32f4b645-6236-417c-b0e9-5ac948f54c5b",
+        "uuid": "8356d3b3-1e72-43ec-8ce9-66b002ed9e6c"
+      }
+    },
+    {
+      "relationship": {
+        "id":   59,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 98304,
+        "from_name": "architectural guardrails",
+        "from": "296b6053-b2ec-4a7a-9baf-382aca6841b9",
+        "to_name": "life span",
+        "to":   "3f52323d-d149-42ff-b9ab-80993a03712a",
+        "uuid": "600bc41e-ec36-48a5-b9b1-4546df49aa6d"
+      }
+    },
+    {
+      "relationship": {
+        "id":   60,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 131072,
+        "from_name": "architectural guardrails",
+        "from": "296b6053-b2ec-4a7a-9baf-382aca6841b9",
+        "to_name": "dashed line Box",
+        "to":   "e97dd085-1518-423a-a62b-3f4b54c59fd5",
+        "uuid": "78a14300-8e33-4641-aa5c-19d5feecffbb"
+      }
+    },
+    {
+      "relationship": {
+        "id":   61,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 163840,
+        "from_name": "architectural guardrails",
+        "from": "296b6053-b2ec-4a7a-9baf-382aca6841b9",
+        "to_name": "dashed line Channel",
+        "to":   "e75e83c2-cf37-4400-a864-b0f7b01248db",
+        "uuid": "608e338b-a05e-4db1-9ef5-dc469bc0f18b"
+      }
+    },
+    {
+      "relationship": {
+        "id":   62,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1454776666,
+        "from_name": "instances",
+        "from": "d660b2db-f344-425d-8ba0-e38d2bbdd967",
+        "to_name": "Classifier Instance",
+        "to":   "9999c772-ff76-4124-9592-0387bf329203",
+        "uuid": "bc1913c6-e139-410e-a324-c16cffefe8cd"
+      }
+    },
+    {
+      "relationship": {
+        "id":   63,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1528734166,
+        "from_name": "instances",
+        "from": "d660b2db-f344-425d-8ba0-e38d2bbdd967",
+        "to_name": "Feature Instance",
+        "to":   "ef3e91d8-f1f3-4220-9701-342ae25570c4",
+        "uuid": "25925c12-ce3b-4a1c-9984-9de3143b5596"
+      }
+    },
+    {
+      "relationship": {
+        "id":   67,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1654745262,
+        "from_name": "instances",
+        "from": "d660b2db-f344-425d-8ba0-e38d2bbdd967",
+        "to_name": "Limited Relationship",
+        "to":   "7bb6fe80-413e-45ca-91af-07a2e7ea7a86",
+        "uuid": "7e69f815-8177-45fa-b40b-6d67f6f98a0e"
+      }
+    },
+    {
+      "relationship": {
+        "id":   64,
+        "type": "Composition", "type_id": 202,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1528766934,
+        "from_name": "Classifier Instance",
+        "from": "9999c772-ff76-4124-9592-0387bf329203",
+        "to_name": "Feature Instance",
+        "to":   "ef3e91d8-f1f3-4220-9701-342ae25570c4",
+        "uuid": "fa920d81-1799-42a0-9806-6428793ba29a"
+      }
+    },
+    {
+      "relationship": {
+        "id":   65,
+        "type": "Composition", "type_id": 202,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1528799702,
+        "from_name": "Classifier Instance",
+        "from": "9999c772-ff76-4124-9592-0387bf329203",
+        "to_name": "life span",
+        "to":   "3f52323d-d149-42ff-b9ab-80993a03712a",
+        "uuid": "1b2b4f60-074c-4700-8e08-28ef9aece515"
+      }
+    },
+    {
+      "relationship": {
+        "id":   66,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1528832470,
+        "from_name": "Classifier Instance",
+        "from": "9999c772-ff76-4124-9592-0387bf329203",
+        "to_name": "dashed line Box",
+        "to":   "e97dd085-1518-423a-a62b-3f4b54c59fd5",
+        "uuid": "97ab6197-c330-47c9-b199-2ee60c91aad0"
+      }
+    },
+    {
+      "relationship": {
+        "id":   68,
+        "type": "Association", "type_id": 200,
+        "name": "from",
+        "description": [
+                ""
+        ],
+        "order": 1654778030,
+        "from_name": "Limited Relationship",
+        "from": "7bb6fe80-413e-45ca-91af-07a2e7ea7a86",
+        "to_name": "Feature Instance",
+        "to":   "ef3e91d8-f1f3-4220-9701-342ae25570c4",
+        "uuid": "597d61f7-38ba-4bac-8814-bb7e90fbdc63"
+      }
+    },
+    {
+      "relationship": {
+        "id":   69,
+        "type": "Association", "type_id": 200,
+        "name": "to",
+        "description": [
+                ""
+        ],
+        "order": 1654810798,
+        "from_name": "Limited Relationship",
+        "from": "7bb6fe80-413e-45ca-91af-07a2e7ea7a86",
+        "to_name": "Feature Instance",
+        "to":   "ef3e91d8-f1f3-4220-9701-342ae25570c4",
+        "uuid": "440f9c54-311d-4622-889a-bd45e83ba014"
+      }
+    },
+    {
+      "relationship": {
+        "id":   70,
+        "type": "Realization", "type_id": 211,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 1654843566,
+        "from_name": "Limited Relationship",
+        "from": "7bb6fe80-413e-45ca-91af-07a2e7ea7a86",
+        "to_name": "dashed line Channel",
+        "to":   "e75e83c2-cf37-4400-a864-b0f7b01248db",
+        "uuid": "86f5df11-ac24-469b-8605-8035b361f7fc"
+      }
+    },
+    {
+      "relationship": {
+        "id":   71,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -1040710123,
+        "from_name": "KerML Core Layer",
+        "from": "81b2bd99-336f-4359-983a-14fbd6d9d4d1",
+        "to_name": "universe delta (all things)",
+        "to":   "95e7ecf9-dbe4-4ee2-aea0-c95f53579cbd",
+        "uuid": "57ab6cf9-7741-444c-8295-89d2d2109210"
+      }
+    },
+    {
+      "relationship": {
+        "id":   72,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -853743125,
+        "from_name": "KerML Core Layer",
+        "from": "81b2bd99-336f-4359-983a-14fbd6d9d4d1",
+        "to_name": "marking set P (ordered)",
+        "to":   "8a35d11e-9061-4e4c-9019-a503a8a80d5b",
+        "uuid": "1e2465c5-f0d0-4cae-a7eb-af45fa988588"
+      }
+    },
+    {
+      "relationship": {
+        "id":   73,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -853743125,
+        "from_name": "KerML Core Layer",
+        "from": "81b2bd99-336f-4359-983a-14fbd6d9d4d1",
+        "to_name": "set S of sequences",
+        "to":   "6f6972df-359c-41e6-8270-2648a2909fde",
+        "uuid": "8aad0105-8ace-4d20-b318-7fa141d4fddb"
+      }
+    },
+    {
+      "relationship": {
+        "id":   74,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -384237821,
+        "from_name": "KerML Core Layer",
+        "from": "81b2bd99-336f-4359-983a-14fbd6d9d4d1",
+        "to_name": "interpretation I",
+        "to":   "c3f6fc0e-ee90-4ad6-a727-1b34e8e07460",
+        "uuid": "3ce820a3-16bb-4d78-ad24-fc7578fac530"
+      }
+    },
+    {
+      "relationship": {
+        "id":   75,
+        "type": "Association", "type_id": 200,
+        "name": "all classifiers and features",
+        "description": [
+                ""
+        ],
+        "order": 32768,
+        "from_name": "interpretation I",
+        "from": "c3f6fc0e-ee90-4ad6-a727-1b34e8e07460",
+        "to_name": "universe delta (all things)",
+        "to":   "95e7ecf9-dbe4-4ee2-aea0-c95f53579cbd",
+        "uuid": "3dc121b5-cb89-46fd-b367-8ab70d6d6b0f"
+      }
+    },
+    {
+      "relationship": {
+        "id":   76,
+        "type": "Association", "type_id": 200,
+        "name": "a subset of S for each name",
+        "description": [
+                ""
+        ],
+        "order": 65536,
+        "from_name": "interpretation I",
+        "from": "c3f6fc0e-ee90-4ad6-a727-1b34e8e07460",
+        "to_name": "set S of sequences",
+        "to":   "6f6972df-359c-41e6-8270-2648a2909fde",
+        "uuid": "e97e637b-8b10-422e-9a6b-39ae1c30b4c7"
+      }
+    },
+    {
+      "relationship": {
+        "id":   77,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -686490069,
+        "from_name": "KerML Kernel Layer",
+        "from": "aa90634b-1889-409b-b08b-480ce840eb4f",
+        "to_name": "Usage",
+        "to":   "de0005b3-7ab4-410a-a308-168d7c78207b",
+        "uuid": "3b43a67b-e58a-4c67-aff1-139143832a5f"
+      }
+    },
+    {
+      "relationship": {
+        "id":   78,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": -419458454,
+        "from_name": "KerML Kernel Layer",
+        "from": "aa90634b-1889-409b-b08b-480ce840eb4f",
+        "to_name": "Definition",
+        "to":   "d38706b7-02c9-4dc2-892f-70eb3f2ca348",
+        "uuid": "b81d1f12-ef08-4c37-9740-a86ce45cbb78"
+      }
+    },
+    {
+      "relationship": {
+        "id":   79,
+        "type": "Association", "type_id": 200,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 32768,
+        "from_name": "Usage",
+        "from": "de0005b3-7ab4-410a-a308-168d7c78207b",
+        "to_name": "Definition",
+        "to":   "d38706b7-02c9-4dc2-892f-70eb3f2ca348",
+        "uuid": "fd3ebaa0-6f51-458c-acc0-1bdabf9844c7"
+      }
+    }
+  ]
+}

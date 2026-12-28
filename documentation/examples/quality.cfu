@@ -8,7 +8,7 @@
     "model_id_prefix": "Q-",
     "model_uuid": "223523e8-f2b8-4a78-b13d-b2a0e4100c22",
     "generator_name": "crystal-facet-uml",
-    "generator_version": "1.73.0-pre2"
+    "generator_version": "1.73.0"
   }
   ,
   "views":
@@ -11066,7 +11066,10 @@
         "name": "Define Filtering, Sorting, Pageing into API",
         "description": [
                 "If a client of an API has to request more data than needed or gets this in a ",
-                "wrong order, the communication may get inefficient."
+                "wrong order, the communication may get inefficient.\n",
+                "\n",
+                "Considerations are read-access rights, consistency within result-set, ",
+                "concurrent modifications while reading pages of result-set."
         ],
         "x_order": 1186635430,
         "y_order": 619331017,

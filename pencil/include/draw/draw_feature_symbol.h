@@ -95,6 +95,9 @@ void draw_feature_symbol_draw_timeline ( draw_feature_symbol_t *this_,
 /*!
  *  \brief draws a rectangular lifeline
  *
+ *  A a rectangular lifeline is a speciality of crystal-facet-uml.
+ *  This lieline is visible only on mouse-over events: a dashed line is drawn around classifiers.
+ *
  *  The lifeline may be used in interaction overview diagrams or in communication diagrams.
  *
  *  \param this_ pointer to own object attributes
@@ -109,6 +112,95 @@ void draw_feature_symbol_draw_life_rectangle ( const draw_feature_symbol_t *this
                                                const pencil_size_t *pencil_size,
                                                cairo_t *cr
                                              );
+
+/*!
+ *  \brief calculates the bounding dimensions for the port/pin icon
+ *
+ *  \param this_ pointer to own object attributes
+ *  \param pencil_size set of sizes and colors for drawing lines and text
+ *  \return dimensions of the icon
+ */
+static inline geometry_dimensions_t draw_feature_symbol_get_port_pin_dimensions ( const draw_feature_symbol_t *this_,
+                                                                                  const pencil_size_t *pencil_size
+                                                                                );
+
+/*!
+ *  \brief draws the port/pin icon into the bounds rect
+ *
+ *  \param this_ pointer to own object attributes
+ *  \param bounds bounding rectangle of the icon
+ *  \param arrow arrow drirection of the icon, GEOMETRY_DIRECTION_CENTER if no arrow
+ *  \param color color to draw text
+ *  \param pencil_size set of sizes and colors for drawing lines and text
+ *  \param cr a cairo drawing context
+ */
+void draw_feature_symbol_draw_port_pin ( const draw_feature_symbol_t *this_,
+                                         geometry_rectangle_t bounds,
+                                         geometry_direction_t arrow,
+                                         const GdkRGBA *color,
+                                         const pencil_size_t *pencil_size,
+                                         cairo_t *cr
+                                       );
+
+/*!
+ *  \brief calculates the bounding dimensions for the entry_exit icon
+ *
+ *  \param this_ pointer to own object attributes
+ *  \param pencil_size set of sizes and colors for drawing lines and text
+ *  \return dimensions of the icon
+ */
+static inline geometry_dimensions_t draw_feature_symbol_get_entry_exit_dimensions ( const draw_feature_symbol_t *this_,
+                                                                                    const pencil_size_t *pencil_size
+                                                                                  );
+
+/*!
+ *  \brief draws the entry_exit icon into the bounds rect
+ *
+ *  \param this_ pointer to own object attributes
+ *  \param bounds bounding rectangle of the icon
+ *  \param exit true if the icon type is exit, false for entry
+ *  \param color color to draw text
+ *  \param pencil_size set of sizes and colors for drawing lines and text
+ *  \param cr a cairo drawing context
+ */
+void draw_feature_symbol_draw_entry_exit ( const draw_feature_symbol_t *this_,
+                                           geometry_rectangle_t bounds,
+                                           bool exit,
+                                           const GdkRGBA *color,
+                                           const pencil_size_t *pencil_size,
+                                           cairo_t *cr
+                                         );
+
+/*!
+ *  \brief calculates the bounding dimensions for the interface icon
+ *
+ *  \param this_ pointer to own object attributes
+ *  \param pencil_size set of sizes and colors for drawing lines and text
+ *  \return dimensions of the icon
+ */
+static inline geometry_dimensions_t draw_feature_symbol_get_interface_dimensions ( const draw_feature_symbol_t *this_,
+                                                                                   const pencil_size_t *pencil_size
+                                                                                 );
+
+/*!
+ *  \brief draws the interface icon into the bounds rect
+ *
+ *  \param this_ pointer to own object attributes
+ *  \param bounds bounding rectangle of the icon
+ *  \param open_side drirection of the icon, GEOMETRY_DIRECTION_CENTER if no open side
+ *  \param color color to draw text
+ *  \param pencil_size set of sizes and colors for drawing lines and text
+ *  \param cr a cairo drawing context
+ */
+void draw_feature_symbol_draw_interface ( const draw_feature_symbol_t *this_,
+                                          geometry_rectangle_t bounds,
+                                          geometry_direction_t open_side,
+                                          const GdkRGBA *color,
+                                          const pencil_size_t *pencil_size,
+                                          cairo_t *cr
+                                        );
+
+#include "draw_feature_symbol.inl"
 
 #endif  /* DRAW_FEATURE_SYMBOL_H */
 

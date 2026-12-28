@@ -6,7 +6,7 @@
     "major_version": 2,
     "minor_version": 0,
     "generator_name": "crystal-facet-uml",
-    "generator_version": "1.72.0"
+    "generator_version": "1.73.0"
   }
   ,
   "views":
@@ -9561,8 +9561,8 @@
                 "This alternative is most future-proof \n",
                 "in case the database becomes large."
         ],
-        "x_order": -1080925887,
-        "y_order": -1692287097,
+        "x_order": -787487894,
+        "y_order": 160011681,
         "order": 0,
         "uuid": "c0e87c40-fefe-4878-aeb8-709cd52edacc",
         "features":
@@ -15139,7 +15139,7 @@
                 "- Data exchange with external scripts"
         ],
         "x_order": -2026887226,
-        "y_order": -1319970411,
+        "y_order": -1692287097,
         "order": -1432896102,
         "uuid": "cecc002c-4646-4010-ba10-fff38ad176ce",
         "features":

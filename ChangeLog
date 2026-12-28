@@ -1,3 +1,10 @@
+crystal-facet-uml (1.73.1) UNRELEASED; urgency=medium
+
+  [ Andreas Warnke ]
+  * .
+
+ -- Andreas Warnke <cfu@andreaswarnke.de>  Fri, 24 Dec 2027 11:00:00 +0100
+
 crystal-facet-uml (1.73.0) UNRELEASED; urgency=medium
 
   [ Andreas Warnke ]
