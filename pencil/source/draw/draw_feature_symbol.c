@@ -34,7 +34,6 @@ void draw_feature_symbol_destroy( draw_feature_symbol_t *this_ )
     U8_TRACE_END();
 }
 
-
 void draw_feature_symbol_draw_execution_spec( draw_feature_symbol_t *this_,
                                               const geometry_rectangle_t *bounds,
                                               double to_y,
@@ -218,33 +217,48 @@ void draw_feature_symbol_draw_life_rectangle( const draw_feature_symbol_t *this_
 }
 
 void draw_feature_symbol_draw_port_pin( const draw_feature_symbol_t *this_,
-                                        geometry_rectangle_t bounds,
+                                        geometry_rectangle_t *bounds,
                                         geometry_direction_t arrow,
                                         const GdkRGBA *color,
                                         const pencil_size_t *pencil_size,
                                         cairo_t *cr )
 {
+    U8_TRACE_BEGIN();
+    assert( bounds != NULL );
+    assert( color != NULL );
     assert( pencil_size != NULL );
+    assert( cr != NULL );
+    U8_TRACE_END();
 }
 
 void draw_feature_symbol_draw_entry_exit( const draw_feature_symbol_t *this_,
-                                          geometry_rectangle_t bounds,
+                                          geometry_rectangle_t *bounds,
                                           bool exit,
                                           const GdkRGBA *color,
                                           const pencil_size_t *pencil_size,
                                           cairo_t *cr )
 {
+    U8_TRACE_BEGIN();
+    assert( bounds != NULL );
+    assert( color != NULL );
     assert( pencil_size != NULL );
+    assert( cr != NULL );
+    U8_TRACE_END();
 }
 
 void draw_feature_symbol_draw_interface( const draw_feature_symbol_t *this_,
-                                         geometry_rectangle_t bounds,
+                                         geometry_rectangle_t *bounds,
                                          geometry_direction_t open_side,
                                          const GdkRGBA *color,
                                          const pencil_size_t *pencil_size,
                                          cairo_t *cr )
 {
+    U8_TRACE_BEGIN();
+    assert( bounds != NULL );
+    assert( color != NULL );
     assert( pencil_size != NULL );
+    assert( cr != NULL );
+    U8_TRACE_END();
 }
 
 

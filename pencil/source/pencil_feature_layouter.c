@@ -24,6 +24,7 @@ void pencil_feature_layouter_init( pencil_feature_layouter_t *this_,
     data_guidelines_init( &((*this_).guidelines) );
     (*this_).label_dimensions_initialized = false;
     draw_feature_label_init( &((*this_).draw_feature_label) );
+    draw_feature_symbol_init( &((*this_).draw_feature_symbol) );
 
     U8_TRACE_END();
 }
@@ -41,6 +42,7 @@ void pencil_feature_layouter_destroy( pencil_feature_layouter_t *this_ )
 {
     U8_TRACE_BEGIN();
 
+    draw_feature_symbol_destroy( &((*this_).draw_feature_symbol) );
     draw_feature_label_destroy( &((*this_).draw_feature_label) );
     data_guidelines_destroy( &((*this_).guidelines) );
     (*this_).label_dimensions_initialized = false;
@@ -369,8 +371,10 @@ void pencil_feature_layouter_private_layout_port_pin ( pencil_feature_layouter_t
     const double gap
         = pencil_size_get_standard_object_border( (*this_).pencil_size );
 
-    const double port_icon_size
-        = pencil_size_get_standard_font_size( (*this_).pencil_size );
+    const geometry_dimensions_t port_icon_dim
+        = draw_feature_symbol_get_port_pin_dimensions( &((*this_).draw_feature_symbol), (*this_).pencil_size );
+    const double port_icon_width = geometry_dimensions_get_width( &port_icon_dim );
+    const double port_icon_height = geometry_dimensions_get_height( &port_icon_dim );
 
     /* determine the coordinates of the box-line */
     geometry_rectangle_t classifier_box;
@@ -388,7 +392,11 @@ void pencil_feature_layouter_private_layout_port_pin ( pencil_feature_layouter_t
     const bool is_state_entry_exit
         = (( feat_type == DATA_FEATURE_TYPE_ENTRY )||( feat_type == DATA_FEATURE_TYPE_EXIT ));
     const double outwards_distance
-        = is_sysml_constraint_block ? 0.0 : (is_behavioral&&(!is_state_entry_exit)) ? port_icon_size : (0.5*port_icon_size);
+        = is_sysml_constraint_block
+        ? 0.0
+        : (is_behavioral&&(!is_state_entry_exit))
+        ? port_icon_width /* or port_icon_height */
+        : (0.5*port_icon_width); /* or port_icon_height */
     double port_icon_left;
     double port_icon_top;
     const double show_arrow_in = ( feat_type == DATA_FEATURE_TYPE_IN_PORT_PIN );
@@ -401,15 +409,15 @@ void pencil_feature_layouter_private_layout_port_pin ( pencil_feature_layouter_t
         {
             const double y_pos_rel
                 = (list_order - INT32_MIN_HALF) / ((double)(INT32_MIN_HALF));
-            port_icon_left = geometry_rectangle_get_right( &classifier_box ) - port_icon_size + outwards_distance;
-            port_icon_top = geometry_rectangle_get_top( &classifier_box ) + y_pos_rel * ( geometry_rectangle_get_height( &classifier_box ) - port_icon_size );
+            port_icon_left = geometry_rectangle_get_right( &classifier_box ) - port_icon_width + outwards_distance;
+            port_icon_top = geometry_rectangle_get_top( &classifier_box ) + y_pos_rel * ( geometry_rectangle_get_height( &classifier_box ) - port_icon_height );
             arrow_dir = show_arrow_in ? GEOMETRY_DIRECTION_LEFT : show_arrow_out ? GEOMETRY_DIRECTION_RIGHT : GEOMETRY_DIRECTION_CENTER;
         }
         else  /* SHOW ON TOP BORDER */
         {
             const double x_pos_rel
                 = (list_order) / ((double)(INT32_MIN_HALF));
-            port_icon_left = geometry_rectangle_get_left( &classifier_box ) + x_pos_rel * ( geometry_rectangle_get_width( &classifier_box ) - port_icon_size );
+            port_icon_left = geometry_rectangle_get_left( &classifier_box ) + x_pos_rel * ( geometry_rectangle_get_width( &classifier_box ) - port_icon_width );
             port_icon_top = geometry_rectangle_get_top( &classifier_box ) - outwards_distance;
             arrow_dir = show_arrow_in ? GEOMETRY_DIRECTION_DOWN : show_arrow_out ? GEOMETRY_DIRECTION_UP : GEOMETRY_DIRECTION_CENTER;
         }
@@ -422,15 +430,15 @@ void pencil_feature_layouter_private_layout_port_pin ( pencil_feature_layouter_t
             const double y_pos_rel
                 = (list_order) / ((double)(INT32_MAX_HALF));
             port_icon_left = geometry_rectangle_get_left( &classifier_box ) - outwards_distance;
-            port_icon_top = geometry_rectangle_get_top( &classifier_box ) + y_pos_rel * ( geometry_rectangle_get_height( &classifier_box ) - port_icon_size );
+            port_icon_top = geometry_rectangle_get_top( &classifier_box ) + y_pos_rel * ( geometry_rectangle_get_height( &classifier_box ) - port_icon_height );
             arrow_dir = show_arrow_in ? GEOMETRY_DIRECTION_RIGHT : show_arrow_out ? GEOMETRY_DIRECTION_LEFT : GEOMETRY_DIRECTION_CENTER;
         }
         else  /* SHOW ON BOTTOM BORDER */
         {
             const double x_pos_rel
                 = (list_order - INT32_MAX_HALF) / ((double)(INT32_MAX_HALF));
-            port_icon_left = geometry_rectangle_get_left( &classifier_box ) + x_pos_rel * ( geometry_rectangle_get_width( &classifier_box ) - port_icon_size );
-            port_icon_top = geometry_rectangle_get_bottom( &classifier_box ) - port_icon_size + outwards_distance;
+            port_icon_left = geometry_rectangle_get_left( &classifier_box ) + x_pos_rel * ( geometry_rectangle_get_width( &classifier_box ) - port_icon_width );
+            port_icon_top = geometry_rectangle_get_bottom( &classifier_box ) - port_icon_height + outwards_distance;
             arrow_dir = show_arrow_in ? GEOMETRY_DIRECTION_UP : show_arrow_out ? GEOMETRY_DIRECTION_DOWN : GEOMETRY_DIRECTION_CENTER;
         }
     }
@@ -440,8 +448,8 @@ void pencil_feature_layouter_private_layout_port_pin ( pencil_feature_layouter_t
     geometry_rectangle_init ( &f_bounds,
                               port_icon_left,
                               port_icon_top,
-                              port_icon_size,
-                              port_icon_size
+                              port_icon_width,
+                              port_icon_height
                             );
     layout_feature_set_symbol_box ( out_feature_layout, &f_bounds );
     layout_feature_set_label_box ( out_feature_layout, &f_bounds );
@@ -463,8 +471,12 @@ void pencil_feature_layouter_private_layout_interface ( pencil_feature_layouter_
     assert ( NULL != out_feature_layout );
 
     /* get preferred object size + distance */
+    const geometry_dimensions_t interface_icon_dim
+        = draw_feature_symbol_get_interface_dimensions( &((*this_).draw_feature_symbol), (*this_).pencil_size );
+    const double interface_icon_width = geometry_dimensions_get_width( &interface_icon_dim );
+    const double interface_icon_height = geometry_dimensions_get_height( &interface_icon_dim );
+
     const double gap = pencil_size_get_standard_object_border( (*this_).pencil_size );
-    const double interface_icon_size = pencil_size_get_standard_font_size( (*this_).pencil_size );
     const double interface_distance
         = 2.001 * pencil_size_get_preferred_object_distance( (*this_).pencil_size ) + gap;  /* min dist formula as in relationship layouter */
 
@@ -481,9 +493,9 @@ void pencil_feature_layouter_private_layout_interface ( pencil_feature_layouter_
             geometry_rectangle_t f_bounds;
             geometry_rectangle_init ( &f_bounds,
                                       geometry_rectangle_get_right( classifier_symbol_box ) + interface_distance,
-                                      geometry_rectangle_get_top( classifier_symbol_box ) + y_pos_rel * ( geometry_rectangle_get_height( classifier_symbol_box ) - interface_icon_size ),
-                                      interface_icon_size,
-                                      interface_icon_size
+                                      geometry_rectangle_get_top( classifier_symbol_box ) + y_pos_rel * ( geometry_rectangle_get_height( classifier_symbol_box ) - interface_icon_height ),
+                                      interface_icon_width,
+                                      interface_icon_height
                                     );
             layout_feature_set_symbol_box ( out_feature_layout, &f_bounds );
             layout_feature_set_label_box ( out_feature_layout, &f_bounds );
@@ -495,10 +507,10 @@ void pencil_feature_layouter_private_layout_interface ( pencil_feature_layouter_
                 = (list_order) / ((double)(INT32_MIN_HALF));
             geometry_rectangle_t f_bounds;
             geometry_rectangle_init ( &f_bounds,
-                                      geometry_rectangle_get_left( classifier_symbol_box ) + x_pos_rel * ( geometry_rectangle_get_width( classifier_symbol_box ) - interface_icon_size ),
-                                      geometry_rectangle_get_top( classifier_symbol_box ) - interface_distance - interface_icon_size,
-                                      interface_icon_size,
-                                      interface_icon_size
+                                      geometry_rectangle_get_left( classifier_symbol_box ) + x_pos_rel * ( geometry_rectangle_get_width( classifier_symbol_box ) - interface_icon_width ),
+                                      geometry_rectangle_get_top( classifier_symbol_box ) - interface_distance - interface_icon_height,
+                                      interface_icon_width,
+                                      interface_icon_height
                                     );
             layout_feature_set_symbol_box ( out_feature_layout, &f_bounds );
             layout_feature_set_label_box ( out_feature_layout, &f_bounds );
@@ -514,10 +526,10 @@ void pencil_feature_layouter_private_layout_interface ( pencil_feature_layouter_
                 = (list_order) / ((double)(INT32_MAX_HALF));
             geometry_rectangle_t f_bounds;
             geometry_rectangle_init ( &f_bounds,
-                                      geometry_rectangle_get_left( classifier_symbol_box ) - interface_distance - interface_icon_size,
-                                      geometry_rectangle_get_top( classifier_symbol_box ) + y_pos_rel * ( geometry_rectangle_get_height( classifier_symbol_box ) - interface_icon_size ),
-                                      interface_icon_size,
-                                      interface_icon_size
+                                      geometry_rectangle_get_left( classifier_symbol_box ) - interface_distance - interface_icon_width,
+                                      geometry_rectangle_get_top( classifier_symbol_box ) + y_pos_rel * ( geometry_rectangle_get_height( classifier_symbol_box ) - interface_icon_height ),
+                                      interface_icon_width,
+                                      interface_icon_height
                                     );
             layout_feature_set_symbol_box ( out_feature_layout, &f_bounds );
             layout_feature_set_label_box ( out_feature_layout, &f_bounds );
@@ -529,10 +541,10 @@ void pencil_feature_layouter_private_layout_interface ( pencil_feature_layouter_
                 = (list_order - INT32_MAX_HALF) / ((double)(INT32_MAX_HALF));
             geometry_rectangle_t f_bounds;
             geometry_rectangle_init ( &f_bounds,
-                                      geometry_rectangle_get_left( classifier_symbol_box ) + x_pos_rel * ( geometry_rectangle_get_width( classifier_symbol_box ) - interface_icon_size ),
+                                      geometry_rectangle_get_left( classifier_symbol_box ) + x_pos_rel * ( geometry_rectangle_get_width( classifier_symbol_box ) - interface_icon_width ),
                                       geometry_rectangle_get_bottom( classifier_symbol_box ) + interface_distance,
-                                      interface_icon_size,
-                                      interface_icon_size
+                                      interface_icon_width,
+                                      interface_icon_height
                                     );
             layout_feature_set_symbol_box ( out_feature_layout, &f_bounds );
             layout_feature_set_label_box ( out_feature_layout, &f_bounds );
@@ -679,7 +691,7 @@ void pencil_feature_layouter_private_get_minimum_bounds( pencil_feature_layouter
                                                      pencil_size,
                                                      font_layout,
                                                      out_feature_bounds
-    );
+                                                   );
 
     U8_TRACE_END();
 }

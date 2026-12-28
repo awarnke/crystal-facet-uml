@@ -11,6 +11,7 @@
 
 #include "pencil_size.h"
 #include "draw/draw_feature_label.h"
+#include "draw/draw_feature_symbol.h"
 #include "layout/layout_visible_set.h"
 #include "geometry/geometry_rectangle.h"
 #include "geometry/geometry_dimensions.h"
@@ -40,6 +41,7 @@ struct pencil_feature_layouter_struct {
     bool label_dimensions_initialized;  /*!< true if the widths and heights of labels in layout_data are already initialized */
 
     draw_feature_label_t draw_feature_label;  /*!< collection of draw label functions to ask for display dimensions */
+    draw_feature_symbol_t draw_feature_symbol;  /*!< collection of draw symbol functions */
 };
 
 typedef struct pencil_feature_layouter_struct pencil_feature_layouter_t;
