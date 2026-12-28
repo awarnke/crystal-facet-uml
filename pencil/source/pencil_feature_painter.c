@@ -80,36 +80,40 @@ void pencil_feature_painter_draw( pencil_feature_painter_t *this_,
             case DATA_FEATURE_TYPE_IN_PORT_PIN:  /* or */
             case DATA_FEATURE_TYPE_OUT_PORT_PIN:
             {
-                pencil_feature_painter_private_draw_port_pin_icon( this_,
-                                                                   layouted_feature,
-                                                                   &foreground_color,
-                                                                   pencil_size,
-                                                                   cr
-                                                                 );
+                draw_feature_symbol_draw_port_pin( &((*this_).draw_feature_symbol),
+                                                   layout_feature_get_symbol_box_const( layouted_feature ),
+                                                   layout_feature_get_icon_direction( layouted_feature ),
+                                                   &foreground_color,
+                                                   pencil_size,
+                                                   cr
+                                                 );
             }
             break;
 
             case DATA_FEATURE_TYPE_ENTRY:  /* or */
             case DATA_FEATURE_TYPE_EXIT:
             {
-                pencil_feature_painter_private_draw_entry_exit_icon( this_,
-                                                                     layouted_feature,
-                                                                     &foreground_color,
-                                                                     pencil_size,
-                                                                     cr
-                                                                   );
+                const data_feature_t *the_feature = layout_feature_get_data_const( layouted_feature );
+                draw_feature_symbol_draw_entry_exit( &((*this_).draw_feature_symbol),
+                                                     layout_feature_get_symbol_box_const( layouted_feature ),
+                                                     ( data_feature_get_main_type( the_feature ) == DATA_FEATURE_TYPE_EXIT ),
+                                                     &foreground_color,
+                                                     pencil_size,
+                                                     cr
+                                                   );
             }
             break;
 
             case DATA_FEATURE_TYPE_PROVIDED_INTERFACE:  /* or */
             case DATA_FEATURE_TYPE_REQUIRED_INTERFACE:
             {
-                pencil_feature_painter_private_draw_interface_icon( this_,
-                                                                    layouted_feature,
-                                                                    &foreground_color,
-                                                                    pencil_size,
-                                                                    cr
-                                                                  );
+                draw_feature_symbol_draw_interface( &((*this_).draw_feature_symbol),
+                                                    layout_feature_get_symbol_box_const( layouted_feature ),
+                                                    layout_feature_get_icon_direction( layouted_feature ),
+                                                    &foreground_color,
+                                                    pencil_size,
+                                                    cr
+                                                  );
             }
             break;
 
@@ -313,84 +317,6 @@ void pencil_feature_painter_private_draw_lifeline_icon ( pencil_feature_painter_
                                                  cr
                                                );
     }
-
-    U8_TRACE_END();
-}
-
-void pencil_feature_painter_private_draw_port_pin_icon ( pencil_feature_painter_t *this_,
-                                                         const layout_feature_t *layouted_feature,
-                                                         const GdkRGBA *foreground_color,
-                                                         const pencil_size_t *pencil_size,
-                                                         cairo_t *cr )
-{
-    U8_TRACE_BEGIN();
-    assert( NULL != foreground_color );
-    assert( NULL != layouted_feature );
-    assert( NULL != pencil_size );
-    assert( NULL != cr );
-
-    const geometry_rectangle_t *const symbol_box_bounds = layout_feature_get_symbol_box_const( layouted_feature );
-
-    draw_feature_symbol_draw_port_pin( &((*this_).draw_feature_symbol),
-                                       symbol_box_bounds,
-                                       layout_feature_get_icon_direction( layouted_feature ),
-                                       foreground_color,
-                                       pencil_size,
-                                       cr
-                                     );
-
-
-    U8_TRACE_END();
-}
-
-void pencil_feature_painter_private_draw_entry_exit_icon ( pencil_feature_painter_t *this_,
-                                                           const layout_feature_t *layouted_feature,
-                                                           const GdkRGBA *foreground_color,
-                                                           const pencil_size_t *pencil_size,
-                                                           cairo_t *cr )
-{
-    U8_TRACE_BEGIN();
-    assert( NULL != layouted_feature );
-    assert( NULL != foreground_color );
-    assert( NULL != pencil_size );
-    assert( NULL != cr );
-
-    const data_feature_t *the_feature = layout_feature_get_data_const( layouted_feature );
-    const geometry_rectangle_t *const symbol_box_bounds = layout_feature_get_symbol_box_const( layouted_feature );
-
-    draw_feature_symbol_draw_entry_exit( &((*this_).draw_feature_symbol),
-                                         symbol_box_bounds,
-                                         ( data_feature_get_main_type( the_feature ) == DATA_FEATURE_TYPE_EXIT ),
-                                         foreground_color,
-                                         pencil_size,
-                                         cr
-                                       );
-
-    U8_TRACE_END();
-}
-
-void pencil_feature_painter_private_draw_interface_icon ( pencil_feature_painter_t *this_,
-                                                          const layout_feature_t *layouted_feature,
-                                                          const GdkRGBA *foreground_color,
-                                                          const pencil_size_t *pencil_size,
-                                                          cairo_t *cr )
-{
-    U8_TRACE_BEGIN();
-    assert( NULL != layouted_feature );
-    assert( NULL != foreground_color );
-    assert( NULL != pencil_size );
-    assert( NULL != cr );
-
-    const geometry_rectangle_t *const symbol_box_bounds = layout_feature_get_symbol_box_const( layouted_feature );
-
-    draw_feature_symbol_draw_interface( &((*this_).draw_feature_symbol),
-                                        symbol_box_bounds,
-                                        layout_feature_get_icon_direction( layouted_feature ),
-                                        foreground_color,
-                                        pencil_size,
-                                        cr
-                                      );
-
 
     U8_TRACE_END();
 }

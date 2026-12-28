@@ -240,15 +240,6 @@ void draw_feature_symbol_draw_port_pin( const draw_feature_symbol_t *this_,
 
     cairo_rectangle ( cr, left, top, width, height );
 
-    /* Note: It is possible to read out the current color and set it again */
-    /* but the interface for that looks like this might result in 1 additional memory allocation */
-    /* which shall be avoided */
-    /* cairo_pattern_t *const defined_color = cairo_get_source( cr ); */
-    /* cairo_pattern_reference( defined_color );                      */
-    /* ...                                                            */
-    /* cairo_set_source( cr, defined_color );                         */
-    /* cairo_pattern_destroy( defined_color );                        */
-
     const GdkRGBA bg_color
     = ( PENCIL_COLOR_SCHEME_DARK == pencil_size_get_color_mode( pencil_size ) )
     ? (GdkRGBA){ .red=0.25, .green=0.25, .blue=0.25, .alpha=1.0 }

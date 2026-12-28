@@ -98,54 +98,6 @@ void pencil_feature_painter_private_draw_lifeline_icon ( pencil_feature_painter_
                                                          cairo_t *cr
                                                        );
 
-/*!
- *  \brief draws the icon of the pin/port feature
- *
- *  \param this_ pointer to own object attributes
- *  \param layouted_feature pointer to the layout-information and data to be drawn
- *  \param foreground_color color to restore after having drawn the white background
- *  \param pencil_size set of sizes and colors for drawing lines and text
- *  \param cr a cairo drawing context
- */
-void pencil_feature_painter_private_draw_port_pin_icon ( pencil_feature_painter_t *this_,
-                                                         const layout_feature_t *layouted_feature,
-                                                         const GdkRGBA *foreground_color,
-                                                         const pencil_size_t *pencil_size,
-                                                         cairo_t *cr
-                                                       );
-
-/*!
- *  \brief draws the icon of the entry/exit feature
- *
- *  \param this_ pointer to own object attributes
- *  \param layouted_feature pointer to the layout-information and data to be drawn
- *  \param foreground_color color to restore after having drawn the white background
- *  \param pencil_size set of sizes and colors for drawing lines and text
- *  \param cr a cairo drawing context
- */
-void pencil_feature_painter_private_draw_entry_exit_icon ( pencil_feature_painter_t *this_,
-                                                           const layout_feature_t *layouted_feature,
-                                                           const GdkRGBA *foreground_color,
-                                                           const pencil_size_t *pencil_size,
-                                                           cairo_t *cr
-                                                         );
-
-/*!
- *  \brief draws the icon of the interface feature
- *
- *  \param this_ pointer to own object attributes
- *  \param layouted_feature pointer to the layout-information and data to be drawn
- *  \param foreground_color color to restore after having drawn the white background
- *  \param pencil_size set of sizes and colors for drawing lines and text
- *  \param cr a cairo drawing context
- */
-void pencil_feature_painter_private_draw_interface_icon ( pencil_feature_painter_t *this_,
-                                                          const layout_feature_t *layouted_feature,
-                                                          const GdkRGBA *foreground_color,
-                                                          const pencil_size_t *pencil_size,
-                                                          cairo_t *cr
-                                                        );
-
 #endif  /* PENCIL_FEATURE_PAINTER_H */
 
 
