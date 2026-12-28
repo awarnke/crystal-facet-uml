@@ -8,6 +8,10 @@
 #include <assert.h>
 #include <math.h>
 
+/*! where to place the control points of a bezier curve to get a good approximation for a 90 degree curve */
+const static double BEZIER_CTRL_POINT_FOR_90_DEGREE_CIRCLE = 0.552284749831;
+const static double SINE_OF_45_DEGREE = 0.707106781187;
+
 void draw_feature_symbol_init( draw_feature_symbol_t *this_ )
 {
     U8_TRACE_BEGIN();
@@ -217,7 +221,7 @@ void draw_feature_symbol_draw_life_rectangle( const draw_feature_symbol_t *this_
 }
 
 void draw_feature_symbol_draw_port_pin( const draw_feature_symbol_t *this_,
-                                        geometry_rectangle_t *bounds,
+                                        const geometry_rectangle_t *bounds,
                                         geometry_direction_t arrow,
                                         const GdkRGBA *color,
                                         const pencil_size_t *pencil_size,
@@ -228,11 +232,111 @@ void draw_feature_symbol_draw_port_pin( const draw_feature_symbol_t *this_,
     assert( color != NULL );
     assert( pencil_size != NULL );
     assert( cr != NULL );
+
+    const double left = geometry_rectangle_get_left ( bounds );
+    const double top = geometry_rectangle_get_top ( bounds );
+    const double width = geometry_rectangle_get_width ( bounds );
+    const double height = geometry_rectangle_get_height ( bounds );
+
+    cairo_rectangle ( cr, left, top, width, height );
+
+    /* Note: It is possible to read out the current color and set it again */
+    /* but the interface for that looks like this might result in 1 additional memory allocation */
+    /* which shall be avoided */
+    /* cairo_pattern_t *const defined_color = cairo_get_source( cr ); */
+    /* cairo_pattern_reference( defined_color );                      */
+    /* ...                                                            */
+    /* cairo_set_source( cr, defined_color );                         */
+    /* cairo_pattern_destroy( defined_color );                        */
+
+    const GdkRGBA bg_color
+    = ( PENCIL_COLOR_SCHEME_DARK == pencil_size_get_color_mode( pencil_size ) )
+    ? (GdkRGBA){ .red=0.25, .green=0.25, .blue=0.25, .alpha=1.0 }
+    : (GdkRGBA){ .red=1.0, .green=1.0, .blue=1.0, .alpha=1.0 };
+    cairo_set_source_rgba( cr, bg_color.red, bg_color.green, bg_color.blue, bg_color.alpha );  /* background */
+    cairo_fill_preserve (cr);  /* preserve allows to use the path again below: */
+    cairo_set_source_rgba( cr, color->red, color->green, color->blue, color->alpha );
+    cairo_stroke (cr);
+
+    /* draw the arrow */
+    const double center_x = geometry_rectangle_get_center_x ( bounds );
+    const double center_y = geometry_rectangle_get_center_y ( bounds );
+    const double h_arrow_left = left + 0.25*width;
+    const double h_arrow_right = left + 0.75*width;
+    const double h_arrow_top = top + 0.25*height;
+    const double h_arrow_bottom = top + 0.75*height;
+    const double v_arrow_left = left + 0.25*width;
+    const double v_arrow_right = left + 0.75*width;
+    const double v_arrow_top = top + 0.25*height;
+    const double v_arrow_bottom = top + 0.75*height;
+    switch ( arrow )
+    {
+        case GEOMETRY_DIRECTION_LEFT:
+        {
+            cairo_move_to ( cr, h_arrow_left, center_y );
+            cairo_line_to ( cr, h_arrow_right, center_y );
+            cairo_move_to ( cr, h_arrow_right, h_arrow_top );
+            cairo_line_to ( cr, h_arrow_left, center_y );
+            cairo_line_to ( cr, h_arrow_right, h_arrow_bottom );
+
+            cairo_stroke (cr);
+        }
+        break;
+
+        case GEOMETRY_DIRECTION_UP:
+        {
+            cairo_move_to ( cr, center_x, v_arrow_top );
+            cairo_line_to ( cr, center_x, v_arrow_bottom );
+            cairo_move_to ( cr, v_arrow_left, v_arrow_bottom );
+            cairo_line_to ( cr, center_x, v_arrow_top );
+            cairo_line_to ( cr, v_arrow_right, v_arrow_bottom );
+
+            cairo_stroke (cr);
+        }
+        break;
+
+        case GEOMETRY_DIRECTION_RIGHT:
+        {
+            cairo_move_to ( cr, h_arrow_right, center_y );
+            cairo_line_to ( cr, h_arrow_left, center_y );
+            cairo_move_to ( cr, h_arrow_left, h_arrow_top );
+            cairo_line_to ( cr, h_arrow_right, center_y );
+            cairo_line_to ( cr, h_arrow_left, h_arrow_bottom );
+
+            cairo_stroke (cr);
+        }
+        break;
+
+        case GEOMETRY_DIRECTION_DOWN:
+        {
+            cairo_move_to ( cr, center_x, v_arrow_bottom );
+            cairo_line_to ( cr, center_x, v_arrow_top );
+            cairo_move_to ( cr, v_arrow_left, v_arrow_top );
+            cairo_line_to ( cr, center_x, v_arrow_bottom );
+            cairo_line_to ( cr, v_arrow_right, v_arrow_top );
+
+            cairo_stroke (cr);
+        }
+        break;
+
+        case GEOMETRY_DIRECTION_CENTER:
+        {
+            /* no arrow */
+        }
+        break;
+
+        default:
+        {
+            U8_LOG_ERROR( "unexpected value in geometry_direction_t." );
+        }
+        break;
+    }
+
     U8_TRACE_END();
 }
 
 void draw_feature_symbol_draw_entry_exit( const draw_feature_symbol_t *this_,
-                                          geometry_rectangle_t *bounds,
+                                          const geometry_rectangle_t *bounds,
                                           bool exit,
                                           const GdkRGBA *color,
                                           const pencil_size_t *pencil_size,
@@ -243,11 +347,54 @@ void draw_feature_symbol_draw_entry_exit( const draw_feature_symbol_t *this_,
     assert( color != NULL );
     assert( pencil_size != NULL );
     assert( cr != NULL );
+
+    const double left = geometry_rectangle_get_left ( bounds );
+    const double top = geometry_rectangle_get_top ( bounds );
+    const double center_x = geometry_rectangle_get_center_x( bounds );
+    const double center_y = geometry_rectangle_get_center_y( bounds );
+    const double circle_x_radius = center_x - left;
+    const double circle_y_radius = center_y - top;
+    const double bottom = geometry_rectangle_get_bottom( bounds );
+    const double right = geometry_rectangle_get_right( bounds );
+    const double ctrl_x_offset = circle_x_radius * (1.0-BEZIER_CTRL_POINT_FOR_90_DEGREE_CIRCLE);
+    const double ctrl_y_offset = circle_y_radius * (1.0-BEZIER_CTRL_POINT_FOR_90_DEGREE_CIRCLE);
+
+    cairo_move_to ( cr, center_x, bottom );
+    cairo_curve_to ( cr, left + ctrl_x_offset, bottom, left, bottom - ctrl_y_offset, left /* end point x */, center_y /* end point y */ );
+    cairo_curve_to ( cr, left, top + ctrl_y_offset, left + ctrl_x_offset, top, center_x /* end point x */, top /* end point y */ );
+    cairo_curve_to ( cr, right - ctrl_x_offset, top, right, top + ctrl_y_offset, right /* end point x */, center_y /* end point y */ );
+    cairo_curve_to ( cr, right, bottom - ctrl_y_offset, right - ctrl_x_offset, bottom, center_x /* end point x */, bottom /* end point y */ );
+
+    const GdkRGBA bg_color
+    = ( PENCIL_COLOR_SCHEME_DARK == pencil_size_get_color_mode( pencil_size ) )
+    ? (GdkRGBA){ .red=0.25, .green=0.25, .blue=0.25, .alpha=1.0 }
+    : (GdkRGBA){ .red=1.0, .green=1.0, .blue=1.0, .alpha=1.0 };
+    cairo_set_source_rgba( cr, bg_color.red, bg_color.green, bg_color.blue, bg_color.alpha );  /* background */
+    cairo_fill_preserve (cr);  /* preserve allows to use the path again below: */
+    cairo_set_source_rgba( cr, color->red, color->green, color->blue, color->alpha );
+    cairo_stroke (cr);
+
+    /* draw X of exit icon */
+    if ( exit )
+    {
+        const double half_width = geometry_rectangle_get_width ( bounds )/2.0;
+        const double half_height = geometry_rectangle_get_height ( bounds )/2.0;
+        const double cross_end_dx = half_width * SINE_OF_45_DEGREE;
+        const double cross_end_dy = half_height * SINE_OF_45_DEGREE;
+
+        cairo_move_to ( cr, center_x + cross_end_dx, center_y - cross_end_dy );
+        cairo_line_to ( cr, center_x - cross_end_dx, center_y + cross_end_dy );
+        cairo_move_to ( cr, center_x - cross_end_dx, center_y - cross_end_dy );
+        cairo_line_to ( cr, center_x + cross_end_dx, center_y + cross_end_dy );
+
+        cairo_stroke (cr);
+    }
+
     U8_TRACE_END();
 }
 
 void draw_feature_symbol_draw_interface( const draw_feature_symbol_t *this_,
-                                         geometry_rectangle_t *bounds,
+                                         const geometry_rectangle_t *bounds,
                                          geometry_direction_t open_side,
                                          const GdkRGBA *color,
                                          const pencil_size_t *pencil_size,
@@ -258,6 +405,77 @@ void draw_feature_symbol_draw_interface( const draw_feature_symbol_t *this_,
     assert( color != NULL );
     assert( pencil_size != NULL );
     assert( cr != NULL );
+
+    const double left = geometry_rectangle_get_left ( bounds );
+    const double top = geometry_rectangle_get_top ( bounds );
+    const double width = geometry_rectangle_get_width ( bounds );
+    const double height = geometry_rectangle_get_height ( bounds );
+
+    double bottom = top + height;
+    double right = left + width;
+    double half_width = 0.5 * width;
+    double half_height = 0.5 * height;
+    double center_x = left + half_width;
+    double center_y = top + half_height;
+    double ctrl_xoffset = half_width * (1.0-BEZIER_CTRL_POINT_FOR_90_DEGREE_CIRCLE);
+    double ctrl_yoffset = half_height * (1.0-BEZIER_CTRL_POINT_FOR_90_DEGREE_CIRCLE);
+
+    switch ( open_side )
+    {
+        case GEOMETRY_DIRECTION_LEFT:
+        {
+            cairo_move_to ( cr, center_x, top );
+            cairo_curve_to ( cr, right - ctrl_xoffset, top, right, top + ctrl_yoffset, right /* end point x */, center_y /* end point y */ );
+            cairo_curve_to ( cr, right, bottom - ctrl_yoffset, right - ctrl_xoffset, bottom, center_x /* end point x */, bottom /* end point y */ );
+            cairo_stroke (cr);
+        }
+        break;
+
+        case GEOMETRY_DIRECTION_UP:
+        {
+            cairo_move_to ( cr, right, center_y );
+            cairo_curve_to ( cr, right, bottom - ctrl_yoffset, right - ctrl_xoffset, bottom, center_x /* end point x */, bottom /* end point y */ );
+            cairo_curve_to ( cr, left + ctrl_xoffset, bottom, left, bottom - ctrl_yoffset, left /* end point x */, center_y /* end point y */ );
+            cairo_stroke (cr);
+        }
+        break;
+
+        case GEOMETRY_DIRECTION_RIGHT:
+        {
+            cairo_move_to ( cr, center_x, bottom );
+            cairo_curve_to ( cr, left + ctrl_xoffset, bottom, left, bottom - ctrl_yoffset, left /* end point x */, center_y /* end point y */ );
+            cairo_curve_to ( cr, left, top + ctrl_yoffset, left + ctrl_xoffset, top, center_x /* end point x */, top /* end point y */ );
+            cairo_stroke (cr);
+        }
+        break;
+
+        case GEOMETRY_DIRECTION_DOWN:
+        {
+            cairo_move_to ( cr, left, center_y );
+            cairo_curve_to ( cr, left, top + ctrl_yoffset, left + ctrl_xoffset, top, center_x /* end point x */, top /* end point y */ );
+            cairo_curve_to ( cr, right - ctrl_xoffset, top, right, top + ctrl_yoffset, right /* end point x */, center_y /* end point y */ );
+            cairo_stroke (cr);
+        }
+        break;
+
+        case GEOMETRY_DIRECTION_CENTER:
+        {
+            cairo_move_to ( cr, center_x, bottom );
+            cairo_curve_to ( cr, left + ctrl_xoffset, bottom, left, bottom - ctrl_yoffset, left /* end point x */, center_y /* end point y */ );
+            cairo_curve_to ( cr, left, top + ctrl_yoffset, left + ctrl_xoffset, top, center_x /* end point x */, top /* end point y */ );
+            cairo_curve_to ( cr, right - ctrl_xoffset, top, right, top + ctrl_yoffset, right /* end point x */, center_y /* end point y */ );
+            cairo_curve_to ( cr, right, bottom - ctrl_yoffset, right - ctrl_xoffset, bottom, center_x /* end point x */, bottom /* end point y */ );
+            cairo_stroke (cr);
+        }
+        break;
+
+        default:
+        {
+            U8_LOG_ERROR( "unexpected value in geometry_direction_t." );
+        }
+        break;
+    }
+
     U8_TRACE_END();
 }
 

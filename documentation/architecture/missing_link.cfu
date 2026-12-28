@@ -512,11 +512,85 @@
     },
     {
       "diagram": {
+        "id":   11,
+        "type": "Class Diagram", "type_id": 34,
+        "name": "MOF Layer",
+        "description": [
+                ""
+        ],
+        "order": 0,
+        "parent_name": "UML Layer",
+        "parent": "85ddd633-546a-405d-88a1-e222651a5541",
+        "uuid": "14bf92f1-a645-4be0-8e4b-6ed169972b7a",
+        "elements":
+        [
+          {
+            "id":   68,
+            "node_name": "Endpoint",
+            "node": "3b52165e-3950-4410-a8fa-41993d01414b",
+            "uuid": "d76d58b1-967b-49da-8dde-60dfccbacb58"
+          },
+          {
+            "id":   69,
+            "node_name": "Edge",
+            "node": "8042b593-28b4-4590-b999-34b3b35e7330",
+            "uuid": "a3fcf74a-e345-4c8a-abd4-859e58283dc4"
+          },
+          {
+            "id":   70,
+            "node_name": "Node",
+            "node": "946a500d-f688-45ad-bc24-fbc7df33d7ce",
+            "uuid": "023cfc19-fc85-4ab5-8343-39b9f667725e"
+          },
+          {
+            "id":   71,
+            "node_name": "Port",
+            "node": "65cf4db7-e4b4-4411-b3b0-d5b74141c7a2",
+            "uuid": "c367430e-aaa5-4bad-b91b-e2e2af224a1c"
+          },
+          {
+            "id":   73,
+            "node_name": "Graph Layer",
+            "node": "b3cc433f-5a5c-4e11-8996-75a7e41f7f94",
+            "uuid": "64e40726-8847-4f4f-aee6-ebb6b4bd3bd2"
+          },
+          {
+            "id":   74,
+            "node_name": "MOF Layer",
+            "node": "600fd83d-cc6b-44ea-843e-9aa142cb9b65",
+            "uuid": "110a16cd-610d-4dbe-b984-2482a0b56b29"
+          },
+          {
+            "id":   75,
+            "node_name": "Meta Association",
+            "node": "aead64bb-29ac-4a99-8d34-ad1c0bd8e209",
+            "uuid": "a17f3aed-cfc0-4571-aa6f-7e8c5c621508"
+          },
+          {
+            "id":   76,
+            "node_name": "Meta Classifier",
+            "node": "1377ca72-cefe-45bf-88e8-72742fa97cb1",
+            "uuid": "aac6ee00-054a-4d83-8215-3b015a10519d"
+          },
+          {
+            "id":   77,
+            "node_name": "Meta Feature",
+            "node": "ef8db598-81a8-4af7-bef1-10426add6077",
+            "uuid": "5c169224-980e-4353-a2c5-81c4ac0bef36"
+          }
+        ]
+      }
+    },
+    {
+      "diagram": {
         "id":   4,
         "type": "Class Diagram", "type_id": 34,
         "name": "Real World Project Layer",
         "description": [
-                ""
+                "To model a real-world project,\n",
+                "- extend UML/SysML by stereotypes, templates, icons\n",
+                "- annotate elements by tagged values\n",
+                "- restrict the model by constraints"
         ],
         "order": 1073741823,
         "parent_name": "Overview on Layers",
@@ -763,7 +837,7 @@
                 ""
         ],
         "x_order": 436101296,
-        "y_order": -240205882,
+        "y_order": -277601027,
         "order": -240205882,
         "uuid": "65cf4db7-e4b4-4411-b3b0-d5b74141c7a2",
         "features":
@@ -798,7 +872,7 @@
                 ""
         ],
         "x_order": 313399224,
-        "y_order": -282536053,
+        "y_order": -282129714,
         "order": -282536053,
         "uuid": "3b52165e-3950-4410-a8fa-41993d01414b",
         "features":
@@ -1516,6 +1590,74 @@
         "y_order": -1936670559,
         "order": -1870077671,
         "uuid": "a2850fcd-51ec-4588-bcc1-82f69833c0e8",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   58,
+        "type": "Package", "type_id": 124,
+        "name": "MOF Layer",
+        "description": [
+                ""
+        ],
+        "x_order": 488483329,
+        "y_order": 1979169687,
+        "order": 1979169687,
+        "uuid": "600fd83d-cc6b-44ea-843e-9aa142cb9b65",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   59,
+        "type": "Class", "type_id": 125,
+        "name": "Meta Association",
+        "description": [
+                ""
+        ],
+        "x_order": 484544797,
+        "y_order": 2009941243,
+        "order": 2009941243,
+        "uuid": "aead64bb-29ac-4a99-8d34-ad1c0bd8e209",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   60,
+        "type": "Class", "type_id": 125,
+        "name": "Meta Classifier",
+        "description": [
+                ""
+        ],
+        "x_order": 313399224,
+        "y_order": 2009941243,
+        "order": 2009941243,
+        "uuid": "1377ca72-cefe-45bf-88e8-72742fa97cb1",
+        "features":
+        [
+        ]
+      }
+    },
+    {
+      "classifier": {
+        "id":   61,
+        "type": "Class", "type_id": 125,
+        "name": "Meta Feature",
+        "description": [
+                ""
+        ],
+        "x_order": 436101296,
+        "y_order": 2009941243,
+        "order": 2027215059,
+        "uuid": "ef8db598-81a8-4af7-bef1-10426add6077",
         "features":
         [
         ]
@@ -2755,6 +2897,102 @@
         "to_name": "Definition",
         "to":   "d38706b7-02c9-4dc2-892f-70eb3f2ca348",
         "uuid": "fd3ebaa0-6f51-458c-acc0-1bdabf9844c7"
+      }
+    },
+    {
+      "relationship": {
+        "id":   80,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 2009941243,
+        "from_name": "MOF Layer",
+        "from": "600fd83d-cc6b-44ea-843e-9aa142cb9b65",
+        "to_name": "Meta Association",
+        "to":   "aead64bb-29ac-4a99-8d34-ad1c0bd8e209",
+        "uuid": "68b1f2a3-403c-4442-9210-8cc72b91d3e6"
+      }
+    },
+    {
+      "relationship": {
+        "id":   81,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 2009941243,
+        "from_name": "MOF Layer",
+        "from": "600fd83d-cc6b-44ea-843e-9aa142cb9b65",
+        "to_name": "Meta Classifier",
+        "to":   "1377ca72-cefe-45bf-88e8-72742fa97cb1",
+        "uuid": "0a02f7d2-96e2-4a0b-b2ba-924a45710a0e"
+      }
+    },
+    {
+      "relationship": {
+        "id":   82,
+        "type": "Containment", "type_id": 300,
+        "name": "",
+        "description": [
+                ""
+        ],
+        "order": 2027215059,
+        "from_name": "MOF Layer",
+        "from": "600fd83d-cc6b-44ea-843e-9aa142cb9b65",
+        "to_name": "Meta Feature",
+        "to":   "ef8db598-81a8-4af7-bef1-10426add6077",
+        "uuid": "eff4def3-3def-49de-9dda-53b809c9f893"
+      }
+    },
+    {
+      "relationship": {
+        "id":   83,
+        "type": "Association", "type_id": 200,
+        "name": "is a",
+        "description": [
+                ""
+        ],
+        "order": 2027247827,
+        "from_name": "Meta Association",
+        "from": "aead64bb-29ac-4a99-8d34-ad1c0bd8e209",
+        "to_name": "Edge",
+        "to":   "8042b593-28b4-4590-b999-34b3b35e7330",
+        "uuid": "fde550aa-c699-461b-b2d3-b1e9ce37ff55"
+      }
+    },
+    {
+      "relationship": {
+        "id":   84,
+        "type": "Association", "type_id": 200,
+        "name": "is a",
+        "description": [
+                ""
+        ],
+        "order": 2027280595,
+        "from_name": "Meta Classifier",
+        "from": "1377ca72-cefe-45bf-88e8-72742fa97cb1",
+        "to_name": "Node",
+        "to":   "946a500d-f688-45ad-bc24-fbc7df33d7ce",
+        "uuid": "a47e6886-f34f-48d1-bb6d-22708fdd2696"
+      }
+    },
+    {
+      "relationship": {
+        "id":   85,
+        "type": "Association", "type_id": 200,
+        "name": "is a",
+        "description": [
+                ""
+        ],
+        "order": 2027313363,
+        "from_name": "Meta Feature",
+        "from": "ef8db598-81a8-4af7-bef1-10426add6077",
+        "to_name": "Port",
+        "to":   "65cf4db7-e4b4-4411-b3b0-d5b74141c7a2",
+        "uuid": "fa3b053e-8c9f-43b2-a1a7-e5a8ec9809c5"
       }
     }
   ]

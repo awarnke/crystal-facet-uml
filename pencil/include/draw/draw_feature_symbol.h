@@ -135,7 +135,7 @@ static inline geometry_dimensions_t draw_feature_symbol_get_port_pin_dimensions 
  *  \param cr a cairo drawing context
  */
 void draw_feature_symbol_draw_port_pin ( const draw_feature_symbol_t *this_,
-                                         geometry_rectangle_t *bounds,
+                                         const geometry_rectangle_t *bounds,
                                          geometry_direction_t arrow,
                                          const GdkRGBA *color,
                                          const pencil_size_t *pencil_size,
@@ -164,7 +164,7 @@ static inline geometry_dimensions_t draw_feature_symbol_get_entry_exit_dimension
  *  \param cr a cairo drawing context
  */
 void draw_feature_symbol_draw_entry_exit ( const draw_feature_symbol_t *this_,
-                                           geometry_rectangle_t *bounds,
+                                           const geometry_rectangle_t *bounds,
                                            bool exit,
                                            const GdkRGBA *color,
                                            const pencil_size_t *pencil_size,
@@ -193,7 +193,7 @@ static inline geometry_dimensions_t draw_feature_symbol_get_interface_dimensions
  *  \param cr a cairo drawing context
  */
 void draw_feature_symbol_draw_interface ( const draw_feature_symbol_t *this_,
-                                          geometry_rectangle_t *bounds,
+                                          const geometry_rectangle_t *bounds,
                                           geometry_direction_t open_side,
                                           const GdkRGBA *color,
                                           const pencil_size_t *pencil_size,
