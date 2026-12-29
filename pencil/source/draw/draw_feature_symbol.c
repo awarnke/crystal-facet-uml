@@ -241,9 +241,9 @@ void draw_feature_symbol_draw_port_pin( const draw_feature_symbol_t *this_,
     cairo_rectangle ( cr, left, top, width, height );
 
     const GdkRGBA bg_color
-    = ( PENCIL_COLOR_SCHEME_DARK == pencil_size_get_color_mode( pencil_size ) )
-    ? (GdkRGBA){ .red=0.25, .green=0.25, .blue=0.25, .alpha=1.0 }
-    : (GdkRGBA){ .red=1.0, .green=1.0, .blue=1.0, .alpha=1.0 };
+        = ( PENCIL_COLOR_SCHEME_DARK == pencil_size_get_color_mode( pencil_size ) )
+        ? (GdkRGBA){ .red=0.25, .green=0.25, .blue=0.25, .alpha=1.0 }
+        : (GdkRGBA){ .red=1.0, .green=1.0, .blue=1.0, .alpha=1.0 };
     cairo_set_source_rgba( cr, bg_color.red, bg_color.green, bg_color.blue, bg_color.alpha );  /* background */
     cairo_fill_preserve (cr);  /* preserve allows to use the path again below: */
     cairo_set_source_rgba( cr, color->red, color->green, color->blue, color->alpha );
@@ -357,9 +357,9 @@ void draw_feature_symbol_draw_entry_exit( const draw_feature_symbol_t *this_,
     cairo_curve_to ( cr, right, bottom - ctrl_y_offset, right - ctrl_x_offset, bottom, center_x /* end point x */, bottom /* end point y */ );
 
     const GdkRGBA bg_color
-    = ( PENCIL_COLOR_SCHEME_DARK == pencil_size_get_color_mode( pencil_size ) )
-    ? (GdkRGBA){ .red=0.25, .green=0.25, .blue=0.25, .alpha=1.0 }
-    : (GdkRGBA){ .red=1.0, .green=1.0, .blue=1.0, .alpha=1.0 };
+        = ( PENCIL_COLOR_SCHEME_DARK == pencil_size_get_color_mode( pencil_size ) )
+        ? (GdkRGBA){ .red=0.25, .green=0.25, .blue=0.25, .alpha=1.0 }
+        : (GdkRGBA){ .red=1.0, .green=1.0, .blue=1.0, .alpha=1.0 };
     cairo_set_source_rgba( cr, bg_color.red, bg_color.green, bg_color.blue, bg_color.alpha );  /* background */
     cairo_fill_preserve (cr);  /* preserve allows to use the path again below: */
     cairo_set_source_rgba( cr, color->red, color->green, color->blue, color->alpha );

@@ -13,7 +13,7 @@ void pencil_relationship_painter_init( pencil_relationship_painter_t *this_ )
 {
     U8_TRACE_BEGIN();
 
-    pencil_marker_init( &((*this_).marker) );
+    draw_marker_init( &((*this_).marker) );
     draw_relationship_label_init( &((*this_).draw_relationship_label) );
 
     U8_TRACE_END();
@@ -24,7 +24,7 @@ void pencil_relationship_painter_destroy( pencil_relationship_painter_t *this_ )
     U8_TRACE_BEGIN();
 
     draw_relationship_label_destroy( &((*this_).draw_relationship_label) );
-    pencil_marker_destroy( &((*this_).marker) );
+    draw_marker_destroy( &((*this_).marker) );
 
     U8_TRACE_END();
 }
@@ -611,14 +611,14 @@ void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
         {
             const geometry_rectangle_t bounds
                 = geometry_connector_get_bounding_rectangle( connector_shape );
-            pencil_marker_mark_selected_rectangle( &((*this_).marker), bounds, cr );
+            draw_marker_mark_selected_rectangle( &((*this_).marker), bounds, cr );
         }
 
         if ( mark_focused )
         {
             const geometry_rectangle_t bounds
                 = geometry_connector_get_bounding_rectangle( connector_shape );
-            pencil_marker_mark_focused_rectangle( &((*this_).marker), bounds, cr );
+            draw_marker_mark_focused_rectangle( &((*this_).marker), bounds, cr );
         }
     }
     else

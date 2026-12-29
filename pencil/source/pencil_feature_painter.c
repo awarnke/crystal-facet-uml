@@ -12,7 +12,7 @@ void pencil_feature_painter_init( pencil_feature_painter_t *this_ )
 {
     U8_TRACE_BEGIN();
 
-    pencil_marker_init( &((*this_).marker) );
+    draw_marker_init( &((*this_).marker) );
     draw_feature_label_init( &((*this_).draw_feature_label) );
     draw_feature_symbol_init( &((*this_).draw_feature_symbol) );
 
@@ -25,7 +25,7 @@ void pencil_feature_painter_destroy( pencil_feature_painter_t *this_ )
 
     draw_feature_symbol_destroy( &((*this_).draw_feature_symbol) );
     draw_feature_label_destroy( &((*this_).draw_feature_label) );
-    pencil_marker_destroy( &((*this_).marker) );
+    draw_marker_destroy( &((*this_).marker) );
 
     U8_TRACE_END();
 }
@@ -159,12 +159,12 @@ void pencil_feature_painter_draw( pencil_feature_painter_t *this_,
 
         if ( mark_selected )
         {
-            pencil_marker_mark_selected_rectangle( &((*this_).marker), *feature_symbol_box, cr );
+            draw_marker_mark_selected_rectangle( &((*this_).marker), *feature_symbol_box, cr );
         }
 
         if ( mark_focused )
         {
-            pencil_marker_mark_focused_rectangle( &((*this_).marker), *feature_symbol_box, cr );
+            draw_marker_mark_focused_rectangle( &((*this_).marker), *feature_symbol_box, cr );
         }
     }
     else

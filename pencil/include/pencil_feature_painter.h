@@ -9,10 +9,10 @@
  *  \brief Renders a feature into a cairo drawing context
  */
 
-#include "pencil_marker.h"
 #include "pencil_size.h"
 #include "layout/layout_feature.h"
 #include "layout/layout_relationship_iter.h"
+#include "draw/draw_marker.h"
 #include "draw/draw_feature_label.h"
 #include "draw/draw_feature_symbol.h"
 #include "geometry/geometry_rectangle.h"
@@ -31,7 +31,7 @@
  *        It may either be instantiated once and used many times or be instantiated per use.
  */
 struct pencil_feature_painter_struct {
-    pencil_marker_t marker;  /*!< own instance of a marker */
+    draw_marker_t marker;  /*!< own instance of a marker */
     draw_feature_label_t draw_feature_label;  /*!< collection of draw label functions */
     draw_feature_symbol_t draw_feature_symbol;  /*!< collection of draw symbol functions */
 };

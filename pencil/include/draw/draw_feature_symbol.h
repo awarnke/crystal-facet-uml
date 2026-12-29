@@ -129,7 +129,7 @@ static inline geometry_dimensions_t draw_feature_symbol_get_port_pin_dimensions 
  *
  *  \param this_ pointer to own object attributes
  *  \param bounds bounding rectangle of the icon
- *  \param arrow arrow drirection of the icon, GEOMETRY_DIRECTION_CENTER if no arrow
+ *  \param arrow arrow direction of the icon, GEOMETRY_DIRECTION_CENTER if no arrow
  *  \param color color to draw text
  *  \param pencil_size set of sizes and colors for drawing lines and text
  *  \param cr a cairo drawing context
@@ -187,7 +187,7 @@ static inline geometry_dimensions_t draw_feature_symbol_get_interface_dimensions
  *
  *  \param this_ pointer to own object attributes
  *  \param bounds bounding rectangle of the icon
- *  \param open_side drirection of the icon, GEOMETRY_DIRECTION_CENTER if no open side
+ *  \param open_side direction of the icon, GEOMETRY_DIRECTION_CENTER if no open side
  *  \param color color to draw text
  *  \param pencil_size set of sizes and colors for drawing lines and text
  *  \param cr a cairo drawing context

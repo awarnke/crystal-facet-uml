@@ -14,7 +14,7 @@ void pencil_classifier_painter_init( pencil_classifier_painter_t *this_ )
 {
     U8_TRACE_BEGIN();
 
-    pencil_marker_init( &((*this_).marker) );
+    draw_marker_init( &((*this_).marker) );
     draw_classifier_icon_init( &((*this_).draw_classifier_icon) );
     draw_classifier_label_init( &((*this_).draw_classifier_label) );
     draw_classifier_contour_init( &((*this_).draw_classifier_contour) );
@@ -31,7 +31,7 @@ void pencil_classifier_painter_destroy( pencil_classifier_painter_t *this_ )
     draw_classifier_label_destroy( &((*this_).draw_classifier_label) );
     draw_classifier_contour_destroy( &((*this_).draw_classifier_contour) );
     draw_stereotype_icon_destroy( &((*this_).draw_stereotype_icon) );
-    pencil_marker_destroy( &((*this_).marker) );
+    draw_marker_destroy( &((*this_).marker) );
 
     U8_TRACE_END();
 }
@@ -433,13 +433,13 @@ void pencil_classifier_painter_draw( pencil_classifier_painter_t *this_,
 
         if ( data_small_set_contains_row( mark_selected, DATA_TABLE_DIAGRAMELEMENT, data_diagramelement_get_row(diagramelement) ) )
         {
-            pencil_marker_mark_selected_rectangle( &((*this_).marker), *classifier_symbol_box, cr );
+            draw_marker_mark_selected_rectangle( &((*this_).marker), *classifier_symbol_box, cr );
         }
 
         if ( data_id_equals_id( &mark_focused, DATA_TABLE_DIAGRAMELEMENT, data_diagramelement_get_row(diagramelement) )
             ||  data_id_equals_id( &mark_focused, DATA_TABLE_CLASSIFIER, data_classifier_get_row(classifier) ) )
         {
-            pencil_marker_mark_focused_rectangle( &((*this_).marker), *classifier_symbol_box, cr );
+            draw_marker_mark_focused_rectangle( &((*this_).marker), *classifier_symbol_box, cr );
         }
     }
 

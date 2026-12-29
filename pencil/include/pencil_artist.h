@@ -10,7 +10,6 @@
  */
 
 #include "pencil_layouter.h"
-#include "pencil_marker.h"
 #include "pencil_diagram_painter.h"
 #include "pencil_classifier_painter.h"
 #include "pencil_relationship_painter.h"
@@ -19,6 +18,7 @@
 #include "pencil_error.h"
 #include "layout/layout_order.h"
 #include "layout/layout_visible_set.h"
+#include "draw/draw_marker.h"
 #include "geometry/geometry_rectangle.h"
 #include "geometry/geometry_non_linear_scale.h"
 #include "geometry/geometry_grid.h"

@@ -11,7 +11,7 @@ void pencil_diagram_painter_init( pencil_diagram_painter_t *this_ )
 {
     U8_TRACE_BEGIN();
 
-    pencil_marker_init( &((*this_).marker) );
+    draw_marker_init( &((*this_).marker) );
     draw_diagram_label_init( &((*this_).draw_diagram_label) );
     draw_diagram_ornaments_init( &((*this_).draw_diagram_ornaments) );
 
@@ -24,7 +24,7 @@ void pencil_diagram_painter_destroy( pencil_diagram_painter_t *this_ )
 
     draw_diagram_ornaments_destroy( &((*this_).draw_diagram_ornaments) );
     draw_diagram_label_init( &((*this_).draw_diagram_label) );
-    pencil_marker_destroy( &((*this_).marker) );
+    draw_marker_destroy( &((*this_).marker) );
 
     U8_TRACE_END();
 }
@@ -175,14 +175,14 @@ void pencil_diagram_painter_draw ( pencil_diagram_painter_t *this_,
     {
         if ( mark_focused )
         {
-            pencil_marker_mark_focused_rectangle( &((*this_).marker), *diagram_bounds, cr );
+            draw_marker_mark_focused_rectangle( &((*this_).marker), *diagram_bounds, cr );
         }
 
         if ( mark_selected )
         {
             geometry_rectangle_t selected_rect;
             geometry_rectangle_init( &selected_rect, left+gap, top+gap, width-2.0*gap, height-2.0*gap );
-            pencil_marker_mark_selected_rectangle( &((*this_).marker), selected_rect, cr );
+            draw_marker_mark_selected_rectangle( &((*this_).marker), selected_rect, cr );
             geometry_rectangle_destroy( &selected_rect );
         }
     }

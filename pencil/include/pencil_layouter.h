@@ -9,7 +9,6 @@
  *  \brief Calculates positions of classifiers, features and relationships in a diagram
  */
 
-#include "pencil_marker.h"
 #include "pencil_classifier_composer.h"
 #include "pencil_size.h"
 #include "layout/layout_visible_set.h"
@@ -22,6 +21,7 @@
 #include "pencil_classifier_2d_layouter.h"
 #include "pencil_classifier_1d_layouter.h"
 #include "pencil_error.h"
+#include "draw/draw_marker.h"
 #include "layout/layout_order.h"
 #include "geometry/geometry_rectangle.h"
 #include "geometry/geometry_dimensions.h"

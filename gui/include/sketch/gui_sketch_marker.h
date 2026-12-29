@@ -12,7 +12,7 @@
 #include "gui_marked_set.h"
 #include "sketch/gui_sketch_style.h"
 #include "shape/shape_int_rectangle.h"
-#include "pencil_marker.h"
+#include "draw/draw_marker.h"
 #include "entity/data_id.h"
 #include <cairo.h>
 #include <stdint.h>
@@ -21,8 +21,8 @@
  *  \brief attributes of the marker
  */
 struct gui_sketch_marker_struct {
-    bool with_pencil_markers;
-    pencil_marker_t pencil_marker;
+    bool with_draw_markers;
+    draw_marker_t draw_marker;
     const gui_sketch_style_t *sketch_style;  /*!< pointer to external color scheme and drawing-distances and font sizes */
 };
 
@@ -32,12 +32,12 @@ typedef struct gui_sketch_marker_struct gui_sketch_marker_t;
  *  \brief initializes the marker
  *
  *  \param this_ pointer to own object attributes
- *  \param with_pencil_markers true if pencil markers shall also be drawn,
+ *  \param with_draw_markers true if pencil markers shall also be drawn,
  *                             false if not, e.g. when pencil is called anyway.
  *  \param sketch_style color scheme and drawing-distances and font sizes
  */
 static inline void gui_sketch_marker_init ( gui_sketch_marker_t *this_,
-                                            bool with_pencil_markers,
+                                            bool with_draw_markers,
                                             const gui_sketch_style_t *sketch_style
                                           );
 

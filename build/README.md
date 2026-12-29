@@ -58,6 +58,8 @@ openSuSE:
 >
 > sudo zypper install lcov        # for reporting test coverage
 >
+> sudo zypper install curl        # for installing rust
+>
 > curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh # for running qualification tests or icon_artist resource generator
 
 

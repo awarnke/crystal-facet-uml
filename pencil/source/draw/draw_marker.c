@@ -1,13 +1,13 @@
-/* File: pencil_marker.c; Copyright and License: see below */
+/* File: draw_marker.c; Copyright and License: see below */
 
-#include "pencil_marker.h"
+#include "draw/draw_marker.h"
 #include "u8/u8_trace.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
 
-void pencil_marker_init( pencil_marker_t *this_ )
+void draw_marker_init( draw_marker_t *this_ )
 {
     U8_TRACE_BEGIN();
 
@@ -16,14 +16,14 @@ void pencil_marker_init( pencil_marker_t *this_ )
     U8_TRACE_END();
 }
 
-void pencil_marker_destroy( pencil_marker_t *this_ )
+void draw_marker_destroy( draw_marker_t *this_ )
 {
     U8_TRACE_BEGIN();
 
     U8_TRACE_END();
 }
 
-void pencil_marker_mark_focused_rectangle ( const pencil_marker_t *this_, geometry_rectangle_t rect, cairo_t *cr )
+void draw_marker_mark_focused_rectangle ( const draw_marker_t *this_, geometry_rectangle_t rect, cairo_t *cr )
 {
     U8_TRACE_BEGIN();
     assert( NULL != cr );
@@ -75,7 +75,7 @@ void pencil_marker_mark_focused_rectangle ( const pencil_marker_t *this_, geomet
     U8_TRACE_END();
 }
 
-void pencil_marker_mark_selected_rectangle ( const pencil_marker_t *this_, geometry_rectangle_t rect, cairo_t *cr )
+void draw_marker_mark_selected_rectangle ( const draw_marker_t *this_, geometry_rectangle_t rect, cairo_t *cr )
 {
     U8_TRACE_BEGIN();
     assert( NULL != cr );

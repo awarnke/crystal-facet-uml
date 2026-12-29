@@ -9,11 +9,11 @@
  *  \brief Renders a classifier by composing it of draw_graphics, draw_classifier_icon and draw_classifier_label commands
  */
 
-#include "pencil_marker.h"
 #include "pencil_size.h"
 #include "pencil_error.h"
 #include "layout/layout_visible_set.h"
 #include "layout/layout_visible_classifier.h"
+#include "draw/draw_marker.h"
 #include "draw/draw_classifier_icon.h"
 #include "draw/draw_classifier_label.h"
 #include "draw/draw_classifier_contour.h"
@@ -75,7 +75,7 @@
  *  .
  */
 struct pencil_classifier_composer_struct {
-    pencil_marker_t marker;  /*!< own instance of a marker */
+    draw_marker_t marker;  /*!< own instance of a marker */
     draw_classifier_icon_t draw_classifier_icon;  /*!< collection of draw symbol/icon functions */
     draw_classifier_label_t draw_classifier_label;  /*!< collection of draw label functions */
     draw_classifier_contour_t draw_classifier_contour;  /*!< collection of draw contour functions */

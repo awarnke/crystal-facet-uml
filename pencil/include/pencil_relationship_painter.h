@@ -9,9 +9,9 @@
  *  \brief Renders a relationship into a cairo drawing context
  */
 
-#include "pencil_marker.h"
 #include "pencil_size.h"
 #include "layout/layout_relationship.h"
+#include "draw/draw_marker.h"
 #include "draw/draw_relationship_label.h"
 #include "draw/draw_stereotype_icon.h"
 #include "geometry/geometry_connector.h"
@@ -31,7 +31,7 @@
  *        It may either be instantiated once and used many times or be instantiated per use.
  */
 struct pencil_relationship_painter_struct {
-    pencil_marker_t marker;  /*!< own instance of a marker */
+    draw_marker_t marker;  /*!< own instance of a marker */
     draw_relationship_label_t draw_relationship_label;  /*!< collection of draw label functions */
 };
 

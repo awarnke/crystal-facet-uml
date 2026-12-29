@@ -53,19 +53,19 @@ void gui_sketch_marker_prepare_draw ( const gui_sketch_marker_t *this_,
     }
 
     /* mark focused */
-    if ( data_id_equals( &element_id, &focused_id ) && (*this_).with_pencil_markers )
+    if ( data_id_equals( &element_id, &focused_id ) && (*this_).with_draw_markers )
     {
         geometry_rectangle_t pencil_rect;
         geometry_rectangle_init( &pencil_rect, left, top, width, height );
-        pencil_marker_mark_focused_rectangle( &((*this_).pencil_marker), pencil_rect, cr );
+        draw_marker_mark_focused_rectangle( &((*this_).draw_marker), pencil_rect, cr );
     }
 
     /* mark selected */
-    if ( data_small_set_contains( selected_set, element_id ) && (*this_).with_pencil_markers )
+    if ( data_small_set_contains( selected_set, element_id ) && (*this_).with_draw_markers )
     {
         geometry_rectangle_t pencil_rect;
         geometry_rectangle_init( &pencil_rect, left, top, width, height );
-        pencil_marker_mark_selected_rectangle( &((*this_).pencil_marker), pencil_rect, cr );
+        draw_marker_mark_selected_rectangle( &((*this_).draw_marker), pencil_rect, cr );
     }
 
     /* set color to mark highlighted */

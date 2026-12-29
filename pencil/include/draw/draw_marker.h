@@ -1,7 +1,7 @@
-/* File: pencil_marker.h; Copyright and License: see below */
+/* File: draw_marker.h; Copyright and License: see below */
 
-#ifndef PENCIL_MARKER_H
-#define PENCIL_MARKER_H
+#ifndef DRAW_MARKER_H
+#define DRAW_MARKER_H
 
 /* public file for the doxygen documentation: */
 /*!
@@ -23,25 +23,25 @@
  *  \note This class is stateless.
  *        It may either be instantiated once and used many times or be instantiated per use.
  */
-struct pencil_marker_struct {
+struct draw_marker_struct {
     void *dummy;
 };
 
-typedef struct pencil_marker_struct pencil_marker_t;
+typedef struct draw_marker_struct draw_marker_t;
 
 /*!
  *  \brief initializes the marker
  *
  *  \param this_ pointer to own object attributes
  */
-void pencil_marker_init( pencil_marker_t *this_ );
+void draw_marker_init( draw_marker_t *this_ );
 
 /*!
  *  \brief destroys the marker
  *
  *  \param this_ pointer to own object attributes
  */
-void pencil_marker_destroy( pencil_marker_t *this_ );
+void draw_marker_destroy( draw_marker_t *this_ );
 
 /*!
  *  \brief draws markers around the destination area of the cairo drawing context
@@ -50,7 +50,7 @@ void pencil_marker_destroy( pencil_marker_t *this_ );
  *  \param rect the rectangle which to mark as focused. Drawings may be done outside.
  *  \param cr a cairo drawing context
  */
-void pencil_marker_mark_focused_rectangle ( const pencil_marker_t *this_, geometry_rectangle_t rect, cairo_t *cr );
+void draw_marker_mark_focused_rectangle ( const draw_marker_t *this_, geometry_rectangle_t rect, cairo_t *cr );
 
 /*!
  *  \brief draws markers around the destination area of the cairo drawing context
@@ -59,9 +59,9 @@ void pencil_marker_mark_focused_rectangle ( const pencil_marker_t *this_, geomet
  *  \param rect the rectangle which to mark as selected. Drawings may be done outside.
  *  \param cr a cairo drawing context
  */
-void pencil_marker_mark_selected_rectangle ( const pencil_marker_t *this_, geometry_rectangle_t rect, cairo_t *cr );
+void draw_marker_mark_selected_rectangle ( const draw_marker_t *this_, geometry_rectangle_t rect, cairo_t *cr );
 
-#endif  /* PENCIL_MARKER_H */
+#endif  /* DRAW_MARKER_H */
 
 
 /*

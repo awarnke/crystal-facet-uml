@@ -9,10 +9,10 @@
  *  \brief Renders a diagram into a cairo drawing context
  */
 
-#include "pencil_marker.h"
 #include "pencil_size.h"
 #include "layout/layout_diagram.h"
 #include "geometry/geometry_rectangle.h"
+#include "draw/draw_marker.h"
 #include "draw/draw_diagram_label.h"
 #include "draw/draw_diagram_ornaments.h"
 #include "set/data_profile_part.h"
