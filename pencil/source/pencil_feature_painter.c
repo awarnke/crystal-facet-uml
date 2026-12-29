@@ -159,12 +159,12 @@ void pencil_feature_painter_draw( pencil_feature_painter_t *this_,
 
         if ( mark_selected )
         {
-            draw_marker_mark_selected_rectangle( &((*this_).marker), *feature_symbol_box, cr );
+            draw_marker_mark_selected_rectangle( &((*this_).marker), *feature_symbol_box, pencil_size, cr );
         }
 
         if ( mark_focused )
         {
-            draw_marker_mark_focused_rectangle( &((*this_).marker), *feature_symbol_box, cr );
+            draw_marker_mark_focused_rectangle( &((*this_).marker), *feature_symbol_box, pencil_size, cr );
         }
     }
     else

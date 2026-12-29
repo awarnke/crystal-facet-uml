@@ -68,6 +68,13 @@ static inline double gui_sketch_style_get_snap_to_grid( const gui_sketch_style_t
 static inline int32_t gui_sketch_style_get_snap_to_relationship( const gui_sketch_style_t *this_ );
 
 /*!
+ *  \brief gets the attribute of gui_sketch_style_t: pencil_size
+ *
+ *  \param this_ pointer to own object attributes
+ */
+static inline const pencil_size_t *gui_sketch_style_get_pencil_size( const gui_sketch_style_t *this_ );
+
+/*!
  *  \brief gets the attribute of gui_sketch_style_t: footnote_font_size
  *
  *  \param this_ pointer to own object attributes

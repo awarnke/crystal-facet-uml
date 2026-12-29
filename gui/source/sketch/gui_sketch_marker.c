@@ -57,7 +57,8 @@ void gui_sketch_marker_prepare_draw ( const gui_sketch_marker_t *this_,
     {
         geometry_rectangle_t pencil_rect;
         geometry_rectangle_init( &pencil_rect, left, top, width, height );
-        draw_marker_mark_focused_rectangle( &((*this_).draw_marker), pencil_rect, cr );
+        const pencil_size_t *const pencil_size = gui_sketch_style_get_pencil_size( (*this_).sketch_style );
+        draw_marker_mark_focused_rectangle( &((*this_).draw_marker), pencil_rect, pencil_size, cr );
     }
 
     /* mark selected */
@@ -65,7 +66,8 @@ void gui_sketch_marker_prepare_draw ( const gui_sketch_marker_t *this_,
     {
         geometry_rectangle_t pencil_rect;
         geometry_rectangle_init( &pencil_rect, left, top, width, height );
-        draw_marker_mark_selected_rectangle( &((*this_).draw_marker), pencil_rect, cr );
+        const pencil_size_t *const pencil_size = gui_sketch_style_get_pencil_size( (*this_).sketch_style );
+        draw_marker_mark_selected_rectangle( &((*this_).draw_marker), pencil_rect, pencil_size, cr );
     }
 
     /* set color to mark highlighted */

@@ -23,9 +23,13 @@ void draw_marker_destroy( draw_marker_t *this_ )
     U8_TRACE_END();
 }
 
-void draw_marker_mark_focused_rectangle ( const draw_marker_t *this_, geometry_rectangle_t rect, cairo_t *cr )
+void draw_marker_mark_focused_rectangle( const draw_marker_t *this_,
+                                         geometry_rectangle_t rect,
+                                         const pencil_size_t *pencil_size,
+                                         cairo_t *cr )
 {
     U8_TRACE_BEGIN();
+    assert( NULL != pencil_size );
     assert( NULL != cr );
 
     static const double YELLOW_BOX_SIZE = 8.0;
@@ -38,8 +42,9 @@ void draw_marker_mark_focused_rectangle ( const draw_marker_t *this_, geometry_r
     const double right = floor(geometry_rectangle_get_right ( &rect ));
     const double bottom = floor(geometry_rectangle_get_bottom ( &rect ));
 
-    /* gray lines */
-    cairo_set_source_rgba( cr, 0.55, 0.55, 0.55, 1.0 );
+    /* stroke-colored lines */
+    GdkRGBA std = pencil_size_get_standard_color( pencil_size );
+    cairo_set_source_rgba( cr, std.red, std.green, std.blue, std.alpha );
 
     cairo_rectangle ( cr, left-GAP-LINE_WIDTH, top-GAP-TOTAL_SIZE, LINE_WIDTH, YELLOW_BOX_SIZE );
     cairo_rectangle ( cr, left-GAP-TOTAL_SIZE, top-GAP-LINE_WIDTH, TOTAL_SIZE, LINE_WIDTH );
@@ -58,7 +63,8 @@ void draw_marker_mark_focused_rectangle ( const draw_marker_t *this_, geometry_r
     cairo_fill (cr);
 
     /* yellow box */
-    cairo_set_source_rgba( cr, 0.95, 1.0, 0.0, 1.0 );
+    GdkRGBA focus = pencil_size_get_focus_color( pencil_size );
+    cairo_set_source_rgba( cr, focus.red, focus.green, focus.blue, focus.alpha );
 
     cairo_rectangle ( cr, left-GAP-TOTAL_SIZE, top-GAP-TOTAL_SIZE, YELLOW_BOX_SIZE, YELLOW_BOX_SIZE );
     cairo_fill (cr);
@@ -75,9 +81,13 @@ void draw_marker_mark_focused_rectangle ( const draw_marker_t *this_, geometry_r
     U8_TRACE_END();
 }
 
-void draw_marker_mark_selected_rectangle ( const draw_marker_t *this_, geometry_rectangle_t rect, cairo_t *cr )
+void draw_marker_mark_selected_rectangle( const draw_marker_t *this_,
+                                          geometry_rectangle_t rect,
+                                          const pencil_size_t *pencil_size,
+                                          cairo_t *cr )
 {
     U8_TRACE_BEGIN();
+    assert( NULL != pencil_size );
     assert( NULL != cr );
 
     static const double EXPAND_OVER_BORDER = 2.0;
@@ -88,7 +98,8 @@ void draw_marker_mark_selected_rectangle ( const draw_marker_t *this_, geometry_
     const double right = floor(geometry_rectangle_get_right ( &rect ));
     const double bottom = floor(geometry_rectangle_get_bottom ( &rect ));
 
-    cairo_set_source_rgba( cr, 1.0, 0.3, 0.8, 1.0 );
+    GdkRGBA select = pencil_size_get_select_color( pencil_size );
+    cairo_set_source_rgba( cr, select.red, select.green, select.blue, select.alpha );
 
     cairo_move_to( cr, left+INNER_EDGE, top-EXPAND_OVER_BORDER );
     cairo_line_to( cr, left-EXPAND_OVER_BORDER, top-EXPAND_OVER_BORDER );

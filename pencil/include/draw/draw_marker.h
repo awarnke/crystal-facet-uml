@@ -9,6 +9,7 @@
  *  \brief Marks objects by colors and/or lines/ornaments
  */
 
+#include "pencil_size.h"
 #include "geometry/geometry_rectangle.h"
 #include "entity/data_diagram.h"
 #include "set/data_small_set.h"
@@ -48,18 +49,28 @@ void draw_marker_destroy( draw_marker_t *this_ );
  *
  *  \param this_ pointer to own object attributes
  *  \param rect the rectangle which to mark as focused. Drawings may be done outside.
+ *  \param pencil_size set of sizes and colors for drawing lines and text
  *  \param cr a cairo drawing context
  */
-void draw_marker_mark_focused_rectangle ( const draw_marker_t *this_, geometry_rectangle_t rect, cairo_t *cr );
+void draw_marker_mark_focused_rectangle ( const draw_marker_t *this_,
+                                          geometry_rectangle_t rect,
+                                          const pencil_size_t *pencil_size,
+                                          cairo_t *cr
+                                        );
 
 /*!
  *  \brief draws markers around the destination area of the cairo drawing context
  *
  *  \param this_ pointer to own object attributes
  *  \param rect the rectangle which to mark as selected. Drawings may be done outside.
+ *  \param pencil_size set of sizes and colors for drawing lines and text
  *  \param cr a cairo drawing context
  */
-void draw_marker_mark_selected_rectangle ( const draw_marker_t *this_, geometry_rectangle_t rect, cairo_t *cr );
+void draw_marker_mark_selected_rectangle ( const draw_marker_t *this_,
+                                           geometry_rectangle_t rect,
+                                           const pencil_size_t *pencil_size,
+                                           cairo_t *cr
+                                         );
 
 #endif  /* DRAW_MARKER_H */
 

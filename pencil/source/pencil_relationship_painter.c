@@ -611,14 +611,14 @@ void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
         {
             const geometry_rectangle_t bounds
                 = geometry_connector_get_bounding_rectangle( connector_shape );
-            draw_marker_mark_selected_rectangle( &((*this_).marker), bounds, cr );
+            draw_marker_mark_selected_rectangle( &((*this_).marker), bounds, pencil_size, cr );
         }
 
         if ( mark_focused )
         {
             const geometry_rectangle_t bounds
                 = geometry_connector_get_bounding_rectangle( connector_shape );
-            draw_marker_mark_focused_rectangle( &((*this_).marker), bounds, cr );
+            draw_marker_mark_focused_rectangle( &((*this_).marker), bounds, pencil_size, cr );
         }
     }
     else

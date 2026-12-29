@@ -175,14 +175,14 @@ void pencil_diagram_painter_draw ( pencil_diagram_painter_t *this_,
     {
         if ( mark_focused )
         {
-            draw_marker_mark_focused_rectangle( &((*this_).marker), *diagram_bounds, cr );
+            draw_marker_mark_focused_rectangle( &((*this_).marker), *diagram_bounds, pencil_size, cr );
         }
 
         if ( mark_selected )
         {
             geometry_rectangle_t selected_rect;
             geometry_rectangle_init( &selected_rect, left+gap, top+gap, width-2.0*gap, height-2.0*gap );
-            draw_marker_mark_selected_rectangle( &((*this_).marker), selected_rect, cr );
+            draw_marker_mark_selected_rectangle( &((*this_).marker), selected_rect, pencil_size, cr );
             geometry_rectangle_destroy( &selected_rect );
         }
     }

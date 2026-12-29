@@ -433,13 +433,13 @@ void pencil_classifier_painter_draw( pencil_classifier_painter_t *this_,
 
         if ( data_small_set_contains_row( mark_selected, DATA_TABLE_DIAGRAMELEMENT, data_diagramelement_get_row(diagramelement) ) )
         {
-            draw_marker_mark_selected_rectangle( &((*this_).marker), *classifier_symbol_box, cr );
+            draw_marker_mark_selected_rectangle( &((*this_).marker), *classifier_symbol_box, pencil_size, cr );
         }
 
         if ( data_id_equals_id( &mark_focused, DATA_TABLE_DIAGRAMELEMENT, data_diagramelement_get_row(diagramelement) )
             ||  data_id_equals_id( &mark_focused, DATA_TABLE_CLASSIFIER, data_classifier_get_row(classifier) ) )
         {
-            draw_marker_mark_focused_rectangle( &((*this_).marker), *classifier_symbol_box, cr );
+            draw_marker_mark_focused_rectangle( &((*this_).marker), *classifier_symbol_box, pencil_size, cr );
         }
     }
 
