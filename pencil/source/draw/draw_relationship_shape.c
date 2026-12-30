@@ -1,6 +1,6 @@
-/* File: pencil_relationship_painter.c; Copyright and License: see below */
+/* File: draw_relationship_shape.c; Copyright and License: see below */
 
-#include "pencil_relationship_painter.h"
+#include "draw/draw_relationship_shape.h"
 #include "layout/layout_visible_set.h"
 #include "u8/u8_trace.h"
 #include "utf8stringbuf/utf8string.h"
@@ -9,75 +9,45 @@
 #include <stdlib.h>
 #include <assert.h>
 
-void pencil_relationship_painter_init( pencil_relationship_painter_t *this_ )
+void draw_relationship_shape_init( draw_relationship_shape_t *this_ )
 {
     U8_TRACE_BEGIN();
 
-    draw_marker_init( &((*this_).marker) );
-    draw_relationship_label_init( &((*this_).draw_relationship_label) );
+    (*this_).dummy = 0;  /* prevent warnings on uninitialized usage */
 
     U8_TRACE_END();
 }
 
-void pencil_relationship_painter_destroy( pencil_relationship_painter_t *this_ )
+void draw_relationship_shape_destroy( draw_relationship_shape_t *this_ )
 {
     U8_TRACE_BEGIN();
-
-    draw_relationship_label_destroy( &((*this_).draw_relationship_label) );
-    draw_marker_destroy( &((*this_).marker) );
 
     U8_TRACE_END();
 }
 
-void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
-                                        const layout_relationship_t *layouted_relationship,
-                                        bool mark_focused,
-                                        bool mark_highlighted,
-                                        bool mark_selected,
-                                        const data_profile_part_t *profile,
-                                        const pencil_size_t *pencil_size,
-                                        PangoLayout *layout,
-                                        cairo_t *cr )
+void draw_relationship_shape_draw ( draw_relationship_shape_t *this_,
+                                    const geometry_connector_t *connector_shape,
+                                    data_relationship_type_t main_type,
+                                    const GdkRGBA *color,
+                                    const pencil_size_t *pencil_size,
+                                    PangoLayout *layout,
+                                    cairo_t *cr )
 {
     U8_TRACE_BEGIN();
-    assert( NULL != layouted_relationship );
-    assert( NULL != profile );
+    assert( NULL != connector_shape );
+    assert( NULL != color );
     assert( NULL != pencil_size );
     assert( NULL != layout );
     assert( NULL != cr );
 
-    const data_relationship_t *const the_relationship
-        = layout_relationship_get_data_const( layouted_relationship );
-    const geometry_connector_t *const connector_shape
-        = layout_relationship_get_shape_const( layouted_relationship );
-
-    if ( data_relationship_is_valid( the_relationship ) )
+    /* draw connector line */
     {
-        U8_TRACE_INFO_INT("drawing relationship id", data_relationship_get_row( the_relationship ) );
-
         /* set the right line width */
         const double std_line_width = pencil_size_get_standard_line_width( pencil_size );
         cairo_set_line_width( cr, std_line_width );
 
         /* set the right drawing color */
-        GdkRGBA foreground_color;
-        {
-            if ( mark_highlighted )
-            {
-                foreground_color = pencil_size_get_highlight_color( pencil_size );
-            }
-            else if (( PENCIL_VISIBILITY_GRAY_OUT == layout_relationship_get_visibility( layouted_relationship ) )
-                || ( PENCIL_VISIBILITY_IMPLICIT == layout_relationship_get_visibility( layouted_relationship ) ))
-            {
-                foreground_color = pencil_size_get_gray_out_color( pencil_size );
-            }
-            else
-            {
-                foreground_color = pencil_size_get_standard_color( pencil_size );
-            }
-
-            cairo_set_source_rgba( cr, foreground_color.red, foreground_color.green, foreground_color.blue, foreground_color.alpha );
-        }
+        cairo_set_source_rgba( cr, color->red, color->green, color->blue, color->alpha );
 
         /* get points */
         double p1x = geometry_connector_get_source_end_x ( connector_shape );
@@ -190,7 +160,7 @@ void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
         }
 
         /* draw arrow */
-        switch ( data_relationship_get_main_type( the_relationship ) )
+        switch ( main_type )
         {
             case DATA_RELATIONSHIP_TYPE_UML_ASSOCIATION:
             case DATA_RELATIONSHIP_TYPE_UML_GENERALIZATION:
@@ -211,8 +181,8 @@ void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
                 const double half_stroke_length = 0.5 * pencil_size_get_arrow_stroke_length( pencil_size );
                 const double part_stroke_length = pencil_size_get_arrow_stroke_087_length( pencil_size );
                 bool close_path;
-                if (( data_relationship_get_main_type( the_relationship ) == DATA_RELATIONSHIP_TYPE_UML_GENERALIZATION )
-                    || ( data_relationship_get_main_type( the_relationship ) == DATA_RELATIONSHIP_TYPE_UML_REALIZATION ))
+                if (( main_type == DATA_RELATIONSHIP_TYPE_UML_GENERALIZATION )
+                    || ( main_type == DATA_RELATIONSHIP_TYPE_UML_REALIZATION ))
                 {
                     close_path = true;
                 }
@@ -300,8 +270,8 @@ void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
                     }
                     break;
                 }
-                if (( data_relationship_get_main_type( the_relationship ) == DATA_RELATIONSHIP_TYPE_UML_SYNC_CALL )
-                    || ( data_relationship_get_main_type( the_relationship ) == DATA_RELATIONSHIP_TYPE_UML_RETURN_CALL ))
+                if (( main_type == DATA_RELATIONSHIP_TYPE_UML_SYNC_CALL )
+                    || ( main_type == DATA_RELATIONSHIP_TYPE_UML_RETURN_CALL ))
                 {
                     cairo_fill (cr);
                 }
@@ -323,7 +293,7 @@ void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
 
             default:
             {
-                U8_LOG_ANOMALY("unknown data_relationship_type_t in pencil_relationship_painter_draw()");
+                U8_LOG_ANOMALY("unknown data_relationship_type_t in draw_relationship_shape_draw()");
                 /* this may happen if a new database file has been read by an old program version */
                 /* no arrow tip */
             }
@@ -331,7 +301,7 @@ void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
         }
 
         /* draw feathers */
-        switch ( data_relationship_get_main_type( the_relationship ) )
+        switch ( main_type )
         {
             case DATA_RELATIONSHIP_TYPE_UML_AGGREGATION:
             case DATA_RELATIONSHIP_TYPE_UML_COMPOSITION:
@@ -411,7 +381,7 @@ void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
                     }
                     break;
                 }
-                if ( data_relationship_get_main_type( the_relationship ) == DATA_RELATIONSHIP_TYPE_UML_COMPOSITION )
+                if ( main_type == DATA_RELATIONSHIP_TYPE_UML_COMPOSITION )
                 {
                     cairo_fill (cr);
                 }
@@ -501,7 +471,7 @@ void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
 
             default:
             {
-                U8_LOG_ANOMALY("unknown data_relationship_type_t in pencil_relationship_painter_draw()");
+                U8_LOG_ANOMALY("unknown data_relationship_type_t in draw_relationship_shape_draw()");
                 /* this may happen if a new database file has been read by an old program version */
                 /* no rhomboid or other feathers */
             }
@@ -509,7 +479,7 @@ void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
         }
 
         /* set the right line type: dashed/normal */
-        switch ( data_relationship_get_main_type( the_relationship ) )
+        switch ( main_type )
         {
             case DATA_RELATIONSHIP_TYPE_UML_ASSOCIATION:
             case DATA_RELATIONSHIP_TYPE_UML_AGGREGATION:
@@ -545,7 +515,7 @@ void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
 
             default:
             {
-                U8_LOG_ANOMALY("unknown data_relationship_type_t in pencil_relationship_painter_draw()");
+                U8_LOG_ANOMALY("unknown data_relationship_type_t in draw_relationship_shape_draw()");
                 /* this may happen if a new database file has been read by an old program version */
                 double error_dashes[1];
                 error_dashes[0] = 0.2*pencil_size_get_line_dash_length( pencil_size );
@@ -594,36 +564,6 @@ void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
 
         /* reset dashes */
         cairo_set_dash ( cr, NULL, 0, 0.0 );
-
-        /* draw the label */
-        draw_relationship_label_draw_type_and_name ( &((*this_).draw_relationship_label),
-                                                     the_relationship,
-                                                     profile,
-                                                     &foreground_color,
-                                                     layout_relationship_get_label_box_const( layouted_relationship ),
-                                                     pencil_size,
-                                                     layout,
-                                                     cr
-                                                   );
-
-        /* draw markers */
-        if ( mark_selected )
-        {
-            const geometry_rectangle_t bounds
-                = geometry_connector_get_bounding_rectangle( connector_shape );
-            draw_marker_mark_selected_rectangle( &((*this_).marker), bounds, pencil_size, cr );
-        }
-
-        if ( mark_focused )
-        {
-            const geometry_rectangle_t bounds
-                = geometry_connector_get_bounding_rectangle( connector_shape );
-            draw_marker_mark_focused_rectangle( &((*this_).marker), bounds, pencil_size, cr );
-        }
-    }
-    else
-    {
-        U8_LOG_ERROR("invalid relationship in array!");
     }
 
     U8_TRACE_END();

@@ -13,6 +13,7 @@
 #include "layout/layout_relationship.h"
 #include "draw/draw_marker.h"
 #include "draw/draw_relationship_label.h"
+#include "draw/draw_relationship_shape.h"
 #include "draw/draw_stereotype_icon.h"
 #include "geometry/geometry_connector.h"
 #include "set/data_profile_part.h"
@@ -33,6 +34,7 @@
 struct pencil_relationship_painter_struct {
     draw_marker_t marker;  /*!< own instance of a marker */
     draw_relationship_label_t draw_relationship_label;  /*!< collection of draw label functions */
+    draw_relationship_shape_t draw_relationship_shape;  /*!< collection of draw shape functions */
 };
 
 typedef struct pencil_relationship_painter_struct pencil_relationship_painter_t;
@@ -42,14 +44,14 @@ typedef struct pencil_relationship_painter_struct pencil_relationship_painter_t;
  *
  *  \param this_ pointer to own object attributes
  */
-void pencil_relationship_painter_init( pencil_relationship_painter_t *this_ );
+static inline void pencil_relationship_painter_init ( pencil_relationship_painter_t *this_ );
 
 /*!
  *  \brief destroys the painter
  *
  *  \param this_ pointer to own object attributes
  */
-void pencil_relationship_painter_destroy( pencil_relationship_painter_t *this_ );
+static inline void pencil_relationship_painter_destroy ( pencil_relationship_painter_t *this_ );
 
 /*!
  *  \brief draws the chosen classifier contents into the diagram_bounds area of the cairo drawing context
@@ -64,16 +66,18 @@ void pencil_relationship_painter_destroy( pencil_relationship_painter_t *this_ )
  *  \param layout structure to layout fonts
  *  \param cr a cairo drawing context
  */
-void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
-                                        const layout_relationship_t *layouted_relationship,
-                                        bool mark_focused,
-                                        bool mark_highlighted,
-                                        bool mark_selected,
-                                        const data_profile_part_t *profile,
-                                        const pencil_size_t *pencil_size,
-                                        PangoLayout *layout,
-                                        cairo_t *cr
-                                      );
+static inline void pencil_relationship_painter_draw ( pencil_relationship_painter_t *this_,
+                                                      const layout_relationship_t *layouted_relationship,
+                                                      bool mark_focused,
+                                                      bool mark_highlighted,
+                                                      bool mark_selected,
+                                                      const data_profile_part_t *profile,
+                                                      const pencil_size_t *pencil_size,
+                                                      PangoLayout *layout,
+                                                      cairo_t *cr
+                                                    );
+
+#include "pencil_relationship_painter.inl"
 
 #endif  /* PENCIL_RELATIONSHIP_PAINTER_H */
 
